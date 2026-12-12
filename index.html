@@ -6,7 +6,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Great+Vibes&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Great+Vibes&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -23,7 +23,7 @@
       --text: #341624;
       --text-muted: #765766;
       --border: rgba(68, 22, 45, 0.13);
-      --gold-border: rgba(198, 162, 101, 0.38);
+      --gold-border: rgba(198, 162, 101, 0.42);
       --shadow-sm: 0 8px 28px rgba(36, 10, 23, 0.06);
       --shadow-lg: 0 24px 60px rgba(36, 10, 23, 0.14);
       --radius: 20px;
@@ -51,7 +51,9 @@
     .builder-grid > *,
     .gallery-grid > *,
     .booking-layout > *,
-    .form-grid > * {
+    .form-grid > *,
+    .reviews-layout > *,
+    .qr-grid > * {
       min-width: 0;
       max-width: 100%;
     }
@@ -71,10 +73,10 @@
       background: var(--plum-deep);
       color: var(--gold-light);
       text-align: center;
-      padding: 0.58rem 0.9rem;
+      padding: 0.56rem 0.9rem;
       font-size: 0.74rem;
       line-height: 1.45;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       border-bottom: 1px solid var(--gold-border);
     }
@@ -95,97 +97,37 @@
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.8rem 1.25rem;
+      padding: 0.78rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .nav-brand {
-      display: flex;
-      align-items: baseline;
-      gap: 0.2rem;
-      flex-shrink: 0;
-    }
+    .nav-brand { display: flex; align-items: baseline; gap: 0.2rem; flex-shrink: 0; }
+    .nav-brand .claw { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; letter-spacing: 0.18em; color: var(--plum); font-weight: 600; }
+    .nav-brand .nails { font-family: 'Great Vibes', cursive; font-size: 1.48rem; color: var(--gold); margin-left: -4px; }
 
-    .nav-brand .claw {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      letter-spacing: 0.18em;
-      color: var(--plum);
-      font-weight: 600;
-    }
-
-    .nav-brand .nails {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.48rem;
-      color: var(--gold);
-      margin-left: -4px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.8rem;
-      font-size: 0.86rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--plum-muted);
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 1.55rem; font-size: 0.84rem; font-weight: 500; letter-spacing: 0.04em; color: var(--plum-muted); }
     .nav-links a:hover { color: var(--plum); }
 
     .btn-luxe {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--plum);
-      color: var(--ivory);
-      border: 1px solid var(--gold-border);
-      padding: 0.75rem 1.55rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: all 0.28s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: var(--plum); color: var(--ivory); border: 1px solid var(--gold-border);
+      padding: 0.74rem 1.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.26s ease; white-space: nowrap;
     }
-
-    .btn-luxe:hover {
-      background: var(--plum-deep);
-      border-color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(36, 10, 23, 0.24);
-    }
+    .btn-luxe:hover { background: var(--plum-deep); border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(36, 10, 23, 0.24); }
 
     .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: rgba(255, 251, 247, 0.58);
-      color: var(--plum);
-      border: 1px solid var(--plum);
-      padding: 0.75rem 1.55rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: all 0.28s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: rgba(255, 251, 247, 0.58); color: var(--plum); border: 1px solid var(--plum);
+      padding: 0.74rem 1.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.26s ease; white-space: nowrap;
     }
+    .btn-ghost:hover { background: var(--plum); color: var(--ivory); transform: translateY(-2px); }
 
-    .btn-ghost:hover {
-      background: var(--plum);
-      color: var(--ivory);
-      transform: translateY(-2px);
-    }
-
-    /* Animated Luxury Cover / Hero */
+    /* Hero */
     .hero {
       position: relative;
       min-height: 82vh;
@@ -196,1121 +138,341 @@
       background: radial-gradient(circle at 50% 32%, #FDF7EF 0%, var(--cream) 65%, #EDD7BF 100%);
     }
 
-    #silkCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+    #silkCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 
     .hero-main {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-      width: 100%;
-      margin: auto;
-      padding: 4.2rem 1.25rem 3.2rem;
-      text-align: center;
+      position: relative; z-index: 2; max-width: 820px; width: 100%;
+      margin: auto; padding: 4.2rem 1.25rem 3.2rem; text-align: center;
     }
 
     .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--plum-muted);
-      background: rgba(255, 251, 247, 0.78);
-      border: 1px solid var(--gold-border);
-      padding: 0.48rem 1.15rem;
-      border-radius: 999px;
-      margin-bottom: 1.4rem;
-      backdrop-filter: blur(8px);
-      max-width: 100%;
+      display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.19em; color: var(--plum-muted);
+      background: rgba(255, 251, 247, 0.78); border: 1px solid var(--gold-border);
+      padding: 0.48rem 1.15rem; border-radius: 999px; margin-bottom: 1.4rem;
+      backdrop-filter: blur(8px); max-width: 100%;
     }
 
     .hero-kicker .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2D9A63;
-      box-shadow: 0 0 10px rgba(45, 154, 99, 0.7);
-      flex-shrink: 0;
+      width: 7px; height: 7px; border-radius: 50%; background: #2D9A63;
+      box-shadow: 0 0 10px rgba(45, 154, 99, 0.7); flex-shrink: 0;
       animation: pulseGlow 2.4s infinite ease-in-out;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.55; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.25); }
-    }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.55; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.25); } }
 
-    .hero-lockup h1 {
-      font-size: clamp(3.6rem, 15vw, 8.4rem);
-      line-height: 0.86;
-      letter-spacing: 0.16em;
-      font-weight: 500;
-      color: var(--plum);
-      padding-left: 0.16em;
-    }
+    .hero-lockup h1 { font-size: clamp(3.6rem, 15vw, 8.4rem); line-height: 0.86; letter-spacing: 0.16em; font-weight: 500; color: var(--plum); padding-left: 0.16em; }
+    .hero-lockup .script-sub { display: block; font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem, 8vw, 4.6rem); color: var(--gold); margin-top: -0.55rem; line-height: 1; text-shadow: 0 4px 20px rgba(245, 230, 211, 0.95); }
+    .hero-headline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.3rem, 3.8vw, 1.9rem); color: var(--plum); margin: 1rem auto 0.7rem; font-weight: 500; }
+    .hero-sub { max-width: 540px; margin: 0 auto 2rem; font-size: 0.95rem; color: var(--text-muted); }
+    .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
 
-    .hero-lockup .script-sub {
-      display: block;
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 8vw, 4.6rem);
-      color: var(--gold);
-      margin-top: -0.55rem;
-      line-height: 1;
-      text-shadow: 0 4px 20px rgba(245, 230, 211, 0.95);
-    }
-
-    .hero-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.3rem, 3.8vw, 1.9rem);
-      color: var(--plum);
-      margin: 1rem auto 0.7rem;
-      font-weight: 500;
-    }
-
-    .hero-sub {
-      max-width: 540px;
-      margin: 0 auto 2rem;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem;
-    }
-
-    /* Gliding Luxury Marquee Ribbon */
-    .marquee-wrap {
-      position: relative;
-      z-index: 2;
-      background: var(--plum-deep);
-      border-top: 1px solid var(--gold-border);
-      border-bottom: 1px solid var(--gold-border);
-      padding: 0.9rem 0;
-      overflow: hidden;
-      display: flex;
-      width: 100%;
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 2.2rem;
-      white-space: nowrap;
-      animation: marqueeGlide 32s linear infinite;
-      color: var(--gold-light);
-      font-size: 0.76rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding-right: 2.2rem;
-    }
-
+    /* Marquee */
+    .marquee-wrap { position: relative; z-index: 2; background: var(--plum-deep); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border); padding: 0.9rem 0; overflow: hidden; display: flex; width: 100%; }
+    .marquee-track { display: flex; gap: 2.2rem; white-space: nowrap; animation: marqueeGlide 34s linear infinite; color: var(--gold-light); font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; padding-right: 2.2rem; }
     .marquee-track span.star { color: var(--rose); }
-
-    @keyframes marqueeGlide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    @keyframes marqueeGlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     /* Sections */
     section { padding: 4.5rem 1.25rem; width: 100%; }
     .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .section-head { text-align: center; max-width: 650px; margin: 0 auto 2.8rem; }
+    .section-eyebrow { font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 0.2rem; }
+    .section-head h2 { font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.08; margin-bottom: 0.7rem; }
+    .section-head p { color: var(--text-muted); font-size: 0.94rem; }
 
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 2.8rem;
+    /* Promo Strip */
+    .promo-banner-section {
+      padding: 1.5rem 1.25rem;
+      background: linear-gradient(135deg, #2D0C1D 0%, #44162D 55%, #240A17 100%);
+      border-bottom: 1px solid var(--gold-border);
+      color: var(--ivory);
     }
+    .promo-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .promo-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; background: var(--gold); color: var(--plum-deep); padding: 0.28rem 0.75rem; border-radius: 999px; margin-bottom: 0.4rem; }
+    .promo-inner h3 { color: #fff; font-size: clamp(1.45rem, 3.2vw, 1.9rem); line-height: 1.15; }
+    .promo-inner p { font-size: 0.86rem; color: rgba(245, 230, 211, 0.82); margin-top: 0.2rem; }
 
-    .section-eyebrow {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.2rem;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.2rem;
+    .btn-gold {
+      background: linear-gradient(135deg, #D7B87C 0%, #B8914E 100%); color: var(--plum-deep); border: none;
+      padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.25s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; white-space: nowrap;
     }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(198, 162, 101, 0.35); }
 
-    .section-head h2 {
-      font-size: clamp(2rem, 5.5vw, 3.2rem);
-      line-height: 1.08;
-      margin-bottom: 0.7rem;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* Dark Velvet Editorial Mobile Experience Section */
-    .mobile-luxe-section {
-      background: linear-gradient(165deg, var(--plum-deep) 0%, #341023 100%);
-      color: var(--cream);
-    }
-
-    .mobile-luxe-section h2,
-    .mobile-luxe-section h3 { color: var(--ivory); }
-
+    /* Dark Velvet Mobile Section */
+    .mobile-luxe-section { background: linear-gradient(165deg, var(--plum-deep) 0%, #341023 100%); color: var(--cream); }
+    .mobile-luxe-section h2, .mobile-luxe-section h3 { color: var(--ivory); }
     .mobile-luxe-section .section-head p { color: rgba(245, 230, 211, 0.76); }
 
-    .luxe-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .luxe-step-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 1.8rem 1.5rem;
-    }
-
-    .step-roman {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-bottom: 0.65rem;
-      display: block;
-    }
-
+    .luxe-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .luxe-step-card { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--gold-border); border-radius: var(--radius); padding: 1.8rem 1.5rem; }
+    .step-roman { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 0.65rem; display: block; }
     .luxe-step-card h3 { font-size: 1.55rem; margin-bottom: 0.5rem; }
     .luxe-step-card p { font-size: 0.9rem; color: rgba(245, 230, 211, 0.8); }
 
-    .cities-pill-row {
+    .mbhaco-callout {
       margin-top: 2.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem;
+      background: linear-gradient(135deg, rgba(198, 162, 101, 0.14) 0%, rgba(255, 251, 247, 0.05) 100%);
+      border: 1px solid var(--gold); border-radius: 22px; padding: 1.8rem 2rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
     }
+    .mbhaco-copy { max-width: 700px; }
+    .mbhaco-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.35rem; }
+    .mbhaco-copy h3 { font-size: clamp(1.55rem, 3.5vw, 2.05rem); color: #fff; margin-bottom: 0.4rem; }
+    .mbhaco-copy p { font-size: 0.9rem; color: rgba(245, 230, 211, 0.85); }
 
-    .city-pill {
-      padding: 0.48rem 1.05rem;
-      border-radius: 999px;
-      border: 1px solid var(--gold-border);
-      background: rgba(198, 162, 101, 0.08);
-      color: var(--gold-light);
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    .cities-pill-row { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+    .city-pill { padding: 0.48rem 1.05rem; border-radius: 999px; border: 1px solid var(--gold-border); background: rgba(198, 162, 101, 0.08); color: var(--gold-light); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .city-pill.live-now { background: linear-gradient(135deg, #D7B87C 0%, #B8914E 100%); color: var(--plum-deep); font-weight: 700; border-color: var(--gold-light); }
 
-    .city-pill.live-now {
-      background: linear-gradient(135deg, #D7B87C 0%, #B8914E 100%);
-      color: var(--plum-deep);
-      font-weight: 700;
-      border-color: var(--gold-light);
-    }
-
-    /* Interactive Pricing Menu */
-    .pricing-section {
-      background: var(--ivory);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.2rem;
-      align-items: start;
-    }
-
-    .col-heading {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .step-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--plum);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
+    /* Pricing */
+    .pricing-section { background: var(--ivory); border-bottom: 1px solid var(--border); }
+    .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; align-items: start; }
+    .col-heading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem; }
+    .step-badge { width: 34px; height: 34px; border-radius: 50%; background: var(--plum); color: var(--gold-light); border: 1px solid var(--gold); display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; }
     .col-heading h3 { font-size: 1.75rem; }
-
     .option-stack { display: flex; flex-direction: column; gap: 0.9rem; }
 
-    .option-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem 1.35rem;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      position: relative;
-    }
+    .option-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.25rem 1.35rem; cursor: pointer; transition: all 0.22s ease; position: relative; }
+    .option-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+    .option-card.selected { border-color: var(--plum); background: #FFFFFF; box-shadow: 0 12px 30px rgba(68, 22, 45, 0.1); }
+    .option-card.selected::after { content: "✓"; position: absolute; top: 1.15rem; right: 1.15rem; width: 24px; height: 24px; border-radius: 50%; background: var(--plum); color: var(--gold-light); font-size: 0.75rem; display: grid; place-items: center; }
 
-    .option-card:hover {
-      border-color: var(--gold);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .option-card.selected {
-      border-color: var(--plum);
-      background: #FFFFFF;
-      box-shadow: 0 12px 30px rgba(68, 22, 45, 0.1);
-    }
-
-    .option-card.selected::after {
-      content: "✓";
-      position: absolute;
-      top: 1.15rem;
-      right: 1.15rem;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--plum);
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      display: grid;
-      place-items: center;
-    }
-
-    .option-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding-right: 2rem;
-      margin-bottom: 0.35rem;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .option-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--plum);
-    }
-
-    .option-subtag {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-left: 0.4rem;
-      font-weight: 600;
-    }
-
-    .option-price {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--plum);
-    }
-
+    .option-top { display: flex; align-items: baseline; justify-content: space-between; padding-right: 2rem; margin-bottom: 0.35rem; gap: 0.5rem; flex-wrap: wrap; }
+    .option-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--plum); }
+    .option-subtag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-left: 0.4rem; font-weight: 600; }
+    .option-price { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--plum); }
     .option-desc { font-size: 0.86rem; color: var(--text-muted); }
+    .option-dur-pill { display: inline-block; margin-top: 0.45rem; font-size: 0.7rem; font-weight: 600; color: var(--plum-muted); background: rgba(68, 22, 45, 0.06); padding: 0.2rem 0.6rem; border-radius: 999px; }
 
-    /* Luxury Summary Ribbon */
-    .estimate-bar {
-      margin-top: 2.2rem;
-      background: var(--plum-deep);
-      color: var(--ivory);
-      border: 1px solid var(--gold-border);
-      border-radius: 22px;
-      padding: 1.55rem 1.8rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .est-meta {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold-light);
-    }
-
-    .est-formula {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      color: #fff;
-      margin-top: 0.2rem;
-    }
-
-    .est-deposit-note {
-      font-size: 0.8rem;
-      color: var(--rose-soft);
-      margin-top: 0.2rem;
-    }
-
-    .est-right {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .est-numbers {
-      display: flex;
-      gap: 1.35rem;
-      align-items: flex-end;
-    }
-
-    .est-figure span {
-      display: block;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold-light);
-    }
-
-    .est-figure strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
-      line-height: 1;
-      color: #fff;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #D7B87C 0%, #B8914E 100%);
-      color: var(--plum-deep);
-      border: none;
-      padding: 0.9rem 1.65rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: all 0.25s;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(198, 162, 101, 0.35);
-    }
+    .estimate-bar { margin-top: 2.2rem; background: var(--plum-deep); color: var(--ivory); border: 1px solid var(--gold-border); border-radius: 22px; padding: 1.55rem 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: var(--shadow-lg); }
+    .est-meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-light); }
+    .est-formula { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: #fff; margin-top: 0.2rem; }
+    .est-deposit-note { font-size: 0.8rem; color: var(--rose-soft); margin-top: 0.2rem; }
+    .est-right { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .est-numbers { display: flex; gap: 1.35rem; align-items: flex-end; }
+    .est-figure span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-light); }
+    .est-figure strong { font-family: 'Cormorant Garamond', serif; font-size: 2.15rem; line-height: 1; color: #fff; }
 
     /* Portfolio Gallery */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 2.2rem;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; margin-bottom: 2rem; }
+    .filter-btn { background: var(--card); border: 1px solid var(--border); color: var(--plum-muted); padding: 0.5rem 1.15rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--plum); color: var(--gold-light); border-color: var(--plum); }
 
-    .filter-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--plum-muted);
-      padding: 0.5rem 1.15rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1.35rem; }
 
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--plum);
-      color: var(--gold-light);
-      border-color: var(--plum);
-    }
+    .mobile-swipe-bar { display: none; align-items: center; justify-content: space-between; margin-top: 1rem; padding: 0 0.2rem; gap: 0.75rem; }
+    .swipe-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--plum); background: var(--card); color: var(--plum); font-size: 1.05rem; display: grid; place-items: center; flex-shrink: 0; }
+    .swipe-arrow:active { background: var(--plum); color: var(--gold-light); }
+    .swipe-indicator { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--plum-muted); text-align: center; }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .nail-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .nail-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-border);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .nail-media {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      background: #EEDCCE;
-      cursor: pointer;
-    }
-
-    .nail-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.55s ease;
-      display: block;
-    }
-
+    .nail-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.3s ease; display: flex; flex-direction: column; }
+    .nail-card:hover { transform: translateY(-4px); border-color: var(--gold-border); box-shadow: var(--shadow-lg); }
+    .nail-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #EEDCCE; cursor: pointer; }
+    .nail-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; display: block; }
     .nail-card:hover .nail-media img { transform: scale(1.04); }
-
-    .nail-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.4rem;
-      text-align: center;
-    }
-
+    .nail-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.4rem; text-align: center; }
     .swatches { display: flex; gap: 8px; margin-bottom: 0.9rem; }
-    .swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.85);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
-    }
-
-    .placeholder-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.18;
-      margin-bottom: 0.4rem;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.28);
-    }
-
-    .placeholder-tip {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.92);
-      background: rgba(0,0,0,0.24);
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      display: none;
-    }
-
+    .swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 4px 12px rgba(0,0,0,0.16); }
+    .placeholder-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.18; margin-bottom: 0.4rem; text-shadow: 0 2px 12px rgba(0,0,0,0.28); }
+    .placeholder-tip { font-size: 0.72rem; color: rgba(255,255,255,0.92); background: rgba(0,0,0,0.24); padding: 0.25rem 0.7rem; border-radius: 999px; display: none; }
     body.edit-mode .placeholder-tip { display: inline-block; }
-
-    .tier-pill {
-      position: absolute;
-      top: 0.8rem;
-      left: 0.8rem;
-      background: rgba(36, 10, 23, 0.84);
-      color: var(--gold-light);
-      border: 1px solid var(--gold-border);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-
-    .nail-body {
-      padding: 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 0.55rem;
-    }
-
-    .nail-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--plum);
-      line-height: 1.18;
-    }
-
+    .tier-pill { position: absolute; top: 0.8rem; left: 0.8rem; background: rgba(36, 10, 23, 0.84); color: var(--gold-light); border: 1px solid var(--gold-border); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 999px; backdrop-filter: blur(6px); }
+    .nail-body { padding: 1.1rem 1.2rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 0.55rem; }
+    .nail-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--plum); line-height: 1.18; }
     .nail-meta { font-size: 0.8rem; color: var(--text-muted); }
-
-    .nail-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .nail-price {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--plum);
-    }
-
-    .mini-btn {
-      background: transparent;
-      border: 1px solid var(--plum);
-      color: var(--plum);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.36rem 0.8rem;
-      border-radius: 999px;
-      transition: all 0.2s;
-    }
-
+    .nail-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 0.65rem; border-top: 1px solid var(--border); }
+    .nail-price { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--plum); }
+    .mini-btn { background: transparent; border: 1px solid var(--plum); color: var(--plum); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.36rem 0.8rem; border-radius: 999px; transition: all 0.2s; }
     .mini-btn:hover { background: var(--plum); color: var(--gold-light); }
 
-    .card-edit-controls {
-      display: none;
-      position: absolute;
-      inset: auto 0.65rem 0.65rem 0.65rem;
-      gap: 0.4rem;
-      z-index: 10;
-    }
-
+    .card-edit-controls { display: none; position: absolute; inset: auto 0.65rem 0.65rem 0.65rem; gap: 0.4rem; z-index: 10; }
     body.edit-mode .card-edit-controls { display: flex; }
-
-    .edit-pill {
-      flex: 1;
-      background: rgba(36, 10, 23, 0.94);
-      color: var(--gold-light);
-      border: 1px solid var(--gold-border);
-      border-radius: 999px;
-      padding: 0.45rem 0.55rem;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-
+    .edit-pill { flex: 1; background: rgba(36, 10, 23, 0.94); color: var(--gold-light); border: 1px solid var(--gold-border); border-radius: 999px; padding: 0.45rem 0.55rem; font-size: 0.74rem; font-weight: 600; }
     .edit-pill.danger { flex: 0 0 auto; background: #962235; color: #fff; border-color: transparent; padding: 0.45rem 0.7rem; }
 
     /* Booking Section */
-    .booking-section {
-      background: var(--ivory);
-      border-top: 1px solid var(--border);
-    }
-
-    .booking-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.82fr);
-      gap: 2rem;
-      align-items: start;
-      width: 100%;
-    }
-
-    .booking-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2rem;
-      box-shadow: var(--shadow-sm);
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.1rem;
-      width: 100%;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      min-width: 0;
-      width: 100%;
-    }
-
+    .booking-section { background: var(--ivory); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .booking-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.82fr); gap: 2rem; align-items: start; width: 100%; }
+    .booking-panel { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 2rem; box-shadow: var(--shadow-sm); width: 100%; overflow: hidden; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; width: 100%; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; width: 100%; }
     .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; color: var(--plum-muted); }
 
-    .form-group label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.11em;
-      color: var(--plum-muted);
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; max-width: 100%; min-width: 0; padding: 0.82rem 0.95rem;
+      border: 1.5px solid var(--border); border-radius: 12px; background: #fff;
+      color: var(--text); font-family: inherit; font-size: 16px; transition: border-color 0.2s;
     }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 0.82rem 0.95rem;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 16px;
-      transition: border-color 0.2s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: var(--gold);
+    .slot-banners-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
     }
 
     .start-date-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(198, 162, 101, 0.14);
-      border: 1px solid var(--gold-border);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(198, 162, 101, 0.14); border: 1px solid var(--gold-border);
+      color: var(--plum); font-size: 0.75rem; font-weight: 600;
+      padding: 0.38rem 0.8rem; border-radius: 10px;
+    }
+
+    .live-sync-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(31, 104, 66, 0.1); border: 1px solid rgba(31, 104, 66, 0.25);
+      color: #1F6842; font-size: 0.73rem; font-weight: 600;
+      padding: 0.38rem 0.75rem; border-radius: 10px;
+    }
+
+    .duration-info-box {
+      background: rgba(68, 22, 45, 0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.8rem;
       color: var(--plum);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 0.42rem 0.85rem;
-      border-radius: 10px;
+      margin-top: 0.35rem;
       margin-bottom: 0.45rem;
-      width: fit-content;
     }
 
-    .date-strip {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 0.55rem;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 0.15rem 0 0.55rem;
-      scrollbar-width: thin;
-    }
-
-    .date-chip {
-      flex: 0 0 68px;
-      padding: 0.62rem 0.35rem;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      text-align: center;
-      transition: all 0.2s;
-    }
-
+    .date-strip { display: flex; flex-wrap: nowrap; gap: 0.55rem; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0.15rem 0 0.55rem; scrollbar-width: thin; }
+    .date-chip { flex: 0 0 68px; padding: 0.62rem 0.35rem; border-radius: 14px; border: 1.5px solid var(--border); background: #fff; text-align: center; transition: all 0.2s; }
     .date-chip:hover:not(:disabled) { border-color: var(--gold); }
-
-    .date-chip.selected {
-      background: var(--plum);
-      border-color: var(--plum);
-      color: #fff;
-    }
-
+    .date-chip.selected { background: var(--plum); border-color: var(--plum); color: #fff; }
     .date-chip.selected .dc-day { color: var(--gold-light); }
     .date-chip:disabled { opacity: 0.4; cursor: not-allowed; background: #F3ECE5; }
-
     .dc-day { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: block; }
     .dc-num { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.15; display: block; }
     .dc-mon { font-size: 0.64rem; opacity: 0.8; }
 
-    .slot-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
-      margin-top: 0.35rem;
-      width: 100%;
-    }
-
-    @media (min-width: 520px) {
-      .slot-grid {
-        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      }
-    }
+    .slot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; margin-top: 0.35rem; width: 100%; }
+    @media (min-width: 520px) { .slot-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); } }
 
     .slot-btn {
-      padding: 0.72rem 0.5rem;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--plum);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      padding: 0.7rem 0.45rem; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--plum); font-size: 0.88rem; font-weight: 600;
+      transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-
-    .slot-btn small { font-size: 0.67rem; font-weight: 500; color: #2D7A51; }
+    .slot-btn small { font-size: 0.66rem; font-weight: 500; color: #2D7A51; }
     .slot-btn:hover:not(:disabled) { border-color: var(--gold); }
-
-    .slot-btn.selected {
-      background: var(--plum);
-      color: #fff;
-      border-color: var(--plum);
-    }
-
+    .slot-btn.selected { background: var(--plum); color: #fff; border-color: var(--plum); }
     .slot-btn.selected small { color: var(--gold-light); }
-
-    .slot-btn.booked {
-      background: #F4ECE4;
-      color: #A7939D;
-      border-color: rgba(68,22,45,0.08);
-      text-decoration: line-through;
-      cursor: not-allowed;
-    }
-
+    .slot-btn.booked { background: #F4ECE4; color: #A7939D; border-color: rgba(68,22,45,0.08); text-decoration: line-through; cursor: not-allowed; }
     .slot-btn.booked small { color: #A7939D; text-decoration: none; }
 
-    .deposit-box {
-      margin: 1.35rem 0 1.1rem;
-      padding: 1.15rem 1.25rem;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(68, 22, 45, 0.05) 0%, rgba(198, 162, 101, 0.1) 100%);
-      border: 1px solid var(--gold-border);
-    }
+    .deposit-box { margin: 1.35rem 0 1.1rem; padding: 1.15rem 1.25rem; border-radius: 16px; background: linear-gradient(135deg, rgba(68, 22, 45, 0.05) 0%, rgba(198, 162, 101, 0.1) 100%); border: 1px solid var(--gold-border); }
+    .dep-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.88rem; margin-bottom: 0.35rem; flex-wrap: wrap; }
+    .dep-row.highlight { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--gold-border); font-weight: 700; color: var(--plum); font-size: 0.96rem; }
 
-    .dep-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      font-size: 0.88rem;
-      margin-bottom: 0.35rem;
-      flex-wrap: wrap;
-    }
+    .policy-check { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem; cursor: pointer; line-height: 1.5; }
+    .policy-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--plum); flex-shrink: 0; }
 
-    .dep-row.highlight {
-      margin-top: 0.55rem;
-      padding-top: 0.55rem;
-      border-top: 1px dashed var(--gold-border);
-      font-weight: 700;
-      color: var(--plum);
-      font-size: 0.96rem;
-    }
-
-    .policy-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      cursor: pointer;
-      line-height: 1.5;
-    }
-
-    .policy-check input {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--plum);
-      flex-shrink: 0;
-    }
-
-    .submit-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.8rem;
-    }
-
-    .btn-wa {
-      background: #1F6842;
-      color: #fff;
-      border: none;
-      padding: 0.95rem 1rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: all 0.2s;
-      width: 100%;
-    }
-
+    .submit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .btn-wa { background: #1F6842; color: #fff; border: none; padding: 0.95rem 1rem; border-radius: 12px; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; }
     .btn-wa:hover { background: #175233; }
-
-    .btn-mail {
-      background: var(--plum);
-      color: #fff;
-      border: none;
-      padding: 0.95rem 1rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: all 0.2s;
-      width: 100%;
-    }
-
+    .btn-mail { background: var(--plum); color: #fff; border: none; padding: 0.95rem 1rem; border-radius: 12px; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; }
     .btn-mail:hover { background: var(--plum-deep); }
 
-    .cal-embed-box {
-      margin-top: 0.75rem;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--gold-border);
-      background: #fff;
-      width: 100%;
-    }
-
-    /* Sidebar Policies */
-    .sidebar-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      width: 100%;
-    }
-
+    .sidebar-panel { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; width: 100%; }
     .side-block h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .policy-list { list-style: none; display: flex; flex-direction: column; gap: 0.72rem; font-size: 0.87rem; color: var(--text-muted); }
+    .policy-list li { padding-left: 1.2rem; position: relative; }
+    .policy-list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 0.74rem; }
+    .eft-card { background: rgba(36, 10, 23, 0.04); border: 1px solid var(--gold-border); border-radius: 14px; padding: 1rem 1.1rem; font-size: 0.84rem; color: var(--text); line-height: 1.65; overflow-wrap: anywhere; }
+    .wa-only-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; background: rgba(31, 104, 66, 0.1); color: #1F6842; padding: 0.25rem 0.65rem; border-radius: 999px; margin-top: 0.2rem; }
 
-    .policy-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.72rem;
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
+    /* Reviews */
+    .reviews-section { background: var(--cream); }
+    .reviews-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
+    .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
+    .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.6rem; }
+    .review-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .review-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; color: var(--plum); line-height: 1.1; }
+    .review-city { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; }
+    .review-stars { color: #C6923B; font-size: 1rem; letter-spacing: 2px; }
+    .review-comment { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+    .empty-reviews { grid-column: 1 / -1; background: var(--card); border: 1.5px dashed var(--gold-border); border-radius: 20px; padding: 2.2rem 1.5rem; text-align: center; color: var(--text-muted); }
+    .review-form-card { background: var(--card); border: 1px solid var(--gold-border); border-radius: 24px; padding: 1.75rem; box-shadow: var(--shadow-sm); }
+    .star-picker { display: flex; gap: 0.35rem; padding: 0.25rem 0; }
+    .star-btn { background: none; border: none; font-size: 1.85rem; color: #DDD1C5; line-height: 1; transition: transform 0.15s, color 0.15s; }
+    .star-btn.lit { color: #C6923B; }
+    .star-btn:hover { transform: scale(1.15); }
 
-    .policy-list li {
-      padding-left: 1.2rem;
-      position: relative;
-    }
+    /* Socials & QR */
+    .socials-section { background: var(--ivory); border-top: 1px solid var(--border); }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.35rem; }
+    .qr-card { background: var(--card); border: 1px solid var(--gold-border); border-radius: 22px; padding: 1.5rem 1.25rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; box-shadow: var(--shadow-sm); transition: transform 0.25s ease; }
+    .qr-card:hover { transform: translateY(-4px); }
+    .qr-platform { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    .qr-card h3 { font-size: 1.5rem; line-height: 1.1; }
+    .qr-frame { width: 168px; height: 168px; padding: 10px; border-radius: 16px; background: #FFFBF7; border: 1.5px solid var(--gold-border); display: grid; place-items: center; }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
+    .qr-handle { font-size: 0.84rem; font-weight: 600; color: var(--plum); }
+    .qr-note { font-size: 0.76rem; color: var(--text-muted); }
 
-    .policy-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 0.74rem;
-    }
-
-    .eft-card {
-      background: rgba(36, 10, 23, 0.04);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 1rem 1.1rem;
-      font-size: 0.84rem;
-      color: var(--text);
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-
-    /* Clean Public Footer */
-    footer {
-      background: var(--plum-deep);
-      color: var(--cream);
-      padding: 3.5rem 1.25rem 3.2rem;
-      text-align: center;
-      border-top: 1px solid var(--gold-border);
-    }
-
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      letter-spacing: 0.24em;
-      color: var(--ivory);
-      user-select: none;
-      -webkit-user-select: none;
-      display: inline-block;
-      cursor: default;
-    }
-
-    .footer-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.9rem;
-      color: var(--gold);
-      margin-top: -0.45rem;
-      margin-bottom: 1rem;
-    }
-
-    .footer-meta {
-      font-size: 0.84rem;
-      color: rgba(245, 230, 211, 0.72);
-      line-height: 1.7;
-    }
+    /* Footer */
+    footer { background: var(--plum-deep); color: var(--cream); padding: 3.5rem 1.25rem 3.2rem; text-align: center; border-top: 1px solid var(--gold-border); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; letter-spacing: 0.24em; color: var(--ivory); user-select: none; -webkit-user-select: none; display: inline-block; cursor: default; }
+    .footer-script { font-family: 'Great Vibes', cursive; font-size: 1.9rem; color: var(--gold); margin-top: -0.45rem; margin-bottom: 1rem; }
+    .footer-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-bottom: 1.3rem; }
+    .footer-social-pill { padding: 0.42rem 0.95rem; border-radius: 999px; border: 1px solid var(--gold-border); color: var(--gold-light); font-size: 0.76rem; font-weight: 600; transition: all 0.2s; }
+    .footer-social-pill:hover { background: rgba(198, 162, 101, 0.2); color: #fff; }
+    .footer-meta { font-size: 0.82rem; color: rgba(245, 230, 211, 0.72); line-height: 1.75; }
 
     /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(20, 6, 13, 0.76);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 6, 13, 0.76); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 1rem; }
     .modal-backdrop.open { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--gold-border); border-radius: 22px; max-width: 580px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 1.75rem; position: relative; box-shadow: var(--shadow-lg); }
+    .modal-close { position: absolute; top: 0.9rem; right: 0.9rem; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--plum); display: grid; place-items: center; }
 
-    .modal-box {
-      background: var(--card);
-      border: 1px solid var(--gold-border);
-      border-radius: 22px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 1.75rem;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 0.9rem;
-      right: 0.9rem;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--plum);
-      display: grid;
-      place-items: center;
-    }
-
-    /* Owner Edit Bar */
-    .editor-bar {
-      position: fixed;
-      bottom: 0.9rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 180;
-      background: var(--plum-deep);
-      color: #fff;
-      padding: 0.75rem 1rem;
-      border-radius: 20px;
-      display: none;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--gold);
-      width: min(94vw, 720px);
-    }
-
-    body.edit-mode { padding-bottom: 110px; }
+    /* Private Owner Edit Bar */
+    .editor-bar { position: fixed; bottom: 0.9rem; left: 50%; transform: translateX(-50%); z-index: 180; background: var(--plum-deep); color: #fff; padding: 0.75rem 1rem; border-radius: 20px; display: none; align-items: center; gap: 0.45rem; flex-wrap: wrap; justify-content: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); border: 1px solid var(--gold); width: min(95vw, 780px); }
+    body.edit-mode { padding-bottom: 115px; }
     body.edit-mode .editor-bar { display: flex; }
-
-    body.edit-mode [data-editable] {
-      outline: 2px dashed var(--gold);
-      outline-offset: 4px;
-      border-radius: 6px;
-      cursor: text;
-    }
-
-    .editor-bar button {
-      border: none;
-      border-radius: 999px;
-      padding: 0.52rem 0.9rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
+    body.edit-mode [data-editable] { outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 6px; cursor: text; }
+    .editor-bar button { border: none; border-radius: 999px; padding: 0.5rem 0.85rem; font-size: 0.75rem; font-weight: 600; }
     .ed-gold { background: var(--gold); color: var(--plum-deep); }
     .ed-soft { background: rgba(255,255,255,0.14); color: #fff; }
     .ed-save { background: #2D9A63; color: #fff; }
     .ed-exit { background: transparent; color: var(--gold-light); border: 1px solid var(--gold-border) !important; }
 
-    .add-card-btn {
-      display: none;
-      border: 2px dashed var(--gold);
-      border-radius: var(--radius);
-      background: rgba(198, 162, 101, 0.08);
-      color: var(--plum);
-      min-height: 280px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-weight: 600;
-    }
-
+    .add-card-btn { display: none; border: 2px dashed var(--gold); border-radius: var(--radius); background: rgba(198, 162, 101, 0.08); color: var(--plum); min-height: 280px; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600; }
     body.edit-mode .add-card-btn { display: flex; }
 
     /* Toast */
-    .toast {
-      position: fixed;
-      top: 1rem;
-      left: 50%;
-      transform: translate(-50%, -14px);
-      background: var(--plum-deep);
-      color: var(--gold-light);
-      border: 1px solid var(--gold-border);
-      padding: 0.8rem 1.25rem;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      z-index: 300;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      max-width: 90vw;
-      text-align: center;
-    }
-
+    .toast { position: fixed; top: 1rem; left: 50%; transform: translate(-50%, -14px); background: var(--plum-deep); color: var(--gold-light); border: 1px solid var(--gold-border); padding: 0.8rem 1.25rem; border-radius: 12px; font-size: 0.84rem; z-index: 300; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all 0.25s ease; max-width: 90vw; text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Mobile Breakpoints */
     @media (max-width: 920px) {
-      .luxe-steps,
-      .builder-grid,
-      .booking-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .luxe-steps, .builder-grid, .booking-layout, .reviews-layout { grid-template-columns: minmax(0, 1fr); }
       .nav-links { display: none; }
     }
 
+    @media (max-width: 720px) {
+      .gallery-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 1rem; padding: 0.2rem 0.25rem 0.85rem; scrollbar-width: none; }
+      .gallery-grid::-webkit-scrollbar { display: none; }
+      .gallery-grid .nail-card, .gallery-grid .add-card-btn { flex: 0 0 78vw; max-width: 315px; scroll-snap-align: start; }
+      .mobile-swipe-bar { display: flex; }
+    }
+
     @media (max-width: 600px) {
-      section { padding: 3.6rem 1rem; }
+      section { padding: 3.5rem 1rem; }
       .nav-inner { padding: 0.72rem 1rem; }
       .nav-brand .claw { font-size: 1.45rem; letter-spacing: 0.14em; }
       .nav-brand .nails { font-size: 1.32rem; }
-      .navbar .btn-luxe { padding: 0.58rem 1.05rem; font-size: 0.72rem; }
+      .navbar .btn-luxe { padding: 0.56rem 1.02rem; font-size: 0.72rem; }
       .form-grid, .submit-row { grid-template-columns: minmax(0, 1fr); }
-      .booking-panel, .sidebar-panel { padding: 1.35rem 1.15rem; border-radius: 20px; }
-      .estimate-bar { padding: 1.35rem 1.2rem; }
+      .booking-panel, .sidebar-panel, .review-form-card { padding: 1.35rem 1.15rem; border-radius: 20px; }
+      .estimate-bar, .mbhaco-callout { padding: 1.35rem 1.2rem; }
       .btn-gold { width: 100%; }
       .est-right { width: 100%; justify-content: space-between; }
-      .editor-bar {
-        bottom: 0;
-        left: 0;
-        right: 0;
-        transform: none;
-        width: 100%;
-        border-radius: 18px 18px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
-        padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
-      }
+      .editor-bar { bottom: 0; left: 0; right: 0; transform: none; width: 100%; border-radius: 18px 18px 0 0; border-left: none; border-right: none; border-bottom: none; padding: 0.72rem 0.6rem calc(0.72rem + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
@@ -1332,8 +494,10 @@
       <div class="nav-links">
         <a href="#experience">Mobile Luxury</a>
         <a href="#pricing">Build Your Set</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#booking">Book a Slot</a>
+        <a href="#portfolio">Lookbook</a>
+        <a href="#booking">Book</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#socials">Socials</a>
       </div>
       <a href="#booking" class="btn-luxe">Reserve Slot</a>
     </div>
@@ -1341,7 +505,7 @@
 
   <!-- Animated Cover / Hero Section -->
   <header id="top" class="hero">
-    <canvas id="silkCanvas" width="2196" height="1298"></canvas>
+    <canvas id="silkCanvas" width="1472" height="1236"></canvas>
 
     <div class="hero-main">
       <div class="hero-kicker">
@@ -1359,7 +523,7 @@
       </p>
 
       <p class="hero-sub" data-editable="heroSub">
-        No salon rush, no traffic — just bespoke nail artistry brought straight to your door. From effortless glazed naturals to intricate 3D couture sets.
+        No salon rush, no traffic - &nbsp;just bespoke nail artistry brought straight to your door. From effortless glazed naturals to intricate 3D couture sets.
       </p>
 
       <div class="hero-cta-row">
@@ -1368,31 +532,43 @@
       </div>
     </div>
 
-    <!-- Gliding Editorial Marquee -->
+    <!-- Gliding Marquee -->
     <div class="marquee-wrap" aria-hidden="true">
       <div class="marquee-track">
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>East London • Gauteng • Potchefstroom</span><span class="star">✦</span>
-        <span>Bespoke 3D Artistry</span><span class="star">✦</span>
-        <span>Private At-Home Sessions</span><span class="star">✦</span>
+        <span>Match Your Mbhaco Couture</span><span class="star">✦</span>
+        <span>Refer 3 Friends = 1 Free Set</span><span class="star">✦</span>
         <span>Bare Nails Only • No Soak-Offs</span><span class="star">✦</span>
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>East London • Gauteng • Potchefstroom</span><span class="star">✦</span>
-        <span>Bespoke 3D Artistry</span><span class="star">✦</span>
-        <span>Private At-Home Sessions</span><span class="star">✦</span>
+        <span>Match Your Mbhaco Couture</span><span class="star">✦</span>
+        <span>Refer 3 Friends = 1 Free Set</span><span class="star">✦</span>
         <span>Bare Nails Only • No Soak-Offs</span><span class="star">✦</span>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Luxury Experience Section -->
+  <!-- The CLAW Circle 3-Referral Promo Strip -->
+  <div class="promo-banner-section">
+    <div class="promo-inner">
+      <div>
+        <span class="promo-tag">✦ The CLAW Circle • Limited 2-Month Special</span>
+        <h3 data-editable="promoTitle">Refer 3 Friends &amp; Unlock a FREE Nail Set</h3>
+        <p data-editable="promoDesc">Have 3 new clients enter your name in the "Referred By" box when they book &amp; complete their sets &nbsp;- &nbsp;your next set is on us! *(Standard mobile travel fee applies.)*</p>
+      </div>
+      <a href="#booking" class="btn-gold">Claim / Book Now →</a>
+    </div>
+  </div>
+
+  <!-- Mobile Luxury Experience + Match Your Mbhaco Callout -->
   <section id="experience" class="mobile-luxe-section">
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">The Atelier Experience</div>
         <h2>Salon Luxury, At Your Doorstep</h2>
         <p data-editable="mobileIntro">
-          I travel directly to you — transforming your space into a private nail studio so you can unwind while your custom claws come to life.
+          I travel directly to you - transforming your space into a private nail studio so you can unwind while your custom claws come to life.
         </p>
       </div>
 
@@ -1400,7 +576,7 @@
         <div class="luxe-step-card">
           <span class="step-roman">I. CURATE</span>
           <h3>Design Your Set</h3>
-          <p data-editable="step1Desc">Select your preferred Claw length, artistry level, and an open time slot from my schedule. Share your suburb so I can quote your Uber travel fee.</p>
+          <p data-editable="step1Desc">Select your preferred Claw length, artistry level, and an open time slot sized for your exact set. Share your suburb so I can quote your Uber travel fee.</p>
         </div>
 
         <div class="luxe-step-card">
@@ -1412,8 +588,20 @@
         <div class="luxe-step-card">
           <span class="step-roman">III. UNWIND</span>
           <h3>I Come To You</h3>
-          <p data-editable="step3Desc">Have clean, bare nails (no soak-offs offered), a clear flat table, and a nearby plug point ready. Pour your favourite drink and enjoy bespoke luxury at home.</p>
+          <p data-editable="step3Desc">Have clean, bare nails (no soak-offs offered), a clear, flat table, and a nearby plug point ready. Pour your favourite drink and enjoy bespoke luxury at home.</p>
         </div>
+      </div>
+
+      <!-- Match Your Mbhaco Spotlight -->
+      <div class="mbhaco-callout">
+        <div class="mbhaco-copy">
+          <div class="mbhaco-kicker">✦ Original CLAW Heritage Service • Umgidi &amp; Traditional Weddings</div>
+          <h3 data-editable="mbhacoTitle">Match Your Mbhaco ~ Custom Event &amp; Family Glam</h3>
+          <p data-editable="mbhacoDesc">
+            Celebrating an <strong>Umgidi</strong>, <strong>Traditional Wedding</strong>, or honouring your son as a <strong>Mother of an Initiate</strong>? Stay home with family while I come to your doorstep! Send a photo of your Mbhaco on WhatsApp, and I’ll hand-craft a bespoke set in your exact colours &amp; beadwork—available in neat <strong>Short (Mini)</strong>, <strong>Medium (Mid)</strong>, or dramatic <strong>Long (Max)</strong> lengths.
+          </p>
+        </div>
+        <a id="mbhacoWaBtn" href="https://wa.me/message/TXEZHQ7V5NGPA1" target="_blank" rel="noopener" class="btn-gold">💬 Send Your Mbhaco Photo</a>
       </div>
 
       <div class="cities-pill-row" id="cityPillsContainer"><span class="city-pill live-now">✨ Currently Here: East London</span><span class="city-pill ">📍 Gauteng</span><span class="city-pill ">📍 Potchefstroom</span><span class="city-pill">🚗 Travel Fee Quoted By Location</span></div>
@@ -1427,7 +615,7 @@
         <div class="section-eyebrow">The Menu</div>
         <h2>Build Your Claw Set</h2>
         <p data-editable="pricingSub">
-          Choose your Claw length and your desired level of artistry. Your set total and 50% booking deposit calculate automatically below.
+          Choose your Claw length and your desired level of artistry. Your set total, session duration, and 50% booking deposit calculate automatically below.
         </p>
       </div>
 
@@ -1438,7 +626,7 @@
             <h3>Pick Your Length</h3>
           </div>
           <div id="lengthOptions" class="option-stack">
-        <div class="option-card " onclick="selectLength('mini')">
+        <div class="option-card selected" onclick="selectLength('mini')">
           <div class="option-top">
             <span class="option-name">Mini Claw</span>
             <span class="option-price">R200</span>
@@ -1446,7 +634,7 @@
           <p class="option-desc">Neat and clean, close to natural length — practical, low-maintenance, and effortlessly polished.</p>
         </div>
       
-        <div class="option-card selected" onclick="selectLength('mid')">
+        <div class="option-card " onclick="selectLength('mid')">
           <div class="option-top">
             <span class="option-name">Mid Claw</span>
             <span class="option-price">R300</span>
@@ -1476,6 +664,7 @@
             <span class="option-price">R30</span>
           </div>
           <p class="option-desc">One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art.</p>
+          <span class="option-dur-pill">⏱ Reserves 2 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card " onclick="selectDesign('glaze')">
@@ -1484,6 +673,7 @@
             <span class="option-price">R70</span>
           </div>
           <p class="option-desc">Classic gel polish, glazed pearl shimmer, soft ombré fades, or timeless French tips.</p>
+          <span class="option-dur-pill">⏱ Reserves 2 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card " onclick="selectDesign('muse')">
@@ -1492,6 +682,7 @@
             <span class="option-price">R130</span>
           </div>
           <p class="option-desc">Moderate hand-painted nail art: delicate florals, wavy French, swirls, chrome accents, hearts, or aura blends.</p>
+          <span class="option-dur-pill">⏱ Reserves 3 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card selected" onclick="selectDesign('couture')">
@@ -1500,6 +691,7 @@
             <span class="option-price">R200</span>
           </div>
           <p class="option-desc">Advanced custom artistry: sculpted 3D florals &amp; shells, character art, molten gold chrome, gems, and intricate mixed-media sets.</p>
+          <span class="option-dur-pill">⏱ Reserves 4 hrs (incl. mobile travel buffer)</span>
         </div>
       </div>
         </div>
@@ -1508,18 +700,18 @@
       <div class="estimate-bar">
         <div>
           <div class="est-meta">Your Bespoke Estimate</div>
-          <div id="summaryFormula" class="est-formula">Mid Claw (R300) + Couture (R200)</div>
-          <div id="summaryDepositNote" class="est-deposit-note">50% EFT Deposit to secure slot: R250 • Travel fee quoted via Uber by location</div>
+          <div id="summaryFormula" class="est-formula">Mini Claw (R200) + Couture (R200)</div>
+          <div id="summaryDepositNote" class="est-deposit-note">50% EFT Deposit: R200 • Reserves 4-hour mobile window (incl. travel buffer)</div>
         </div>
         <div class="est-right">
           <div class="est-numbers">
             <div class="est-figure">
               <span><span class="dep-pct">50</span>% Deposit</span>
-              <strong id="summaryDeposit">R250</strong>
+              <strong id="summaryDeposit">R200</strong>
             </div>
             <div class="est-figure">
               <span>Set Total</span>
-              <strong id="summaryTotal">R500</strong>
+              <strong id="summaryTotal">R400</strong>
             </div>
           </div>
           <button type="button" class="btn-gold" onclick="proceedToBooking()">Check Available Slots →</button>
@@ -1745,23 +937,24 @@
               </div>
             </div>
           </article>
-        
-        <button type="button" class="add-card-btn" onclick="addNewPortfolioItem()">
-          <span style="font-size:2.2rem;">+</span>
-          <span>Add New Nail Set</span>
-        </button>
+        <button type="button" class="add-card-btn" onclick="addNewPortfolioItem()"><span style="font-size:2.2rem;">+</span><span>Add New Nail Set</span></button></div>
+
+      <div class="mobile-swipe-bar" id="mobileSwipeBar">
+        <button type="button" class="swipe-arrow" aria-label="Previous set" onclick="nudgeCarousel(-1)">←</button>
+        <div class="swipe-indicator" id="swipeCounter">Swipe or tap • 1 / 9</div>
+        <button type="button" class="swipe-arrow" aria-label="Next set" onclick="nudgeCarousel(1)">→</button>
       </div>
     </div>
   </section>
 
-  <!-- Smart Available-Slot Booking Section -->
+  <!-- Smart Duration-Based Slot Booking Section -->
   <section id="booking" class="booking-section">
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Reservations</div>
         <h2>Reserve Your Private Session</h2>
         <p data-editable="bookingSub">
-          Select your set and choose from available time slots below. Your 50% EFT deposit secures your appointment.
+          Select your set and choose from available start times below — times automatically adjust based on how long your chosen set takes!
         </p>
       </div>
 
@@ -1770,12 +963,12 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="bookLength">1. Claw Length</label>
-              <select id="bookLength" onchange="syncBookingTotals()"><option value="mini">Mini Claw — R200</option><option value="mid">Mid Claw — R300</option><option value="max">Max Claw — R400</option></select>
+              <select id="bookLength" onchange="onBookingSetChange()"><option value="mini">Mini Claw — R200</option><option value="mid">Mid Claw — R300</option><option value="max">Max Claw — R400</option></select>
             </div>
 
             <div class="form-group">
               <label for="bookDesign">2. Design Tier</label>
-              <select id="bookDesign" onchange="syncBookingTotals()"><option value="bare">Bare (Plain) — R30</option><option value="glaze">Glaze (Gloss) — R70</option><option value="muse">Muse (Artistic) — R130</option><option value="couture">Couture (Deluxe 3D) — R200</option></select>
+              <select id="bookDesign" onchange="onBookingSetChange()"><option value="bare">Bare (2h) — R30</option><option value="glaze">Glaze (2h) — R70</option><option value="muse">Muse (3h) — R130</option><option value="couture">Couture (4h) — R200</option></select>
             </div>
 
             <div class="form-group">
@@ -1804,9 +997,13 @@
               <input type="text" id="clientAddress" placeholder="e.g. Beacon Bay, East London or Centurion, Gauteng" required="">
             </div>
 
-            <!-- Live Slot Selector OR Embedded Cal.com -->
-            <div class="form-group full" id="builtInSlotWrapper" style="display: block;">
-              <div id="startDateBanner" class="start-date-banner" style="display: inline-flex;">✦ Bookings open from 15 December (East London)</div>
+            <!-- Smart Duration-Aware Slot Picker -->
+            <div class="form-group full" id="builtInSlotWrapper">
+              <div class="slot-banners-row">
+                <div id="startDateBanner" class="start-date-banner" style="display: inline-flex;">✦ Bookings open from 15 December (East London)</div>
+                <div id="liveSyncBadge" class="live-sync-pill" style="display: inline-flex;">● Live Availability Synced</div>
+              </div>
+
               <label>3. Select Date (Swipe for More Days)</label>
               <div id="dateStrip" class="date-strip">
           <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-15')">
@@ -1906,38 +1103,48 @@
           </button>
         </div>
 
-              <label style="margin-top:0.85rem;">4. Available Slots for <span id="selectedDateLabel" style="color:var(--plum);">Tue, 15 Dec</span></label>
+              <div id="durationInfoBox" class="duration-info-box">⏱ <strong>Couture (Deluxe 3D)</strong> needs a <strong>4-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).</div>
+
+              <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Tue, 15 Dec</span></label>
               <div id="slotGrid" class="slot-grid">
-          <button type="button" class="slot-btn  selected" onclick="pickTimeSlot('09:00')">
+          <button type="button" class="slot-btn  selected" onclick="pickStartMin(540)">
             <span>09:00</span>
             <small>Available</small>
           </button>
         
-          <button type="button" class="slot-btn  " onclick="pickTimeSlot('11:30')">
-            <span>11:30</span>
+          <button type="button" class="slot-btn  " onclick="pickStartMin(600)">
+            <span>10:00</span>
             <small>Available</small>
           </button>
         
-          <button type="button" class="slot-btn  " onclick="pickTimeSlot('14:00')">
+          <button type="button" class="slot-btn  " onclick="pickStartMin(660)">
+            <span>11:00</span>
+            <small>Available</small>
+          </button>
+        
+          <button type="button" class="slot-btn  " onclick="pickStartMin(720)">
+            <span>12:00</span>
+            <small>Available</small>
+          </button>
+        
+          <button type="button" class="slot-btn  " onclick="pickStartMin(780)">
+            <span>13:00</span>
+            <small>Available</small>
+          </button>
+        
+          <button type="button" class="slot-btn  " onclick="pickStartMin(840)">
             <span>14:00</span>
             <small>Available</small>
           </button>
         
-          <button type="button" class="slot-btn  " onclick="pickTimeSlot('16:00')">
-            <span>16:00</span>
+          <button type="button" class="slot-btn  " onclick="pickStartMin(900)">
+            <span>15:00</span>
             <small>Available</small>
           </button>
         </div>
-              <p style="font-size:0.76rem;color:var(--text-muted);margin-top:0.35rem;">
-                Grayed-out times are already reserved. Slots include travel &amp; setup time between mobile clients.
+              <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;">
+                Grayed-out times are already booked or don't have enough consecutive hours before the next confirmed appointment.
               </p>
-            </div>
-
-            <div class="form-group full" id="calEmbedWrapper" style="display:none;">
-              <label>3. Live Auto-Synced Availability Calendar</label>
-              <div class="cal-embed-box">
-                <iframe id="calIframe" src="" style="width:100%;height:540px;border:none;"></iframe>
-              </div>
             </div>
 
             <div class="form-group">
@@ -1946,20 +1153,25 @@
             </div>
 
             <div class="form-group">
-              <label for="clientPhone">Your WhatsApp / Phone</label>
+              <label for="clientPhone">Your WhatsApp Number</label>
               <input type="tel" id="clientPhone" placeholder="e.g. 078 123 4567" required="">
             </div>
 
             <div class="form-group full">
-              <label for="clientNotes">Design Inspo / Colour Vibe (Optional)</label>
-              <textarea id="clientNotes" rows="3" placeholder="Tell me your colour palette, aesthetic vibe, or reference set from my Lookbook..."></textarea>
+              <label for="referredBy">Referred By (Optional — For 3-Referral Free Set Special!)</label>
+              <input type="text" id="referredBy" placeholder="Enter your friend’s name if someone referred you">
+            </div>
+
+            <div class="form-group full">
+              <label for="clientNotes">Design Inspo / Mbhaco Event Notes (Optional)</label>
+              <textarea id="clientNotes" rows="3" placeholder="Tell me your colour vibe, inspo set, or if you're booking a custom Match Your Mbhaco set..."></textarea>
             </div>
           </div>
 
           <div class="deposit-box">
             <div class="dep-row">
-              <span>Selected Set (<span id="bkSetLabel">Mid Claw + Couture</span>)</span>
-              <strong id="bkSetTotal">R500</strong>
+              <span>Selected Set (<span id="bkSetLabel">Mini Claw + Couture</span>)</span>
+              <strong id="bkSetTotal">R400</strong>
             </div>
             <div class="dep-row">
               <span>Mobile Travel Fee (Uber)</span>
@@ -1967,11 +1179,11 @@
             </div>
             <div class="dep-row highlight">
               <span><span class="dep-pct">50</span>% EFT Deposit Due Now</span>
-              <span id="bkDeposit" class="serif" style="font-size:1.6rem;">R250</span>
+              <span id="bkDeposit" class="serif" style="font-size:1.6rem;">R200</span>
             </div>
             <div class="dep-row" style="margin-bottom:0;font-size:0.8rem;color:var(--text-muted);">
               <span>Remaining Balance at Appointment</span>
-              <span id="bkBalance">R250 (+ travel fee)</span>
+              <span id="bkBalance">R200 (+ travel fee)</span>
             </div>
           </div>
 
@@ -1992,41 +1204,165 @@
           </div>
         </form>
 
-        <!-- Policies, EFT & Contact Sidebar -->
+        <!-- Sidebar -->
         <aside id="contact" class="sidebar-panel">
           <div class="side-block">
             <h3>Atelier Policies</h3>
             <ul class="policy-list">
-              <li data-editable="polBare"><strong>Bare Nails Only (No Soak-Offs):</strong> To keep every at-home session fresh, odor-free, and focused purely on bespoke artistry, CLAW Nails does not offer soak-offs or removals. Please have clean, bare nails ready before I arrive.</li>
-              <li data-editable="pol1"><strong>50% EFT Deposit:</strong> All bookings require a 50% EFT deposit to confirm your slot. Standard EFT is welcome — simply send your Proof of Payment via WhatsApp or Email.</li>
-              <li data-editable="pol2"><strong>3-Day Refund Policy:</strong> Cancellations made <strong>3 days (72 hours) or more</strong> before your appointment receive a full deposit refund. Cancellations made under 3 days forfeit the deposit.</li>
+              <li data-editable="polBare"><strong>Bare Nails Only (No Soak-Offs):</strong> To keep every at-home session fresh, odour-free, and focused purely on bespoke artistry, CLAW Nails does not offer soak-offs or removals. Please have clean, bare nails ready before I arrive.</li>
+              <li data-editable="pol1"><strong>50% EFT Deposit:</strong> All bookings require a 50% EFT deposit to confirm your slot. Standard EFT is welcome - send your Proof of Payment via WhatsApp or Email.</li>
+              <li data-editable="pol2"><strong>3-Day Refund Policy:</strong> Cancellations made <strong>3 days (72 hours) or more</strong> before your appointment receive a full deposit refund. Cancellations made less than 3 days before forfeit the deposit.</li>
               <li data-editable="pol3"><strong>Mobile Travel Fee:</strong> Because I travel to your door (via Uber in Gauteng, East London &amp; Potchefstroom), a travel fee is quoted based on your exact location when confirming your slot.</li>
-              <li data-editable="pol4"><strong>At-Home Setup:</strong> Please have a clear flat table/desk and a nearby power plug ready prior to your appointment.</li>
+              <li data-editable="pol4"><strong>At-Home Setup:</strong> Please have a clear flat table/desk and a nearby power plug ready before your appointment.</li>
             </ul>
           </div>
 
           <div class="side-block">
             <h3>EFT Banking Details</h3>
-            <div class="eft-card" id="eftDisplayBox" data-editable="eftDetails"><div>Bank: Standard Bank</div><div>Account No.: 10216207620</div><div>Name: ABacela</div><div>
+            <div class="eft-card" id="eftDisplayBox" data-editable="eftDetails">
+              Bank: Provided upon booking confirmation<br>
               Reference: Your Name + Booking Date<br>
               Send Proof of Payment via WhatsApp or Email.
-            </div></div>
+            </div>
           </div>
 
           <div class="side-block">
             <h3>Concierge Contact</h3>
-            <div style="display:flex;flex-direction:column;gap:0.55rem;font-size:0.92rem;">
-              <a id="contactPhoneLink" href="tel:0785639773" style="font-weight:500;color:var(--plum);">📞 <span id="displayPhone">078 563 9773</span></a>
+            <div style="display:flex;flex-direction:column;gap:0.55rem;font-size:0.9rem;">
+              <div>
+                <a id="contactWaLink" href="https://wa.me/message/TXEZHQ7V5NGPA1" target="_blank" rel="noopener" style="font-weight:600;color:var(--plum);display:block;">
+                  💬 WhatsApp: <span id="displayPhone">078 563 9773</span>
+                </a>
+                <span class="wa-only-badge">WhatsApp Texts &amp; Calls Only • No Direct Calls</span>
+              </div>
               <a id="contactEmailLink" href="mailto:clawnailsqueries@gmail.com" style="font-weight:500;color:var(--plum);">✉️ <span id="displayEmail">clawnailsqueries@gmail.com</span></a>
-              <a id="contactWaLink" href="https://wa.me/27785639773" target="_blank" rel="noopener" style="font-weight:500;color:var(--plum);">💬 Chat directly on WhatsApp</a>
+              <a id="sideIgLink" href="https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&amp;utm_source=qr" target="_blank" rel="noopener" style="font-weight:500;color:var(--plum);">📸 Instagram: <span id="sideIgHandle">@clawnails.co.za</span></a>
+              <a id="sideTtLink" href="https://www.tiktok.com/@claw_nails_" target="_blank" rel="noopener" style="font-weight:500;color:var(--plum);">🎵 TikTok: <span id="sideTtHandle">@claw_nails_</span></a>
+              <a id="sideFbLink" href="https://www.facebook.com/share/1A3tWR4GSe/?mibextid=wwXIfr" target="_blank" rel="noopener" style="font-weight:500;color:var(--plum);">📘 Facebook: CLAW Nails</a>
             </div>
           </div>
 
           <div class="side-block">
             <h3>Working Hours</h3>
-            <p id="displayHours" style="font-size:0.88rem;color:var(--text-muted);">Monday – Sunday: 09:00 – 18:00<br>3–4 curated mobile slots daily</p>
+            <p id="displayHours" style="font-size:0.88rem;color:var(--text-muted);">Monday – Sunday: 09:00 – 18:00<br>Smart time slots sized per set</p>
           </div>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Client Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Client Love</div>
+        <h2>Words From Our Clients</h2>
+        <p data-editable="reviewsSub">
+          Had your claws sculpted by CLAW Nails? Share your city, star rating, and experience below - verified client reviews are featured right here!
+        </p>
+      </div>
+
+      <div class="reviews-layout">
+        <div>
+          <div id="reviewsList" class="review-list">
+          <div class="empty-reviews">
+            <div style="font-size:1.6rem;color:#C6923B;margin-bottom:0.4rem;">★★★★★</div>
+            <h3 style="font-size:1.55rem;margin-bottom:0.3rem;">Be Our First Featured Review</h3>
+            <p style="font-size:0.88rem;">Had your claws sculpted at home in East London, Gauteng, or Potchefstroom? Leave your rating &amp; review right here!</p>
+          </div>
+        </div>
+        </div>
+
+        <form class="review-form-card" onsubmit="return false;">
+          <h3 style="font-size:1.6rem;margin-bottom:0.25rem;">Leave a Review</h3>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.1rem;">
+            Tell future clients about your at-home CLAW experience!
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:0.9rem;">
+            <div class="form-group">
+              <label for="revName">Your Name</label>
+              <input id="revName" placeholder="e.g. Lihle M." required="">
+            </div>
+
+            <div class="form-group">
+              <label for="revCity">City Where You Had Your Service</label>
+              <select id="revCity">
+                <option value="East London">East London</option>
+                <option value="Gauteng">Gauteng</option>
+                <option value="Potchefstroom">Potchefstroom</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Your Rating (Out of 5)</label>
+              <div class="star-picker" id="starPicker">
+                <button type="button" class="star-btn lit" data-val="1" onclick="setReviewStars(1)">★</button>
+                <button type="button" class="star-btn lit" data-val="2" onclick="setReviewStars(2)">★</button>
+                <button type="button" class="star-btn lit" data-val="3" onclick="setReviewStars(3)">★</button>
+                <button type="button" class="star-btn lit" data-val="4" onclick="setReviewStars(4)">★</button>
+                <button type="button" class="star-btn lit" data-val="5" onclick="setReviewStars(5)">★</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="revComment">Your Comment</label>
+              <textarea id="revComment" rows="3" placeholder="How did you love your claws &amp; mobile experience?"></textarea>
+            </div>
+
+            <div class="submit-row">
+              <button type="button" class="btn-wa" onclick="submitClientReview('whatsapp')">💬 Send Review</button>
+              <button type="button" class="btn-mail" onclick="submitClientReview('email')">✉️ Email Review</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect & Scan QR Codes Section -->
+  <section id="socials" class="socials-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Connect With Us</div>
+        <h2>Follow &amp; Scan CLAW Nails</h2>
+        <p>Scan any code with your phone camera or tap below to chat on WhatsApp and follow our latest nail reels &amp; lookbooks.</p>
+      </div>
+
+      <div class="qr-grid" id="qrGrid">
+        <div class="qr-card">
+          <span class="qr-platform">WhatsApp Business</span>
+          <h3>Chat &amp; Book</h3>
+          <div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;color=44162D&amp;bgcolor=FFFBF7&amp;margin=8&amp;data=https%3A%2F%2Fwa.me%2Fmessage%2FTXEZHQ7V5NGPA1" alt="CLAW Nails WhatsApp QR Code" loading="lazy"></div>
+          <div class="qr-handle">078 563 9773</div>
+          <div class="qr-note">WhatsApp texts &amp; calls only — no direct calls</div>
+          <a href="https://wa.me/message/TXEZHQ7V5NGPA1" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Open WhatsApp</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">Instagram</span>
+          <h3>Daily Reels &amp; Sets</h3>
+          <div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;color=44162D&amp;bgcolor=FFFBF7&amp;margin=8&amp;data=https%3A%2F%2Fwww.instagram.com%2Fclawnails.co.za%3Ffqnt%3Dbjl1a2Z2YWJlcHAw%26utm_source%3Dqr" alt="CLAW Nails Instagram QR Code" loading="lazy"></div>
+          <div class="qr-handle">@clawnails.co.za</div>
+          <div class="qr-note">Scan or tap to follow our lookbook</div>
+          <a href="https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&amp;utm_source=qr" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Follow Instagram</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">TikTok</span>
+          <h3>Nail Art &amp; Clips</h3>
+          <div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;color=44162D&amp;bgcolor=FFFBF7&amp;margin=8&amp;data=https%3A%2F%2Fwww.tiktok.com%2F%40claw_nails_" alt="CLAW Nails TikTok QR Code" loading="lazy"></div>
+          <div class="qr-handle">@claw_nails_</div>
+          <div class="qr-note">Watch 3D sculpting &amp; mobile atelier clips</div>
+          <a href="https://www.tiktok.com/@claw_nails_" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Follow TikTok</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">Facebook</span>
+          <h3>Community &amp; Updates</h3>
+          <div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;color=44162D&amp;bgcolor=FFFBF7&amp;margin=8&amp;data=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1A3tWR4GSe%2F%3Fmibextid%3DwwXIfr" alt="CLAW Nails Facebook QR Code" loading="lazy"></div>
+          <div class="qr-handle">CLAW Nails</div>
+          <div class="qr-note">Touring announcements &amp; specials</div>
+          <a href="https://www.facebook.com/share/1A3tWR4GSe/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Visit Facebook</a>
+        </div>
       </div>
     </div>
   </section>
@@ -2035,9 +1371,15 @@
   <footer>
     <div id="secretOwnerTrigger" class="footer-logo" title="CLAW Nails">CLAW</div>
     <div class="footer-script">Nails</div>
+    <div class="footer-socials" id="footerSocials">
+        <a class="footer-social-pill" href="https://wa.me/message/TXEZHQ7V5NGPA1" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="footer-social-pill" href="https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&amp;utm_source=qr" target="_blank" rel="noopener">📸 @clawnails.co.za</a>
+        <a class="footer-social-pill" href="https://www.tiktok.com/@claw_nails_" target="_blank" rel="noopener">🎵 @claw_nails_</a>
+        <a class="footer-social-pill" href="https://www.facebook.com/share/1A3tWR4GSe/?mibextid=wwXIfr" target="_blank" rel="noopener">📘 Facebook</a>
+      </div>
     <div class="footer-meta">
       Luxury Mobile Nail Atelier • Currently In <span id="footerCity">East London</span><br>
-      <span id="footerEmail">clawnailsqueries@gmail.com</span> &nbsp;•&nbsp; <span id="footerPhone">078 563 9773</span>
+      <span id="footerEmail">clawnailsqueries@gmail.com</span> &nbsp;•&nbsp; WhatsApp Only (No Direct Calls): <span id="footerPhone">078 563 9773</span>
     </div>
   </footer>
 
@@ -2048,7 +1390,7 @@
       <div class="section-eyebrow" style="font-size:1.9rem;">Private Studio</div>
       <h3 style="font-size:1.7rem;margin-bottom:0.4rem;">Owner Access</h3>
       <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        Enter your private PIN to upload photos, change your location/number, or manage slots.
+        Enter your private PIN to confirm bookings, upload photos, publish reviews, or edit settings.
       </p>
       <input type="password" inputmode="numeric" id="pinInput" placeholder="Enter Owner PIN" style="width:100%;padding:0.85rem;border:1.5px solid var(--gold-border);border-radius:12px;text-align:center;font-size:18px;letter-spacing:0.25em;margin-bottom:1rem;" onkeydown="if(event.key==='Enter') verifyOwnerPin()">
       <button class="btn-luxe" style="width:100%;" onclick="verifyOwnerPin()">Unlock Editor</button>
@@ -2077,28 +1419,234 @@
     </div>
   </div>
 
-  <!-- Owner Modal: Schedule, Start Date, Booked Slots & Cal.com -->
+  <!-- Owner Modal: Smart Bookings & Duration Manager -->
   <div class="modal-backdrop" id="scheduleModal" onclick="if(event.target===this) closeModal('scheduleModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('scheduleModal')">✕</button>
-      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Slots, Start Date &amp; Calendar</h3>
-      <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        Control when bookings open, your daily appointment times, booked slots, or connect a free <strong>Cal.com</strong> link.
+      <h3 style="font-size:1.75rem;margin-bottom:0.25rem;">Confirm Bookings &amp; Hours</h3>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;">
+        Confirm a paid client booking below — it automatically blocks the exact hours for their set! Connect a free Firebase URL to sync live to every phone instantly.
       </p>
-      <div id="scheduleFields" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
-      <button class="btn-luxe" style="width:100%;margin-top:1.2rem;" onclick="applyScheduleSettings()">Save Schedule Changes</button>
+      <div id="scheduleFields" style="display:flex;flex-direction:column;gap:0.95rem;">
+        <!-- Quick Confirm Booking Box -->
+        <div style="background:rgba(198,162,101,0.12);border:1.5px solid var(--gold);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <strong style="color:var(--plum);font-size:0.92rem;">✓ Confirm Paid Booking (Auto-Blocks Exact Hours!)</strong>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="admBkDate" value="2026-12-15">
+            </div>
+            <div class="form-group">
+              <label>Start Time</label>
+              <select id="admBkStart">
+                <option value="540">09:00</option><option value="600">10:00</option><option value="660">11:00</option><option value="720">12:00</option><option value="780">13:00</option><option value="840">14:00</option><option value="900">15:00</option><option value="960">16:00</option><option value="1020">17:00</option><option value="1080">18:00</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Set Tier (Blocks Hours)</label>
+              <select id="admBkTier">
+                <option value="bare">Bare — Blocks 2h</option><option value="glaze">Glaze — Blocks 2h</option><option value="muse">Muse — Blocks 3h</option><option value="couture">Couture — Blocks 4h</option>
+                <option value="dayoff">🚫 Block Whole Day Off</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Client Name (Private)</label>
+              <input id="admBkClient" placeholder="e.g. Amara (Paid 50%)">
+            </div>
+          </div>
+          <button type="button" class="btn-luxe" onclick="confirmClientBooking()">✓ Confirm &amp; Block Slots Now</button>
+        </div>
+
+        <!-- Active Confirmed Bookings List -->
+        <div>
+          <strong style="color:var(--plum);font-size:0.86rem;display:block;margin-bottom:0.45rem;">Confirmed / Blocked Slots (0)</strong>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;max-height:210px;overflow-y:auto;"><p style="font-size:0.82rem;color:var(--text-muted);">No confirmed bookings blocked yet.</p></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);">
+
+        <!-- Live Firebase Sync URL -->
+        <div class="form-group">
+          <label>Live Instant Sync URL (Optional — Free Firebase Realtime DB)</label>
+          <input id="edFirebaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="">
+          <small style="font-size:0.72rem;color:var(--text-muted);">Paste your free Firebase URL once + click Save Site. After that, confirming/freeing bookings on your phone updates every client live in 1 second!</small>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Bookings Open From</label>
+            <input type="date" id="edStartDate" value="2026-12-15">
+          </div>
+          <div class="form-group">
+            <label>Working Hours (Start / End)</label>
+            <div style="display:flex;gap:0.4rem;">
+              <input type="number" id="edStartH" min="6" max="15" value="9" title="Start Hour (e.g. 9)">
+              <input type="number" id="edEndH" min="14" max="22" value="19" title="Finish Cutoff Hour (e.g. 19)">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Working Days</label>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="0" style="width:18px;height:18px;" checked=""> Sun
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="1" style="width:18px;height:18px;" checked=""> Mon
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="2" style="width:18px;height:18px;" checked=""> Tue
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="3" style="width:18px;height:18px;" checked=""> Wed
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="4" style="width:18px;height:18px;" checked=""> Thu
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="5" style="width:18px;height:18px;" checked=""> Fri
+              </label>
+            
+              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
+                <input type="checkbox" class="ed-day-cb" value="6" style="width:18px;height:18px;" checked=""> Sat
+              </label>
+            
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hours Text (Sidebar Display)</label>
+          <textarea id="edHoursText" rows="2">Monday – Sunday: 09:00 – 18:00
+Smart time slots sized per set</textarea>
+        </div>
+
+        <button type="button" class="btn-luxe" style="width:100%;" onclick="applyScheduleSettings()">Save Schedule Settings</button>
+      </div>
     </div>
   </div>
 
-  <!-- Owner Modal: Location, Phone Number, Prices, Deposit %, Import Photos -->
+  <!-- Owner Modal: Verified Reviews Manager -->
+  <div class="modal-backdrop" id="reviewsModal" onclick="if(event.target===this) closeModal('reviewsModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('reviewsModal')">✕</button>
+      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Manage Verified Reviews</h3>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;">
+        Add approved client reviews sent to your WhatsApp/Email, then click <strong>💾 Save Site</strong> to publish them live!
+      </p>
+      <div id="reviewsAdminBody" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
+    </div>
+  </div>
+
+  <!-- Owner Modal: Location, Socials, Prices, Durations & Import Photos -->
   <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
-      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Number &amp; Prices</h3>
+      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Socials &amp; Prices</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        Switch your current city, change your phone number, adjust your deposit %, or import photos from an older saved file.
+        Import your photos from your previous site, switch cities, edit your WhatsApp/socials, or adjust prices &amp; hours per tier.
       </p>
-      <div id="settingsFields" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+      <div id="settingsFields" style="display:flex;flex-direction:column;gap:0.85rem;">
+        <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.78rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.14);color:var(--plum);font-weight:700;font-size:0.84rem;">
+          📥 1-Click Import My Nail Photos From Previous index.html
+        </button>
+
+        <hr style="border:none;border-top:1px solid var(--border);">
+
+        <div class="form-group">
+          <label>Quick Switch: Where Are You Currently?</label>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+            <button type="button" onclick="quickSetCity('East London')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 East London</button>
+            <button type="button" onclick="quickSetCity('Gauteng')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Gauteng</button>
+            <button type="button" onclick="quickSetCity('Potchefstroom')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Potchefstroom</button>
+          </div>
+          <input id="edCurCity" value="East London">
+        </div>
+
+        <div class="form-group"><label>Upcoming City</label><input id="edNextCity" value="Gauteng &amp; Potchefstroom"></div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>WhatsApp Number (Displayed)</label>
+            <input id="edPhone" value="078 563 9773" oninput="document.getElementById('edWa').value = phoneToWhatsApp(this.value)">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Booking Digits (27...)</label>
+            <input id="edWa" value="27785639773">
+          </div>
+        </div>
+
+        <div class="form-group"><label>WhatsApp Direct QR Link</label><input id="edWaLink" value="https://wa.me/message/TXEZHQ7V5NGPA1"></div>
+
+        <div class="form-grid">
+          <div class="form-group"><label>Email Address</label><input id="edEmail" value="clawnailsqueries@gmail.com"></div>
+          <div class="form-group"><label>Deposit (%)</label><input type="number" id="edDepositPct" min="0" max="100" value="50"></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);">
+        <strong style="color:var(--plum);font-size:0.86rem;">Social Media Links &amp; Handles</strong>
+        <div class="form-grid">
+          <div class="form-group"><label>Instagram @</label><input id="edIgH" value="@clawnails.co.za"></div>
+          <div class="form-group"><label>Instagram URL</label><input id="edIgU" value="https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&amp;utm_source=qr"></div>
+          <div class="form-group"><label>TikTok @</label><input id="edTtH" value="@claw_nails_"></div>
+          <div class="form-group"><label>TikTok URL</label><input id="edTtU" value="https://www.tiktok.com/@claw_nails_"></div>
+        </div>
+        <div class="form-group"><label>Facebook URL</label><input id="edFbU" value="https://www.facebook.com/share/1A3tWR4GSe/?mibextid=wwXIfr"></div>
+        <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="9773"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border);">
+        <strong style="color:var(--plum);font-size:0.86rem;">Length Prices (R)</strong>
+        <div class="form-grid">
+          <div class="form-group"><label>Mini Claw</label><input type="number" id="pr_len_mini" value="200"></div><div class="form-group"><label>Mid Claw</label><input type="number" id="pr_len_mid" value="300"></div><div class="form-group"><label>Max Claw</label><input type="number" id="pr_len_max" value="400"></div>
+        </div>
+
+        <strong style="color:var(--plum);font-size:0.86rem;">Design Prices (R) &amp; Slot Block Hours</strong>
+        <div class="form-grid">
+          
+            <div class="form-group">
+              <label>Bare Price (R)</label>
+              <input type="number" id="pr_des_bare" value="30">
+            </div>
+            <div class="form-group">
+              <label>Bare Hours Blocked</label>
+              <input type="number" step="0.5" min="1" max="8" id="hr_des_bare" value="2">
+            </div>
+          
+            <div class="form-group">
+              <label>Glaze Price (R)</label>
+              <input type="number" id="pr_des_glaze" value="70">
+            </div>
+            <div class="form-group">
+              <label>Glaze Hours Blocked</label>
+              <input type="number" step="0.5" min="1" max="8" id="hr_des_glaze" value="2">
+            </div>
+          
+            <div class="form-group">
+              <label>Muse Price (R)</label>
+              <input type="number" id="pr_des_muse" value="130">
+            </div>
+            <div class="form-group">
+              <label>Muse Hours Blocked</label>
+              <input type="number" step="0.5" min="1" max="8" id="hr_des_muse" value="3">
+            </div>
+          
+            <div class="form-group">
+              <label>Couture Price (R)</label>
+              <input type="number" id="pr_des_couture" value="200">
+            </div>
+            <div class="form-group">
+              <label>Couture Hours Blocked</label>
+              <input type="number" step="0.5" min="1" max="8" id="hr_des_couture" value="4">
+            </div>
+          
+        </div>
+      </div>
       <button class="btn-luxe" style="width:100%;margin-top:1.2rem;" onclick="applyGeneralSettings()">Apply Changes</button>
     </div>
   </div>
@@ -2106,7 +1654,8 @@
   <!-- Private Owner Edit Toolbar -->
   <div class="editor-bar">
     <button class="ed-gold" onclick="addNewPortfolioItem()">+ Set</button>
-    <button class="ed-soft" onclick="openScheduleModal()">📅 Slots</button>
+    <button class="ed-soft" onclick="openScheduleModal()">📅 Bookings</button>
+    <button class="ed-soft" onclick="openReviewsModal()">⭐ Reviews</button>
     <button class="ed-soft" onclick="openSettingsModal()">⚙️ Settings</button>
     <button class="ed-save" onclick="downloadEditedWebsite()">💾 Save Site</button>
     <button class="ed-exit" onclick="exitEditMode()">Exit</button>
@@ -2114,7 +1663,7 @@
 
   <input type="file" id="photoUploader" accept="image/*" style="display:none">
   <input type="file" id="oldSiteImporter" accept=".html,text/html" style="display:none">
-  <div id="toast" class="toast">Photo uploaded to "Glazed Pearl Mini Natural"!</div>
+  <div id="toast" class="toast">Set removed.</div>
 
   <!-- Editable Site Data -->
   <script id="claw-site-data" type="application/json">{
@@ -2126,7 +1675,16 @@
   "contact": {
     "phoneDisplay": "078 563 9773",
     "whatsappNumber": "27785639773",
+    "whatsappDirectLink": "https://wa.me/message/TXEZHQ7V5NGPA1",
     "email": "clawnailsqueries@gmail.com"
+  },
+  "socials": {
+    "instagramHandle": "@clawnails.co.za",
+    "instagramUrl": "https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&utm_source=qr",
+    "tiktokHandle": "@claw_nails_",
+    "tiktokUrl": "https://www.tiktok.com/@claw_nails_",
+    "facebookName": "CLAW Nails",
+    "facebookUrl": "https://www.facebook.com/share/1A3tWR4GSe/?mibextid=wwXIfr"
   },
   "policy": {
     "depositPercent": 50,
@@ -2134,7 +1692,7 @@
   },
   "schedule": {
     "bookingsStartDate": "2026-12-15",
-    "hoursText": "Monday – Sunday: 09:00 – 18:00\n3–4 curated mobile slots daily",
+    "hoursText": "Monday – Sunday: 09:00 – 18:00\nSmart time slots sized per set",
     "workingDays": [
       0,
       1,
@@ -2144,15 +1702,13 @@
       5,
       6
     ],
-    "dailySlots": [
-      "09:00",
-      "11:30",
-      "14:00",
-      "16:00"
-    ],
-    "bookedSlots": {},
-    "calComUrl": ""
+    "workStartHour": 9,
+    "workEndHour": 19,
+    "slotStepMinutes": 60,
+    "firebaseDbUrl": "https://clawnails-f75c8-default-rtdb.europe-west1.firebasedatabase.app/",
+    "confirmedBookings": []
   },
+  "reviews": [],
   "lengths": [
     {
       "id": "mini",
@@ -2179,6 +1735,7 @@
       "name": "Bare",
       "subtag": "Plain",
       "price": 30,
+      "durationHours": 2,
       "desc": "One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art."
     },
     {
@@ -2186,6 +1743,7 @@
       "name": "Glaze",
       "subtag": "Gloss",
       "price": 70,
+      "durationHours": 2,
       "desc": "Classic gel polish, glazed pearl shimmer, soft ombré fades, or timeless French tips."
     },
     {
@@ -2193,6 +1751,7 @@
       "name": "Muse",
       "subtag": "Artistic",
       "price": 130,
+      "durationHours": 3,
       "desc": "Moderate hand-painted nail art: delicate florals, wavy French, swirls, chrome accents, hearts, or aura blends."
     },
     {
@@ -2200,6 +1759,7 @@
       "name": "Couture",
       "subtag": "Deluxe 3D",
       "price": 200,
+      "durationHours": 4,
       "desc": "Advanced custom artistry: sculpted 3D florals & shells, character art, molten gold chrome, gems, and intricate mixed-media sets."
     }
   ],
@@ -2353,51 +1913,41 @@
 
   <script>
     let siteData = JSON.parse(document.getElementById('claw-site-data').textContent);
-
-    // Resolve default Dec 15 opening date to current year cleanly
-    if (!siteData.schedule.bookingsStartDate || siteData.schedule.bookingsStartDate === 'AUTO_DEC_15') {
-      siteData.schedule.bookingsStartDate = `${new Date().getFullYear()}-12-15`;
-    }
+    if (!Array.isArray(siteData.reviews)) siteData.reviews = [];
+    if (!Array.isArray(siteData.schedule.confirmedBookings)) siteData.schedule.confirmedBookings = [];
 
     let selectedLengthId = 'mid';
     let selectedDesignId = 'couture';
     let selectedDateIso = '';
-    let selectedTime = '';
+    let selectedStartMin = null;
     let activeFilter = 'all';
     let uploadingItemId = null;
     let lastBookingMessage = '';
+    let selectedReviewStars = 5;
 
     // 1. Animated Luxury Silk Waves Hero Canvas
     function startSilkCanvas() {
       const canvas = document.getElementById('silkCanvas');
       const ctx = canvas.getContext('2d');
-      let w, h, dpr;
-      let t = 0;
+      let w, h, dpr, t = 0;
 
       const particles = Array.from({ length: 24 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 2 + 0.8,
-        speed: Math.random() * 0.00035 + 0.00015,
-        phase: Math.random() * Math.PI * 2
+        x: Math.random(), y: Math.random(), r: Math.random() * 2 + 0.8,
+        speed: Math.random() * 0.00035 + 0.00015, phase: Math.random() * Math.PI * 2
       }));
 
       function resize() {
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
       window.addEventListener('resize', resize);
       resize();
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
         t += 0.0065;
-
         const lines = 11;
         for (let i = 0; i < lines; i++) {
           ctx.beginPath();
@@ -2406,54 +1956,37 @@
             ? `rgba(198, 162, 101, ${0.22 + (i / lines) * 0.14})`
             : `rgba(68, 22, 45, ${0.09 + (i / lines) * 0.14})`;
           ctx.lineWidth = isGold ? 1.1 : 0.85;
-
           const baseY = h * 0.44 + (i - lines / 2) * 14;
           for (let x = -20; x <= w + 20; x += 24) {
             const norm = x / w;
-            const wave1 = Math.sin(norm * 4.2 + t + i * 0.16) * 40;
-            const wave2 = Math.cos(norm * 2.4 - t * 0.7 + i * 0.1) * 24;
-            const y = baseY + wave1 + wave2;
-            if (x === -20) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+            const y = baseY + Math.sin(norm * 4.2 + t + i * 0.16) * 40 + Math.cos(norm * 2.4 - t * 0.7 + i * 0.1) * 24;
+            if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.stroke();
         }
-
         particles.forEach(p => {
           p.y -= p.speed;
           if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
           const alpha = 0.25 + 0.35 * Math.sin(t * 2 + p.phase);
           ctx.fillStyle = `rgba(198, 162, 101, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
         });
-
         requestAnimationFrame(draw);
       }
       draw();
     }
 
-    // 2. Secret Private Owner Unlock (5 Taps on Footer "CLAW" OR #owner)
-    let tapCount = 0;
-    let tapTimer = null;
-
+    // 2. Secret Private Owner Unlock
+    let tapCount = 0, tapTimer = null;
     function setupSecretOwnerUnlock() {
-      const trigger = document.getElementById('secretOwnerTrigger');
-      trigger.addEventListener('click', () => {
+      document.getElementById('secretOwnerTrigger').addEventListener('click', () => {
         tapCount++;
         clearTimeout(tapTimer);
         tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          promptOwnerPin();
-        }
+        if (tapCount >= 5) { tapCount = 0; promptOwnerPin(); }
       });
-
       if (window.location.hash === '#owner') promptOwnerPin();
-      window.addEventListener('hashchange', () => {
-        if (window.location.hash === '#owner') promptOwnerPin();
-      });
+      window.addEventListener('hashchange', () => { if (window.location.hash === '#owner') promptOwnerPin(); });
     }
 
     function promptOwnerPin() {
@@ -2464,21 +1997,15 @@
     }
 
     function verifyOwnerPin() {
-      const entered = document.getElementById('pinInput').value.trim();
-      const expected = String(siteData.ownerPin || '9773');
-      if (entered === expected) {
+      if (document.getElementById('pinInput').value.trim() === String(siteData.ownerPin || '9773')) {
         closeModal('pinModal');
-        enterEditMode();
+        document.body.classList.add('edit-mode');
+        document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
+        showToast('Owner Mode Unlocked! Tap 📅 Bookings to confirm slots or ⚙️ Settings to import photos.');
       } else {
         showToast('Incorrect PIN.');
         document.getElementById('pinInput').value = '';
       }
-    }
-
-    function enterEditMode() {
-      document.body.classList.add('edit-mode');
-      document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
-      showToast('Owner Mode Unlocked! Tap Settings to import photos, change location, or change number.');
     }
 
     function exitEditMode() {
@@ -2488,7 +2015,53 @@
       showToast('Exited Owner Mode.');
     }
 
-    // 3. Core Initialization
+    // 3. Firebase Live Sync Helpers (100% Optional — Works Offline Too!)
+    function getFirebaseBaseUrl() {
+      const u = (siteData.schedule.firebaseDbUrl || '').trim();
+      return u ? u.replace(/\/+$/, '') : '';
+    }
+
+    async function fetchLiveBookingsFromFirebase() {
+      const base = getFirebaseBaseUrl();
+      const badge = document.getElementById('liveSyncBadge');
+      if (!base) { badge.style.display = 'none'; return; }
+      try {
+        const res = await fetch(`${base}/confirmedBookings.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Fetch failed');
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          siteData.schedule.confirmedBookings = data.filter(Boolean);
+        } else if (data && typeof data === 'object') {
+          siteData.schedule.confirmedBookings = Object.values(data).filter(Boolean);
+        } else {
+          siteData.schedule.confirmedBookings = [];
+        }
+        badge.style.display = 'inline-flex';
+        renderCalendarUI();
+      } catch (e) {
+        badge.style.display = 'none';
+      }
+    }
+
+    async function pushLiveBookingsToFirebase() {
+      const base = getFirebaseBaseUrl();
+      if (!base) return false;
+      try {
+        const res = await fetch(`${base}/confirmedBookings.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(siteData.schedule.confirmedBookings)
+        });
+        if (!res.ok) throw new Error('Save failed');
+        document.getElementById('liveSyncBadge').style.display = 'inline-flex';
+        return true;
+      } catch (e) {
+        showToast('Could not sync to Firebase — check your Firebase URL & Rules.');
+        return false;
+      }
+    }
+
+    // 4. Init
     function init() {
       startSilkCanvas();
       setupSecretOwnerUnlock();
@@ -2497,8 +2070,11 @@
       renderBookingSelects();
       renderGallery();
       renderCalendarUI();
+      renderReviews();
+      renderSocialsAndQR();
       updateBuilderSummary();
       syncBookingTotals();
+      fetchLiveBookingsFromFirebase();
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2506,78 +2082,125 @@
           btn.classList.add('active');
           activeFilter = btn.dataset.filter;
           renderGallery();
+          document.getElementById('galleryGrid').scrollTo({ left: 0, behavior: 'smooth' });
         });
       });
 
+      document.getElementById('galleryGrid').addEventListener('scroll', updateSwipeCounter, { passive: true });
       document.getElementById('photoUploader').addEventListener('change', handlePhotoUpload);
       document.getElementById('oldSiteImporter').addEventListener('change', handleImportOldSite);
     }
 
-    function getLength(id) {
-      return siteData.lengths.find(l => l.id === id) || siteData.lengths[0];
-    }
+    function getLength(id) { return siteData.lengths.find(l => l.id === id) || siteData.lengths[0]; }
+    function getDesign(id) { return siteData.designs.find(d => d.id === id) || siteData.designs[0]; }
+    function getDepositPct() { return Number(siteData.policy.depositPercent) || 50; }
+    function calcDeposit(total) { return Math.round(total * (getDepositPct() / 100)); }
 
-    function getDesign(id) {
-      return siteData.designs.find(d => d.id === id) || siteData.designs[0];
-    }
-
-    function getDepositPct() {
-      return Number(siteData.policy.depositPercent) || 50;
-    }
-
-    function calcDeposit(total) {
-      return Math.round(total * (getDepositPct() / 100));
-    }
-
-    // Auto-format South African phone number to WhatsApp international format
     function phoneToWhatsApp(phoneStr) {
       let digits = String(phoneStr || '').replace(/\D/g, '');
-      if (digits.startsWith('0') && digits.length === 10) {
-        return '27' + digits.slice(1);
-      }
+      if (digits.startsWith('0') && digits.length === 10) return '27' + digits.slice(1);
       return digits;
+    }
+
+    function minToTimeStr(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     }
 
     function syncAllDisplayInfo() {
       const curCity = siteData.tour.currentCity || 'East London';
       const nextCity = siteData.tour.nextCity || 'Gauteng & Potchefstroom';
       const pct = getDepositPct();
+      const waDirect = siteData.contact.whatsappDirectLink || `https://wa.me/${siteData.contact.whatsappNumber}`;
 
       document.getElementById('tourCurrentCity').textContent = curCity;
       document.getElementById('tourNextCity').textContent = nextCity;
       document.getElementById('heroCurrentCity').textContent = curCity;
       document.getElementById('footerCity').textContent = curCity;
 
-      // Update dynamic city pills highlighting where she currently is!
       const allCities = ['East London', 'Gauteng', 'Potchefstroom'];
-      const pillsHtml = allCities.map(c => {
+      document.getElementById('cityPillsContainer').innerHTML = allCities.map(c => {
         const isCurrent = curCity.toLowerCase().includes(c.toLowerCase());
         return `<span class="city-pill ${isCurrent ? 'live-now' : ''}">${isCurrent ? '✨ Currently Here: ' : '📍 '}${c}</span>`;
       }).join('') + `<span class="city-pill">🚗 Travel Fee Quoted By Location</span>`;
-      document.getElementById('cityPillsContainer').innerHTML = pillsHtml;
 
-      // Pre-select current city in booking dropdown if it matches
       const citySelect = document.getElementById('clientCity');
-      const matchedOpt = Array.from(citySelect.options).find(opt =>
-        curCity.toLowerCase().includes(opt.value.toLowerCase())
-      );
+      const matchedOpt = Array.from(citySelect.options).find(opt => curCity.toLowerCase().includes(opt.value.toLowerCase()));
       if (matchedOpt) citySelect.value = matchedOpt.value;
 
-      // Sync deposit percentage labels everywhere
       document.querySelectorAll('.dep-pct').forEach(el => { el.textContent = pct; });
 
-      // Sync contact links
       document.getElementById('displayPhone').textContent = siteData.contact.phoneDisplay;
       document.getElementById('displayEmail').textContent = siteData.contact.email;
       document.getElementById('footerPhone').textContent = siteData.contact.phoneDisplay;
       document.getElementById('footerEmail').textContent = siteData.contact.email;
-      document.getElementById('contactPhoneLink').href = `tel:${siteData.contact.phoneDisplay.replace(/\s+/g, '')}`;
+      document.getElementById('contactWaLink').href = waDirect;
+      document.getElementById('mbhacoWaBtn').href = waDirect;
       document.getElementById('contactEmailLink').href = `mailto:${siteData.contact.email}`;
-      document.getElementById('contactWaLink').href = `https://wa.me/${siteData.contact.whatsappNumber}`;
       document.getElementById('displayHours').innerHTML = (siteData.schedule.hoursText || '').replace(/\n/g, '<br />');
+
+      const s = siteData.socials;
+      document.getElementById('sideIgLink').href = s.instagramUrl;
+      document.getElementById('sideIgHandle').textContent = s.instagramHandle;
+      document.getElementById('sideTtLink').href = s.tiktokUrl;
+      document.getElementById('sideTtHandle').textContent = s.tiktokHandle;
+      document.getElementById('sideFbLink').href = s.facebookUrl;
+
+      document.getElementById('footerSocials').innerHTML = `
+        <a class="footer-social-pill" href="${waDirect}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="footer-social-pill" href="${s.instagramUrl}" target="_blank" rel="noopener">📸 ${s.instagramHandle}</a>
+        <a class="footer-social-pill" href="${s.tiktokUrl}" target="_blank" rel="noopener">🎵 ${s.tiktokHandle}</a>
+        <a class="footer-social-pill" href="${s.facebookUrl}" target="_blank" rel="noopener">📘 Facebook</a>
+      `;
     }
 
-    // 4. Pricing Builder
+    // 5. QR Codes & Socials
+    function qrUrlFor(link) {
+      return `https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=44162D&bgcolor=FFFBF7&margin=8&data=${encodeURIComponent(link)}`;
+    }
+
+    function renderSocialsAndQR() {
+      const s = siteData.socials;
+      const waDirect = siteData.contact.whatsappDirectLink || `https://wa.me/${siteData.contact.whatsappNumber}`;
+
+      document.getElementById('qrGrid').innerHTML = `
+        <div class="qr-card">
+          <span class="qr-platform">WhatsApp Business</span>
+          <h3>Chat &amp; Book</h3>
+          <div class="qr-frame"><img src="${qrUrlFor(waDirect)}" alt="CLAW Nails WhatsApp QR Code" loading="lazy" /></div>
+          <div class="qr-handle">${siteData.contact.phoneDisplay}</div>
+          <div class="qr-note">WhatsApp texts &amp; calls only — no direct calls</div>
+          <a href="${waDirect}" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Open WhatsApp</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">Instagram</span>
+          <h3>Daily Reels &amp; Sets</h3>
+          <div class="qr-frame"><img src="${qrUrlFor(s.instagramUrl)}" alt="CLAW Nails Instagram QR Code" loading="lazy" /></div>
+          <div class="qr-handle">${s.instagramHandle}</div>
+          <div class="qr-note">Scan or tap to follow our lookbook</div>
+          <a href="${s.instagramUrl}" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Follow Instagram</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">TikTok</span>
+          <h3>Nail Art &amp; Clips</h3>
+          <div class="qr-frame"><img src="${qrUrlFor(s.tiktokUrl)}" alt="CLAW Nails TikTok QR Code" loading="lazy" /></div>
+          <div class="qr-handle">${s.tiktokHandle}</div>
+          <div class="qr-note">Watch 3D sculpting &amp; mobile atelier clips</div>
+          <a href="${s.tiktokUrl}" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Follow TikTok</a>
+        </div>
+        <div class="qr-card">
+          <span class="qr-platform">Facebook</span>
+          <h3>Community &amp; Updates</h3>
+          <div class="qr-frame"><img src="${qrUrlFor(s.facebookUrl)}" alt="CLAW Nails Facebook QR Code" loading="lazy" /></div>
+          <div class="qr-handle">${s.facebookName}</div>
+          <div class="qr-note">Touring announcements &amp; specials</div>
+          <a href="${s.facebookUrl}" target="_blank" rel="noopener" class="btn-luxe" style="width:100%;">Visit Facebook</a>
+        </div>
+      `;
+    }
+
+    // 6. Pricing Builder
     function renderPricingOptions() {
       document.getElementById('lengthOptions').innerHTML = siteData.lengths.map(item => `
         <div class="option-card ${item.id === selectedLengthId ? 'selected' : ''}" onclick="selectLength('${item.id}')">
@@ -2596,6 +2219,7 @@
             <span class="option-price">R${item.price}</span>
           </div>
           <p class="option-desc">${item.desc}</p>
+          <span class="option-dur-pill">⏱ Reserves ${item.durationHours || 2} hrs (incl. mobile travel buffer)</span>
         </div>
       `).join('');
     }
@@ -2605,7 +2229,7 @@
       renderPricingOptions();
       updateBuilderSummary();
       document.getElementById('bookLength').value = id;
-      syncBookingTotals();
+      onBookingSetChange();
     }
 
     function selectDesign(id) {
@@ -2613,17 +2237,15 @@
       renderPricingOptions();
       updateBuilderSummary();
       document.getElementById('bookDesign').value = id;
-      syncBookingTotals();
+      onBookingSetChange();
     }
 
     function updateBuilderSummary() {
-      const l = getLength(selectedLengthId);
-      const d = getDesign(selectedDesignId);
-      const total = Number(l.price) + Number(d.price);
-      const dep = calcDeposit(total);
-      const pct = getDepositPct();
+      const l = getLength(selectedLengthId), d = getDesign(selectedDesignId);
+      const total = Number(l.price) + Number(d.price), dep = calcDeposit(total), pct = getDepositPct();
+      const hrs = Number(d.durationHours) || 2;
       document.getElementById('summaryFormula').textContent = `${l.name} (R${l.price}) + ${d.name} (R${d.price})`;
-      document.getElementById('summaryDepositNote').textContent = `${pct}% EFT Deposit to secure slot: R${dep} • Travel fee quoted via Uber by location`;
+      document.getElementById('summaryDepositNote').textContent = `${pct}% EFT Deposit: R${dep} • Reserves ${hrs}-hour mobile window (incl. travel buffer)`;
       document.getElementById('summaryDeposit').textContent = `R${dep}`;
       document.getElementById('summaryTotal').textContent = `R${total}`;
     }
@@ -2631,73 +2253,107 @@
     function proceedToBooking() {
       document.getElementById('bookLength').value = selectedLengthId;
       document.getElementById('bookDesign').value = selectedDesignId;
-      syncBookingTotals();
+      onBookingSetChange();
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     }
 
     function renderBookingSelects() {
-      const lenSel = document.getElementById('bookLength');
-      const desSel = document.getElementById('bookDesign');
+      const lenSel = document.getElementById('bookLength'), desSel = document.getElementById('bookDesign');
       lenSel.innerHTML = siteData.lengths.map(l => `<option value="${l.id}">${l.name} — R${l.price}</option>`).join('');
-      desSel.innerHTML = siteData.designs.map(d => `<option value="${d.id}">${d.name} (${d.subtag || ''}) — R${d.price}</option>`).join('');
-      lenSel.value = selectedLengthId;
-      desSel.value = selectedDesignId;
+      desSel.innerHTML = siteData.designs.map(d => `<option value="${d.id}">${d.name} (${d.durationHours || 2}h) — R${d.price}</option>`).join('');
+      lenSel.value = selectedLengthId; desSel.value = selectedDesignId;
+    }
+
+    function onBookingSetChange() {
+      syncBookingTotals();
+      renderCalendarUI();
     }
 
     function syncBookingTotals() {
       const l = getLength(document.getElementById('bookLength').value);
       const d = getDesign(document.getElementById('bookDesign').value);
-      const total = Number(l.price) + Number(d.price);
-      const dep = calcDeposit(total);
-      const bal = total - dep;
+      const total = Number(l.price) + Number(d.price), dep = calcDeposit(total), bal = total - dep;
       document.getElementById('bkSetLabel').textContent = `${l.name} + ${d.name}`;
       document.getElementById('bkSetTotal').textContent = `R${total}`;
       document.getElementById('bkDeposit').textContent = `R${dep}`;
       document.getElementById('bkBalance').textContent = `R${bal} (+ travel fee)`;
     }
 
-    // 5. Smart Available Slots (Respects Bookings Opening Start Date!)
+    // ========================================================
+    // 7. SMART VARIABLE-DURATION SLOT BLOCKING ENGINE
+    // ========================================================
     function formatIsoDate(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
     }
 
     function getEffectiveStartDate() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
       const startIso = siteData.schedule.bookingsStartDate;
       if (startIso) {
         const startDt = new Date(startIso + 'T00:00:00');
-        if (!isNaN(startDt.getTime()) && startDt > today) {
-          return startDt;
-        }
+        if (!isNaN(startDt.getTime()) && startDt > today) return startDt;
       }
       return today;
     }
 
-    function renderCalendarUI() {
-      const calUrl = (siteData.schedule.calComUrl || '').trim();
-      const builtInWrap = document.getElementById('builtInSlotWrapper');
-      const calWrap = document.getElementById('calEmbedWrapper');
+    function getActiveBookingDurationHours() {
+      const desId = document.getElementById('bookDesign').value || selectedDesignId;
+      const d = getDesign(desId);
+      return Number(d.durationHours) || 2;
+    }
 
-      if (calUrl) {
-        builtInWrap.style.display = 'none';
-        calWrap.style.display = 'block';
-        document.getElementById('calIframe').src = calUrl;
-        return;
+    function getCandidateStartMinutes() {
+      const startH = Number(siteData.schedule.workStartHour) || 9;
+      const endH = Number(siteData.schedule.workEndHour) || 19;
+      const step = Number(siteData.schedule.slotStepMinutes) || 60;
+      const list = [];
+      for (let m = startH * 60; m <= (endH - 1) * 60; m += step) {
+        list.push(m);
+      }
+      return list;
+    }
+
+    // Checks if a proposed [startMin, startMin + durationHours*60) fits without overlapping ANY confirmed booking!
+    function checkSlotStatus(dateIso, startMin, durationHours) {
+      const endLimit = (Number(siteData.schedule.workEndHour) || 19) * 60;
+      const proposedEnd = startMin + Math.round(durationHours * 60);
+      const dayBookings = (siteData.schedule.confirmedBookings || []).filter(b => b.date === dateIso);
+
+      // Directly inside an existing booking?
+      for (const b of dayBookings) {
+        if (startMin >= b.startMin && startMin < b.endMin) {
+          return { available: false, reason: 'Booked' };
+        }
       }
 
-      builtInWrap.style.display = 'block';
-      calWrap.style.display = 'none';
+      // Runs past end of workday?
+      if (proposedEnd > endLimit) {
+        return { available: false, reason: 'Too late' };
+      }
 
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const startDt = getEffectiveStartDate();
-      const startIso = formatIsoDate(startDt);
+      // Overlaps into an upcoming confirmed booking?
+      for (const b of dayBookings) {
+        if (startMin < b.endMin && proposedEnd > b.startMin) {
+          return { available: false, reason: 'Overlap' };
+        }
+      }
 
-      // Show chic banner if bookings open on a future date (e.g., 15 Dec)
+      return { available: true, reason: 'Available' };
+    }
+
+    function dateHasAnyOpenSlot(dateIso, durationHours) {
+      return getCandidateStartMinutes().some(m => checkSlotStatus(dateIso, m, durationHours).available);
+    }
+
+    function renderCalendarUI() {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const startDt = getEffectiveStartDate(), startIso = formatIsoDate(startDt);
+      const des = getDesign(document.getElementById('bookDesign').value || selectedDesignId);
+      const durHrs = Number(des.durationHours) || 2;
+
+      document.getElementById('durationInfoBox').innerHTML =
+        `⏱ <strong>${des.name} (${des.subtag || 'Set'})</strong> needs a <strong>${durHrs}-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).`;
+
       const banner = document.getElementById('startDateBanner');
       if (startDt > today) {
         const niceStart = startDt.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long' });
@@ -2707,32 +2363,26 @@
         banner.style.display = 'none';
       }
 
-      const strip = document.getElementById('dateStrip');
       const days = [];
-      for (let i = 0; i < 16; i++) {
-        const dt = new Date(startDt);
-        dt.setDate(startDt.getDate() + i);
-        days.push(dt);
-      }
+      for (let i = 0; i < 16; i++) { const dt = new Date(startDt); dt.setDate(startDt.getDate() + i); days.push(dt); }
 
-      // Reset selected date if it's before the allowed start date
       if (!selectedDateIso || selectedDateIso < startIso) {
-        const firstOpen = days.find(dt => siteData.schedule.workingDays.includes(dt.getDay())) || days[0];
+        const firstOpen = days.find(dt => {
+          const iso = formatIsoDate(dt);
+          return siteData.schedule.workingDays.includes(dt.getDay()) && dateHasAnyOpenSlot(iso, durHrs);
+        }) || days[0];
         selectedDateIso = formatIsoDate(firstOpen);
       }
 
       const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-      strip.innerHTML = days.map(dt => {
+      document.getElementById('dateStrip').innerHTML = days.map(dt => {
         const iso = formatIsoDate(dt);
         const isOpenDay = siteData.schedule.workingDays.includes(dt.getDay());
-        const bookedForDay = siteData.schedule.bookedSlots[iso] || [];
-        const allBooked = bookedForDay.length >= siteData.schedule.dailySlots.length;
-        const disabled = !isOpenDay || allBooked;
-
+        const hasOpen = isOpenDay && dateHasAnyOpenSlot(iso, durHrs);
         return `
-          <button type="button" class="date-chip ${iso === selectedDateIso ? 'selected' : ''}" ${disabled ? 'disabled' : ''} onclick="selectBookingDate('${iso}')">
+          <button type="button" class="date-chip ${iso === selectedDateIso ? 'selected' : ''}" ${!hasOpen ? 'disabled' : ''} onclick="selectBookingDate('${iso}')">
             <span class="dc-day">${dayNames[dt.getDay()]}</span>
             <span class="dc-num">${dt.getDate()}</span>
             <span class="dc-mon">${monthNames[dt.getMonth()]}</span>
@@ -2740,63 +2390,62 @@
         `;
       }).join('');
 
-      renderSlotsForDate(selectedDateIso);
+      renderSlotsForDate(selectedDateIso, durHrs);
     }
 
     function selectBookingDate(iso) {
       selectedDateIso = iso;
-      selectedTime = '';
+      selectedStartMin = null;
       renderCalendarUI();
     }
 
-    function renderSlotsForDate(iso) {
+    function renderSlotsForDate(iso, durHrs) {
       const dt = new Date(iso + 'T00:00:00');
-      document.getElementById('selectedDateLabel').textContent = dt.toLocaleDateString('en-ZA', {
-        weekday: 'short', day: 'numeric', month: 'short'
-      });
+      document.getElementById('selectedDateLabel').textContent = dt.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' });
 
-      const bookedList = siteData.schedule.bookedSlots[iso] || [];
-      const slots = siteData.schedule.dailySlots || [];
+      const candidates = getCandidateStartMinutes();
+      const evaluated = candidates.map(m => ({ min: m, ...checkSlotStatus(iso, m, durHrs) }))
+        // Hide times that simply run past closing hour (no need to clutter), keep Booked/Overlap/Available visible
+        .filter(item => item.reason !== 'Too late');
 
-      if (!selectedTime || bookedList.includes(selectedTime)) {
-        selectedTime = slots.find(s => !bookedList.includes(s)) || '';
+      if (selectedStartMin === null || !evaluated.some(e => e.min === selectedStartMin && e.available)) {
+        const firstAvail = evaluated.find(e => e.available);
+        selectedStartMin = firstAvail ? firstAvail.min : null;
       }
 
-      document.getElementById('slotGrid').innerHTML = slots.map(slot => {
-        const isBooked = bookedList.includes(slot);
-        const isSelected = slot === selectedTime && !isBooked;
+      if (!evaluated.length || !evaluated.some(e => e.available)) {
+        document.getElementById('slotGrid').innerHTML = `<div style="grid-column:1/-1;padding:0.9rem;background:#fff;border-radius:12px;border:1px dashed var(--border);font-size:0.84rem;color:var(--text-muted);text-align:center;">No open ${durHrs}-hour windows left on this day. Try another date or a shorter set!</div>`;
+        return;
+      }
+
+      document.getElementById('slotGrid').innerHTML = evaluated.map(item => {
+        const isSelected = item.available && item.min === selectedStartMin;
+        const label = item.available ? 'Available' : (item.reason === 'Overlap' ? 'Unavailable' : 'Booked');
         return `
-          <button type="button" class="slot-btn ${isBooked ? 'booked' : ''} ${isSelected ? 'selected' : ''}" ${isBooked ? 'disabled' : ''} onclick="pickTimeSlot('${slot}')">
-            <span>${slot}</span>
-            <small>${isBooked ? 'Booked' : 'Available'}</small>
+          <button type="button" class="slot-btn ${!item.available ? 'booked' : ''} ${isSelected ? 'selected' : ''}" ${!item.available ? 'disabled' : ''} onclick="pickStartMin(${item.min})">
+            <span>${minToTimeStr(item.min)}</span>
+            <small>${label}</small>
           </button>
         `;
       }).join('');
     }
 
-    function pickTimeSlot(slot) {
-      selectedTime = slot;
-      renderSlotsForDate(selectedDateIso);
+    function pickStartMin(min) {
+      selectedStartMin = min;
+      renderSlotsForDate(selectedDateIso, getActiveBookingDurationHours());
     }
 
-    // 6. Portfolio Gallery
+    // 8. Portfolio Gallery + Mobile Swipe
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
-      const filtered = activeFilter === 'all'
-        ? siteData.portfolio
-        : siteData.portfolio.filter(p => p.category === activeFilter);
+      const filtered = activeFilter === 'all' ? siteData.portfolio : siteData.portfolio.filter(p => p.category === activeFilter);
 
       let html = filtered.map(item => {
-        const l = getLength(item.lengthId);
-        const d = getDesign(item.designId);
-        const price = Number(l.price) + Number(d.price);
-
+        const l = getLength(item.lengthId), d = getDesign(item.designId), price = Number(l.price) + Number(d.price);
         const media = item.image
           ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
           : `<div class="nail-placeholder" style="background:${item.bg}">
-              <div class="swatches">
-                ${(item.colors || ['#44162D','#C6A265','#F5E6D3']).map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}
-              </div>
+              <div class="swatches">${(item.colors || ['#44162D','#C6A265','#F5E6D3']).map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}</div>
               <div class="placeholder-name">${item.title}</div>
               <span class="placeholder-tip">Tap 📷 Photo to upload</span>
             </div>`;
@@ -2826,31 +2475,36 @@
         `;
       }).join('');
 
-      html += `
-        <button type="button" class="add-card-btn" onclick="addNewPortfolioItem()">
-          <span style="font-size:2.2rem;">+</span>
-          <span>Add New Nail Set</span>
-        </button>
-      `;
-
+      html += `<button type="button" class="add-card-btn" onclick="addNewPortfolioItem()"><span style="font-size:2.2rem;">+</span><span>Add New Nail Set</span></button>`;
       grid.innerHTML = html;
+      updateSwipeCounter();
+    }
+
+    function nudgeCarousel(dir) {
+      const grid = document.getElementById('galleryGrid');
+      const card = grid.querySelector('.nail-card');
+      grid.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : 280), behavior: 'smooth' });
+    }
+
+    function updateSwipeCounter() {
+      const grid = document.getElementById('galleryGrid');
+      const cards = grid.querySelectorAll('.nail-card');
+      if (!cards.length) return;
+      const step = cards[0].offsetWidth + 16;
+      const idx = Math.min(cards.length, Math.max(1, Math.round(grid.scrollLeft / step) + 1));
+      document.getElementById('swipeCounter').textContent = `Swipe or tap • ${idx} / ${cards.length}`;
     }
 
     function openLightbox(id) {
       if (document.body.classList.contains('edit-mode')) return;
       const item = siteData.portfolio.find(p => p.id === id);
       if (!item) return;
-      const l = getLength(item.lengthId);
-      const d = getDesign(item.designId);
-      const total = Number(l.price) + Number(d.price);
-      const dep = calcDeposit(total);
-      const pct = getDepositPct();
+      const l = getLength(item.lengthId), d = getDesign(item.designId);
+      const total = Number(l.price) + Number(d.price), dep = calcDeposit(total), pct = getDepositPct();
 
       const media = item.image
         ? `<img src="${item.image}" alt="${item.title}" style="width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-bottom:1.1rem;" />`
-        : `<div class="nail-placeholder" style="height:220px;border-radius:14px;margin-bottom:1.1rem;background:${item.bg}">
-            <div class="placeholder-name">${item.title}</div>
-          </div>`;
+        : `<div class="nail-placeholder" style="height:220px;border-radius:14px;margin-bottom:1.1rem;background:${item.bg}"><div class="placeholder-name">${item.title}</div></div>`;
 
       document.getElementById('lightboxContent').innerHTML = `
         ${media}
@@ -2860,85 +2514,64 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.9rem 1.05rem;background:#fff;border-radius:14px;border:1px solid var(--gold-border);margin-bottom:1.15rem;">
           <div>
             <div style="font-size:0.84rem;color:var(--plum);font-weight:600;">${l.name} + ${d.name} (${item.shape})</div>
-            <div style="font-size:0.76rem;color:var(--text-muted);">${pct}% EFT Deposit: R${dep}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${pct}% EFT Deposit: R${dep} • ${d.durationHours || 2}h slot</div>
           </div>
           <strong class="serif" style="font-size:1.6rem;color:var(--plum);">R${total}</strong>
         </div>
         <button class="btn-luxe" style="width:100%;" onclick="closeModal('lightboxModal'); bookSimilarSet('${item.id}')">Reserve This Look →</button>
       `;
-
       openModal('lightboxModal');
     }
 
     function bookSimilarSet(id) {
       const item = siteData.portfolio.find(p => p.id === id);
       if (!item) return;
-
-      selectedLengthId = item.lengthId;
-      selectedDesignId = item.designId;
-      renderPricingOptions();
-      updateBuilderSummary();
-
+      selectedLengthId = item.lengthId; selectedDesignId = item.designId;
+      renderPricingOptions(); updateBuilderSummary();
       document.getElementById('bookLength').value = item.lengthId;
       document.getElementById('bookDesign').value = item.designId;
       document.getElementById('bookShape').value = item.shape;
       document.getElementById('clientNotes').value = `Inspo: "${item.title}" from the CLAW Lookbook.`;
-      syncBookingTotals();
-
+      onBookingSetChange();
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Selected "${item.title}" — choose an open slot below!`);
+      showToast(`Selected "${item.title}" — open ${getDesign(item.designId).durationHours}h slots updated!`);
     }
 
-    // 7. Booking Submission
+    // 9. Booking Submission
     function submitBooking(channel) {
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const city = document.getElementById('clientCity').value;
       const address = document.getElementById('clientAddress').value.trim();
       const shape = document.getElementById('bookShape').value;
+      const refBy = document.getElementById('referredBy').value.trim();
       const notes = document.getElementById('clientNotes').value.trim();
       const agreed = document.getElementById('agreePolicy').checked;
-      const usingCalCom = Boolean((siteData.schedule.calComUrl || '').trim());
       const pct = getDepositPct();
 
-      if (!name || !phone || !address) {
-        showToast('Please enter your name, phone number, and suburb/address.');
-        return;
-      }
-
-      if (!usingCalCom && (!selectedDateIso || !selectedTime)) {
-        showToast('Please pick an available date and time slot.');
-        return;
-      }
-
-      if (!agreed) {
-        showToast(`Please tick the box confirming bare nails (no soak-offs) & the ${pct}% EFT deposit policy.`);
-        return;
-      }
+      if (!name || !phone || !address) return showToast('Please enter your name, WhatsApp number, and suburb/address.');
+      if (!selectedDateIso || selectedStartMin === null) return showToast('Please pick an available date and start time.');
+      if (!agreed) return showToast(`Please tick the box confirming bare nails (no soak-offs) & the ${pct}% EFT deposit policy.`);
 
       const l = getLength(document.getElementById('bookLength').value);
       const d = getDesign(document.getElementById('bookDesign').value);
-      const total = Number(l.price) + Number(d.price);
-      const dep = calcDeposit(total);
-      const bal = total - dep;
+      const total = Number(l.price) + Number(d.price), dep = calcDeposit(total), bal = total - dep;
+      const hrs = Number(d.durationHours) || 2;
+      const startStr = minToTimeStr(selectedStartMin);
 
-      const dateText = usingCalCom
-        ? 'Booked via Live Calendar'
-        : new Date(selectedDateIso + 'T00:00:00').toLocaleDateString('en-ZA', {
-            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-          }) + ` at ${selectedTime}`;
+      const dateText = new Date(selectedDateIso + 'T00:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
       const msg =
 `Hi CLAW Nails! ✨ I'd love to book a mobile appointment:
 
 • Name: ${name}
-• Phone: ${phone}
+• WhatsApp: ${phone}
 • Location: ${city} — ${address}
 • Set: ${l.name} (R${l.price}) + ${d.name} (R${d.price})
 • Shape: ${shape}
-• Slot Requested: ${dateText}
+• Requested Slot: ${dateText} at ${startStr} (${hrs}h window)
 • Set Total: R${total}
-• ${pct}% EFT Deposit: R${dep} (Balance: R${bal} + Uber travel quote)${notes ? `\n• Inspo / Vibe: ${notes}` : ''}
+• ${pct}% EFT Deposit: R${dep} (Balance: R${bal} + Uber travel quote)${refBy ? `\n• Referred By (CLAW Circle): ${refBy}` : ''}${notes ? `\n• Inspo / Notes: ${notes}` : ''}
 
 I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% EFT deposit & 3-day cancellation refund policy. Please send my Uber travel quote & EFT details so I can send Proof of Payment!`;
 
@@ -2948,10 +2581,9 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
       if (channel === 'whatsapp') {
         window.open(`https://wa.me/${siteData.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
       } else {
-        const subject = `CLAW Nails Mobile Booking — ${name} (${dateText})`;
+        const subject = `CLAW Nails Mobile Booking — ${name} (${dateText} ${startStr})`;
         window.location.href = `mailto:${siteData.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
       }
-
       openModal('confirmModal');
     }
 
@@ -2959,158 +2591,83 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
       navigator.clipboard.writeText(lastBookingMessage).then(() => showToast('Booking details copied!'));
     }
 
-    // 8. Owner Edit Functions & 1-Click Photo Importer
-    function triggerPhotoUpload(itemId) {
-      uploadingItemId = itemId;
-      document.getElementById('photoUploader').value = '';
-      document.getElementById('photoUploader').click();
-    }
-
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file || !uploadingItemId) return;
-
-      const reader = new FileReader();
-      reader.onload = evt => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 900;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
-            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const item = siteData.portfolio.find(p => p.id === uploadingItemId);
-          if (item) {
-            item.image = canvas.toDataURL('image/jpeg', 0.82);
-            renderGallery();
-            showToast(`Photo uploaded to "${item.title}"!`);
-          }
-        };
-        img.src = evt.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // 1-Click Photo Import from Previously Saved index.html!
-    function triggerImportOldSite() {
-      document.getElementById('oldSiteImporter').value = '';
-      document.getElementById('oldSiteImporter').click();
-    }
-
-    function handleImportOldSite(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = evt => {
-        try {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(evt.target.result, 'text/html');
-          const jsonEl = doc.getElementById('claw-site-data');
-          if (!jsonEl) {
-            showToast('Could not find CLAW Nails data in that file.');
-            return;
-          }
-          const oldData = JSON.parse(jsonEl.textContent);
-          let importedCount = 0;
-
-          if (Array.isArray(oldData.portfolio)) {
-            oldData.portfolio.forEach(oldItem => {
-              if (!oldItem.image) return;
-              const match = siteData.portfolio.find(p => p.id === oldItem.id);
-              if (match) {
-                match.image = oldItem.image;
-                importedCount++;
-              } else {
-                siteData.portfolio.push(oldItem);
-                importedCount++;
-              }
-            });
-          }
-
-          renderGallery();
-          closeModal('settingsModal');
-          showToast(`✨ Imported ${importedCount} nail photo${importedCount === 1 ? '' : 's'}! Click 💾 Save Site to keep them.`);
-        } catch (err) {
-          showToast('Could not read that HTML file.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function editPortfolioText(id) {
-      const item = siteData.portfolio.find(p => p.id === id);
-      if (!item) return;
-      const t = prompt('Set Name:', item.title);
-      if (t === null) return;
-      const desc = prompt('Short Description:', item.desc);
-      if (desc === null) return;
-      const cat = prompt('Design Tier (Bare, Glaze, Muse, or Couture):', item.category);
-      const len = prompt('Length (mini, mid, or max):', item.lengthId);
-
-      item.title = t.trim() || item.title;
-      item.desc = desc.trim() || item.desc;
-      if (['Bare', 'Glaze', 'Muse', 'Couture'].includes(cat)) {
-        item.category = cat;
-        item.designId = cat.toLowerCase();
-      }
-      if (['mini', 'mid', 'max'].includes(len)) item.lengthId = len;
-
-      renderGallery();
-      showToast('Set updated!');
-    }
-
-    function addNewPortfolioItem() {
-      siteData.portfolio.unshift({
-        id: 'p' + Date.now(),
-        title: 'New Custom Claw Set',
-        category: 'Couture',
-        lengthId: 'mid',
-        designId: 'couture',
-        shape: 'Almond',
-        desc: 'Hand-sculpted bespoke nail set by CLAW Nails.',
-        colors: ['#44162D', '#C6A265', '#F5E6D3'],
-        bg: 'linear-gradient(145deg, #44162D 0%, #8C4D69 60%, #C6A265 100%)',
-        image: ''
-      });
-      activeFilter = 'all';
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-      renderGallery();
-      showToast('New set added! Tap "📷 Photo" on the card.');
-    }
-
-    function deletePortfolioItem(id) {
-      if (!confirm('Remove this set from your lookbook?')) return;
-      siteData.portfolio = siteData.portfolio.filter(p => p.id !== id);
-      renderGallery();
-      showToast('Set removed.');
-    }
-
+    // 10. Owner Bookings & Smart Duration Blocker Modal
     function openScheduleModal() {
       const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const startIso = siteData.schedule.bookingsStartDate || formatIsoDate(new Date());
+      const defaultPick = selectedDateIso || startIso;
+      const candidates = getCandidateStartMinutes();
+
+      const sortedBookings = [...(siteData.schedule.confirmedBookings || [])]
+        .sort((a, b) => (a.date + minToTimeStr(a.startMin)).localeCompare(b.date + minToTimeStr(b.startMin)));
+
+      const bookingsHtml = sortedBookings.map(b => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--border);border-radius:12px;">
+          <div style="font-size:0.82rem;">
+            <strong style="color:var(--plum);">${b.date} • ${minToTimeStr(b.startMin)}–${minToTimeStr(b.endMin)}</strong>
+            <div style="color:var(--text-muted);">${escapeHtml(b.designName)} (${b.durationHours}h) — ${escapeHtml(b.clientName || 'Client')}</div>
+          </div>
+          <button type="button" onclick="removeConfirmedBooking('${b.id}')" style="background:#962235;color:#fff;border:none;border-radius:8px;padding:0.4rem 0.65rem;font-size:0.74rem;font-weight:600;">Free Up ✕</button>
+        </div>
+      `).join('') || '<p style="font-size:0.82rem;color:var(--text-muted);">No confirmed bookings blocked yet.</p>';
 
       document.getElementById('scheduleFields').innerHTML = `
-        <div class="form-group">
-          <label>Bookings Open From Date (No slots shown before this date)</label>
-          <input type="date" id="edStartDate" value="${startIso}" />
+        <!-- Quick Confirm Booking Box -->
+        <div style="background:rgba(198,162,101,0.12);border:1.5px solid var(--gold);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <strong style="color:var(--plum);font-size:0.92rem;">✓ Confirm Paid Booking (Auto-Blocks Exact Hours!)</strong>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="admBkDate" value="${defaultPick}" />
+            </div>
+            <div class="form-group">
+              <label>Start Time</label>
+              <select id="admBkStart">
+                ${candidates.map(m => `<option value="${m}">${minToTimeStr(m)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Set Tier (Blocks Hours)</label>
+              <select id="admBkTier">
+                ${siteData.designs.map(d => `<option value="${d.id}">${d.name} — Blocks ${d.durationHours}h</option>`).join('')}
+                <option value="dayoff">🚫 Block Whole Day Off</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Client Name (Private)</label>
+              <input id="admBkClient" placeholder="e.g. Amara (Paid 50%)" />
+            </div>
+          </div>
+          <button type="button" class="btn-luxe" onclick="confirmClientBooking()">✓ Confirm &amp; Block Slots Now</button>
         </div>
 
-        <div class="form-group">
-          <label>Live Auto-Synced Calendar Link (Optional — Free Cal.com URL)</label>
-          <input id="edCalUrl" placeholder="e.g. https://cal.com/clawnails/appointment" value="${siteData.schedule.calComUrl || ''}" />
-          <small style="font-size:0.74rem;color:var(--text-muted);">Paste your free Cal.com link here for 100% live auto-updating slots across all devices. Leave blank to use the built-in slot calendar.</small>
+        <!-- Active Confirmed Bookings List -->
+        <div>
+          <strong style="color:var(--plum);font-size:0.86rem;display:block;margin-bottom:0.45rem;">Confirmed / Blocked Slots (${sortedBookings.length})</strong>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;max-height:210px;overflow-y:auto;">${bookingsHtml}</div>
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);" />
 
+        <!-- Live Firebase Sync URL -->
         <div class="form-group">
-          <label>Working Hours Display Text</label>
-          <textarea id="edHoursText" rows="2">${siteData.schedule.hoursText}</textarea>
+          <label>Live Instant Sync URL (Optional — Free Firebase Realtime DB)</label>
+          <input id="edFirebaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${siteData.schedule.firebaseDbUrl || ''}" />
+          <small style="font-size:0.72rem;color:var(--text-muted);">Paste your free Firebase URL once + click Save Site. After that, confirming/freeing bookings on your phone updates every client live in 1 second!</small>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Bookings Open From</label>
+            <input type="date" id="edStartDate" value="${startIso}" />
+          </div>
+          <div class="form-group">
+            <label>Working Hours (Start / End)</label>
+            <div style="display:flex;gap:0.4rem;">
+              <input type="number" id="edStartH" min="6" max="15" value="${siteData.schedule.workStartHour || 9}" title="Start Hour (e.g. 9)" />
+              <input type="number" id="edEndH" min="14" max="22" value="${siteData.schedule.workEndHour || 19}" title="Finish Cutoff Hour (e.g. 19)" />
+            </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -3125,71 +2682,292 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
         </div>
 
         <div class="form-group">
-          <label>Daily Appointment Slots (Comma-separated)</label>
-          <input id="edDailySlots" value="${siteData.schedule.dailySlots.join(', ')}" />
+          <label>Hours Text (Sidebar Display)</label>
+          <textarea id="edHoursText" rows="2">${siteData.schedule.hoursText}</textarea>
         </div>
 
-        <div class="form-group">
-          <label>Toggle Booked / Unavailable Slots</label>
-          <input type="date" id="blockDatePick" value="${selectedDateIso || startIso}" onchange="renderBlockSlotToggles()" />
-          <div id="blockSlotToggles" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;"></div>
-        </div>
+        <button type="button" class="btn-luxe" style="width:100%;" onclick="applyScheduleSettings()">Save Schedule Settings</button>
       `;
-
-      renderBlockSlotToggles();
       openModal('scheduleModal');
     }
 
-    function renderBlockSlotToggles() {
-      const iso = document.getElementById('blockDatePick').value;
-      const booked = siteData.schedule.bookedSlots[iso] || [];
-      const slots = siteData.schedule.dailySlots;
+    async function confirmClientBooking() {
+      const date = document.getElementById('admBkDate').value;
+      const tierVal = document.getElementById('admBkTier').value;
+      const clientName = document.getElementById('admBkClient').value.trim() || 'Confirmed Client';
+      if (!date) return showToast('Pick a date first.');
 
-      document.getElementById('blockSlotToggles').innerHTML = slots.map(s => {
-        const isBlocked = booked.includes(s);
-        return `
-          <button type="button" onclick="toggleBlockedSlot('${iso}','${s}')" style="padding:0.48rem 0.85rem;border-radius:999px;border:1px solid var(--border);font-size:0.78rem;font-weight:600;background:${isBlocked ? '#962235' : '#fff'};color:${isBlocked ? '#fff' : 'var(--plum)'};">
-            ${s} ${isBlocked ? '(Booked ✕)' : '(Open ✓)'}
-          </button>
-        `;
-      }).join('');
-    }
+      let startMin, durationHours, endMin, designName;
+      if (tierVal === 'dayoff') {
+        startMin = (Number(siteData.schedule.workStartHour) || 9) * 60;
+        endMin = (Number(siteData.schedule.workEndHour) || 19) * 60;
+        durationHours = (endMin - startMin) / 60;
+        designName = 'Full Day Off';
+      } else {
+        const des = getDesign(tierVal);
+        startMin = Number(document.getElementById('admBkStart').value);
+        durationHours = Number(des.durationHours) || 2;
+        endMin = startMin + Math.round(durationHours * 60);
+        designName = des.name;
+      }
 
-    function toggleBlockedSlot(iso, slot) {
-      if (!siteData.schedule.bookedSlots[iso]) siteData.schedule.bookedSlots[iso] = [];
-      const arr = siteData.schedule.bookedSlots[iso];
-      const idx = arr.indexOf(slot);
-      if (idx >= 0) arr.splice(idx, 1);
-      else arr.push(slot);
-      renderBlockSlotToggles();
+      siteData.schedule.confirmedBookings.push({
+        id: 'bk_' + Date.now(),
+        date,
+        startMin,
+        endMin,
+        durationHours,
+        designName,
+        clientName
+      });
+
       renderCalendarUI();
+      openScheduleModal();
+
+      if (getFirebaseBaseUrl()) {
+        const ok = await pushLiveBookingsToFirebase();
+        if (ok) showToast(`✓ Live-blocked ${date} (${minToTimeStr(startMin)}–${minToTimeStr(endMin)}) on ALL phones!`);
+      } else {
+        showToast(`✓ Blocked ${date} (${minToTimeStr(startMin)}–${minToTimeStr(endMin)})! Tap 💾 Save Site or add Firebase URL for live sync.`);
+      }
     }
 
-    function applyScheduleSettings() {
+    async function removeConfirmedBooking(id) {
+      siteData.schedule.confirmedBookings = siteData.schedule.confirmedBookings.filter(b => b.id !== id);
+      renderCalendarUI();
+      openScheduleModal();
+      if (getFirebaseBaseUrl()) {
+        const ok = await pushLiveBookingsToFirebase();
+        if (ok) showToast('✓ Slot freed up LIVE on all phones!');
+      } else {
+        showToast('Slot freed up! Tap 💾 Save Site to save.');
+      }
+    }
+
+    async function applyScheduleSettings() {
+      siteData.schedule.firebaseDbUrl = document.getElementById('edFirebaseUrl').value.trim();
       siteData.schedule.bookingsStartDate = document.getElementById('edStartDate').value;
-      siteData.schedule.calComUrl = document.getElementById('edCalUrl').value.trim();
+      siteData.schedule.workStartHour = Number(document.getElementById('edStartH').value) || 9;
+      siteData.schedule.workEndHour = Number(document.getElementById('edEndH').value) || 19;
       siteData.schedule.hoursText = document.getElementById('edHoursText').value.trim();
       siteData.schedule.workingDays = Array.from(document.querySelectorAll('.ed-day-cb:checked')).map(cb => Number(cb.value));
-      const rawSlots = document.getElementById('edDailySlots').value.split(',').map(s => s.trim()).filter(Boolean);
-      if (rawSlots.length) siteData.schedule.dailySlots = rawSlots;
 
       selectedDateIso = '';
+      selectedStartMin = null;
       syncAllDisplayInfo();
+      if (getFirebaseBaseUrl()) {
+        await pushLiveBookingsToFirebase();
+      }
       renderCalendarUI();
       closeModal('scheduleModal');
-      showToast('Schedule & opening date updated!');
+      showToast('Schedule settings saved! Tap 💾 Save Site if you changed Firebase URL/hours.');
+    }
+
+    // 11. Client Reviews
+    function setReviewStars(n) {
+      selectedReviewStars = n;
+      document.querySelectorAll('#starPicker .star-btn').forEach(btn => btn.classList.toggle('lit', Number(btn.dataset.val) <= n));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('reviewsList');
+      if (!siteData.reviews || !siteData.reviews.length) {
+        container.innerHTML = `
+          <div class="empty-reviews">
+            <div style="font-size:1.6rem;color:#C6923B;margin-bottom:0.4rem;">★★★★★</div>
+            <h3 style="font-size:1.55rem;margin-bottom:0.3rem;">Be Our First Featured Review</h3>
+            <p style="font-size:0.88rem;">Had your claws sculpted at home in East London, Gauteng, or Potchefstroom? Leave your rating &amp; review right here!</p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = siteData.reviews.map(r => `
+        <article class="review-card">
+          <div class="review-top">
+            <div>
+              <div class="review-name">${escapeHtml(r.name)}</div>
+              <div class="review-city">📍 ${escapeHtml(r.city)}</div>
+            </div>
+            <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          </div>
+          <p class="review-comment">“${escapeHtml(r.comment)}”</p>
+        </article>
+      `).join('');
+    }
+
+    function submitClientReview(channel) {
+      const name = document.getElementById('revName').value.trim();
+      const city = document.getElementById('revCity').value;
+      const comment = document.getElementById('revComment').value.trim();
+      const rating = selectedReviewStars;
+      if (!name || !comment) return showToast('Please enter your name and review comment.');
+
+      siteData.reviews.unshift({ id: 'temp_' + Date.now(), name: name + ' (Submitted ✓)', city, rating, comment });
+      renderReviews();
+
+      const msg = `Hi CLAW Nails! Here is my verified client review for clawnails.co.za:\n\n• Name: ${name}\n• City: ${city}\n• Rating: ${'⭐'.repeat(rating)} (${rating}/5)\n• Review: "${comment}"`;
+      if (channel === 'whatsapp') window.open(`https://wa.me/${siteData.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+      else window.location.href = `mailto:${siteData.contact.email}?subject=${encodeURIComponent(`New CLAW Nails Review (${rating}/5) — ${name}`)}&body=${encodeURIComponent(msg)}`;
+
+      document.getElementById('revName').value = '';
+      document.getElementById('revComment').value = '';
+      showToast('Thank you! Send your review message so we can publish it ✨');
+    }
+
+    function openReviewsModal() {
+      const existing = siteData.reviews.map(r => `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;padding:0.75rem;background:#fff;border:1px solid var(--border);border-radius:12px;">
+          <div style="font-size:0.82rem;"><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.city)}) — ${'★'.repeat(r.rating)}<br/><span style="color:var(--text-muted);">${escapeHtml(r.comment)}</span></div>
+          <button type="button" onclick="deleteVerifiedReview('${r.id}')" style="background:#962235;color:#fff;border:none;border-radius:8px;padding:0.35rem 0.6rem;font-size:0.74rem;">🗑</button>
+        </div>
+      `).join('') || '<p style="font-size:0.84rem;color:var(--text-muted);">No published reviews yet.</p>';
+
+      document.getElementById('reviewsAdminBody').innerHTML = `
+        <div style="background:rgba(198,162,101,0.09);border:1px solid var(--gold-border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:0.7rem;">
+          <strong style="color:var(--plum);font-size:0.88rem;">+ Publish a Verified Client Review</strong>
+          <div class="form-grid">
+            <div class="form-group"><label>Client Name</label><input id="admRevName" placeholder="e.g. Lihle M." /></div>
+            <div class="form-group"><label>City</label>
+              <select id="admRevCity"><option value="East London">East London</option><option value="Gauteng">Gauteng</option><option value="Potchefstroom">Potchefstroom</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Stars (1–5)</label>
+            <select id="admRevStars"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★☆ (4/5)</option><option value="3">★★★☆☆ (3/5)</option></select>
+          </div>
+          <div class="form-group"><label>Client Comment</label><textarea id="admRevComment" rows="2" placeholder="Paste client's review..."></textarea></div>
+          <button type="button" class="btn-luxe" onclick="addVerifiedReview()">Add Verified Review</button>
+        </div>
+        <strong style="color:var(--plum);font-size:0.88rem;margin-top:0.4rem;">Published Reviews (${siteData.reviews.length})</strong>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;">${existing}</div>
+      `;
+      openModal('reviewsModal');
+    }
+
+    function addVerifiedReview() {
+      const name = document.getElementById('admRevName').value.trim();
+      const city = document.getElementById('admRevCity').value;
+      const rating = Number(document.getElementById('admRevStars').value) || 5;
+      const comment = document.getElementById('admRevComment').value.trim();
+      if (!name || !comment) return showToast('Enter client name & comment.');
+      siteData.reviews.unshift({ id: 'rev_' + Date.now(), name, city, rating, comment });
+      renderReviews(); openReviewsModal(); showToast('Review added! Click 💾 Save Site.');
+    }
+
+    function deleteVerifiedReview(id) {
+      siteData.reviews = siteData.reviews.filter(r => r.id !== id);
+      renderReviews(); openReviewsModal(); showToast('Review removed.');
+    }
+
+    // 12. Owner Photos, Import & Settings
+    function triggerPhotoUpload(itemId) {
+      uploadingItemId = itemId;
+      document.getElementById('photoUploader').value = '';
+      document.getElementById('photoUploader').click();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file || !uploadingItemId) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const item = siteData.portfolio.find(p => p.id === uploadingItemId);
+          if (item) { item.image = canvas.toDataURL('image/jpeg', 0.82); renderGallery(); showToast(`Photo uploaded to "${item.title}"!`); }
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function triggerImportOldSite() {
+      document.getElementById('oldSiteImporter').value = '';
+      document.getElementById('oldSiteImporter').click();
+    }
+
+    function handleImportOldSite(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          const doc = new DOMParser().parseFromString(evt.target.result, 'text/html');
+          const jsonEl = doc.getElementById('claw-site-data');
+          if (!jsonEl) return showToast('Could not find CLAW Nails data in that file.');
+          const oldData = JSON.parse(jsonEl.textContent);
+          let importedCount = 0;
+
+          if (Array.isArray(oldData.portfolio)) {
+            oldData.portfolio.forEach(oldItem => {
+              if (!oldItem.image) return;
+              const match = siteData.portfolio.find(p => p.id === oldItem.id);
+              if (match) { match.image = oldItem.image; importedCount++; }
+              else { siteData.portfolio.push(oldItem); importedCount++; }
+            });
+          }
+          renderGallery();
+          closeModal('settingsModal');
+          showToast(`✨ Imported ${importedCount} nail photo${importedCount === 1 ? '' : 's'}! Click 💾 Save Site.`);
+        } catch { showToast('Could not read that HTML file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function editPortfolioText(id) {
+      const item = siteData.portfolio.find(p => p.id === id);
+      if (!item) return;
+      const t = prompt('Set Name:', item.title); if (t === null) return;
+      const desc = prompt('Short Description:', item.desc); if (desc === null) return;
+      const cat = prompt('Design Tier (Bare, Glaze, Muse, or Couture):', item.category);
+      const len = prompt('Length (mini, mid, or max):', item.lengthId);
+      item.title = t.trim() || item.title; item.desc = desc.trim() || item.desc;
+      if (['Bare', 'Glaze', 'Muse', 'Couture'].includes(cat)) { item.category = cat; item.designId = cat.toLowerCase(); }
+      if (['mini', 'mid', 'max'].includes(len)) item.lengthId = len;
+      renderGallery(); showToast('Set updated!');
+    }
+
+    function addNewPortfolioItem() {
+      siteData.portfolio.unshift({
+        id: 'p' + Date.now(), title: 'New Custom Claw Set', category: 'Couture', lengthId: 'mid', designId: 'couture',
+        shape: 'Almond', desc: 'Hand-sculpted bespoke nail set by CLAW Nails.',
+        colors: ['#44162D', '#C6A265', '#F5E6D3'], bg: 'linear-gradient(145deg, #44162D 0%, #8C4D69 60%, #C6A265 100%)', image: ''
+      });
+      activeFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderGallery();
+      document.getElementById('galleryGrid').scrollTo({ left: 0, behavior: 'smooth' });
+      showToast('New set added! Tap "📷 Photo" on the card.');
+    }
+
+    function deletePortfolioItem(id) {
+      if (!confirm('Remove this set from your lookbook?')) return;
+      siteData.portfolio = siteData.portfolio.filter(p => p.id !== id);
+      renderGallery(); showToast('Set removed.');
     }
 
     function quickSetCity(city) {
       document.getElementById('edCurCity').value = city;
-      const others = ['East London', 'Gauteng', 'Potchefstroom'].filter(c => c !== city);
-      document.getElementById('edNextCity').value = others.join(' & ');
+      document.getElementById('edNextCity').value = ['East London', 'Gauteng', 'Potchefstroom'].filter(c => c !== city).join(' & ');
     }
 
     function openSettingsModal() {
+      const s = siteData.socials;
       document.getElementById('settingsFields').innerHTML = `
-        <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.75rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.12);color:var(--plum);font-weight:600;font-size:0.84rem;">
-          📥 Import My Photos From Previous Saved index.html
+        <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.78rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.14);color:var(--plum);font-weight:700;font-size:0.84rem;">
+          📥 1-Click Import My Nail Photos From Previous index.html
         </button>
 
         <hr style="border:none;border-top:1px solid var(--border);" />
@@ -3201,60 +2979,56 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
             <button type="button" onclick="quickSetCity('Gauteng')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Gauteng</button>
             <button type="button" onclick="quickSetCity('Potchefstroom')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Potchefstroom</button>
           </div>
-          <input id="edCurCity" value="${siteData.tour.currentCity}" placeholder="Current City" />
+          <input id="edCurCity" value="${siteData.tour.currentCity}" />
         </div>
 
-        <div class="form-group">
-          <label>Upcoming City / Next Stop</label>
-          <input id="edNextCity" value="${siteData.tour.nextCity}" />
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--border);" />
+        <div class="form-group"><label>Upcoming City</label><input id="edNextCity" value="${siteData.tour.nextCity}" /></div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label>Your Phone Number</label>
-            <input id="edPhone" value="${siteData.contact.phoneDisplay}" placeholder="e.g. 078 563 9773" oninput="document.getElementById('edWa').value = phoneToWhatsApp(this.value)" />
-            <small style="font-size:0.7rem;color:var(--text-muted);">Auto-updates Call &amp; WhatsApp links!</small>
+            <label>WhatsApp Number (Displayed)</label>
+            <input id="edPhone" value="${siteData.contact.phoneDisplay}" oninput="document.getElementById('edWa').value = phoneToWhatsApp(this.value)" />
           </div>
           <div class="form-group">
-            <label>WhatsApp Number (Auto)</label>
+            <label>WhatsApp Booking Digits (27...)</label>
             <input id="edWa" value="${siteData.contact.whatsappNumber}" />
           </div>
         </div>
 
+        <div class="form-group"><label>WhatsApp Direct QR Link</label><input id="edWaLink" value="${siteData.contact.whatsappDirectLink || ''}" /></div>
+
         <div class="form-grid">
-          <div class="form-group">
-            <label>Email Address</label>
-            <input id="edEmail" value="${siteData.contact.email}" />
-          </div>
-          <div class="form-group">
-            <label>Deposit Percentage (%)</label>
-            <input type="number" id="edDepositPct" min="0" max="100" value="${getDepositPct()}" />
-          </div>
+          <div class="form-group"><label>Email Address</label><input id="edEmail" value="${siteData.contact.email}" /></div>
+          <div class="form-group"><label>Deposit (%)</label><input type="number" id="edDepositPct" min="0" max="100" value="${getDepositPct()}" /></div>
         </div>
 
-        <div class="form-group">
-          <label>Private Owner PIN</label>
-          <input id="edOwnerPin" value="${siteData.ownerPin || '9773'}" />
+        <hr style="border:none;border-top:1px solid var(--border);" />
+        <strong style="color:var(--plum);font-size:0.86rem;">Social Media Links &amp; Handles</strong>
+        <div class="form-grid">
+          <div class="form-group"><label>Instagram @</label><input id="edIgH" value="${s.instagramHandle}" /></div>
+          <div class="form-group"><label>Instagram URL</label><input id="edIgU" value="${s.instagramUrl}" /></div>
+          <div class="form-group"><label>TikTok @</label><input id="edTtH" value="${s.tiktokHandle}" /></div>
+          <div class="form-group"><label>TikTok URL</label><input id="edTtU" value="${s.tiktokUrl}" /></div>
         </div>
+        <div class="form-group"><label>Facebook URL</label><input id="edFbU" value="${s.facebookUrl}" /></div>
+        <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="${siteData.ownerPin || '9773'}" /></div>
 
         <hr style="border:none;border-top:1px solid var(--border);" />
         <strong style="color:var(--plum);font-size:0.86rem;">Length Prices (R)</strong>
         <div class="form-grid">
-          ${siteData.lengths.map(l => `
-            <div class="form-group">
-              <label>${l.name}</label>
-              <input type="number" id="pr_len_${l.id}" value="${l.price}" />
-            </div>
-          `).join('')}
+          ${siteData.lengths.map(l => `<div class="form-group"><label>${l.name}</label><input type="number" id="pr_len_${l.id}" value="${l.price}" /></div>`).join('')}
         </div>
-        <strong style="color:var(--plum);font-size:0.86rem;">Design Prices (R)</strong>
+
+        <strong style="color:var(--plum);font-size:0.86rem;">Design Prices (R) &amp; Slot Block Hours</strong>
         <div class="form-grid">
           ${siteData.designs.map(d => `
             <div class="form-group">
-              <label>${d.name} (${d.subtag || ''})</label>
+              <label>${d.name} Price (R)</label>
               <input type="number" id="pr_des_${d.id}" value="${d.price}" />
+            </div>
+            <div class="form-group">
+              <label>${d.name} Hours Blocked</label>
+              <input type="number" step="0.5" min="1" max="8" id="hr_des_${d.id}" value="${d.durationHours || 2}" />
             </div>
           `).join('')}
         </div>
@@ -3269,26 +3043,34 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
       siteData.tour.nextCity = document.getElementById('edNextCity').value.trim();
       siteData.contact.phoneDisplay = document.getElementById('edPhone').value.trim();
       siteData.contact.whatsappNumber = document.getElementById('edWa').value.trim().replace(/\D/g, '') || phoneToWhatsApp(siteData.contact.phoneDisplay);
+      siteData.contact.whatsappDirectLink = document.getElementById('edWaLink').value.trim();
       siteData.contact.email = document.getElementById('edEmail').value.trim();
+
+      siteData.socials.instagramHandle = document.getElementById('edIgH').value.trim();
+      siteData.socials.instagramUrl = document.getElementById('edIgU').value.trim();
+      siteData.socials.tiktokHandle = document.getElementById('edTtH').value.trim();
+      siteData.socials.tiktokUrl = document.getElementById('edTtU').value.trim();
+      siteData.socials.facebookUrl = document.getElementById('edFbU').value.trim();
 
       const pct = Number(document.getElementById('edDepositPct').value);
       if (!isNaN(pct) && pct >= 0 && pct <= 100) siteData.policy.depositPercent = pct;
 
       siteData.lengths.forEach(l => l.price = Number(document.getElementById(`pr_len_${l.id}`).value) || l.price);
-      siteData.designs.forEach(d => d.price = Number(document.getElementById(`pr_des_${d.id}`).value) || d.price);
+      siteData.designs.forEach(d => {
+        d.price = Number(document.getElementById(`pr_des_${d.id}`).value) || d.price;
+        d.durationHours = Number(document.getElementById(`hr_des_${d.id}`).value) || d.durationHours || 2;
+      });
 
-      syncAllDisplayInfo();
-      renderPricingOptions();
-      renderBookingSelects();
-      renderGallery();
-      renderCalendarUI();
-      updateBuilderSummary();
-      syncBookingTotals();
+      syncAllDisplayInfo(); renderPricingOptions(); renderBookingSelects();
+      renderGallery(); renderCalendarUI(); renderSocialsAndQR();
+      updateBuilderSummary(); syncBookingTotals();
       closeModal('settingsModal');
-      showToast('Location, number, deposit & prices updated!');
+      showToast('All settings, prices & hours updated!');
     }
 
     function downloadEditedWebsite() {
+      siteData.reviews = (siteData.reviews || []).filter(r => !String(r.id).startsWith('temp_'));
+
       const wasEditing = document.body.classList.contains('edit-mode');
       if (wasEditing) {
         document.body.classList.remove('edit-mode');
@@ -3303,18 +3085,14 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
       const blob = new Blob([htmlOut], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = 'index.html';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
 
       if (wasEditing) {
         document.body.classList.add('edit-mode');
         document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = 'true');
       }
-
       showToast('Saved & downloaded your updated index.html!');
     }
 
@@ -3324,10 +3102,9 @@ I confirm my nails will be clean & bare (no soak-offs) and I accept the ${pct}% 
     let toastTimer;
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
     }
 
     init();
