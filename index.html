@@ -556,7 +556,7 @@
 
   <!-- Animated Cover / Hero Section -->
   <header id="top" class="hero">
-    <canvas id="silkCanvas" width="1472" height="1236"></canvas>
+    <canvas id="silkCanvas" width="2940" height="1310"></canvas>
 
     <div class="hero-main">
       <div class="hero-kicker">
@@ -574,7 +574,7 @@
       </p>
 
       <p class="hero-sub" data-editable="heroSub">
-        No salon rush, no traffic — I bring my own portable nail table and bespoke nail artistry straight to your door. Travel fee starts at just R50!
+        No salon rush, no traffic — I bring my own portable nail table and bespoke nail artistry straight to your door. Travel starts from just R50!
       </p>
 
       <div class="hero-cta-row">
@@ -744,7 +744,7 @@
             <span class="option-price">R30</span>
           </div>
           <p class="option-desc">One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art.</p>
-          <span class="option-dur-pill">⏱ Reserves 2 hrs (incl. mobile travel buffer)</span>
+          <span class="option-dur-pill">⏱ Reserves 3 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card " onclick="selectDesign('glaze')">
@@ -753,7 +753,7 @@
             <span class="option-price">R70</span>
           </div>
           <p class="option-desc">Classic gel polish, glazed pearl shimmer, soft ombré fades, or timeless French tips.</p>
-          <span class="option-dur-pill">⏱ Reserves 2 hrs (incl. mobile travel buffer)</span>
+          <span class="option-dur-pill">⏱ Reserves 3 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card " onclick="selectDesign('muse')">
@@ -762,7 +762,7 @@
             <span class="option-price">R130</span>
           </div>
           <p class="option-desc">Moderate hand-painted nail art: delicate florals, wavy French, swirls, chrome accents, hearts, or aura blends.</p>
-          <span class="option-dur-pill">⏱ Reserves 3 hrs (incl. mobile travel buffer)</span>
+          <span class="option-dur-pill">⏱ Reserves 4 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card selected" onclick="selectDesign('couture')">
@@ -771,7 +771,7 @@
             <span class="option-price">R200</span>
           </div>
           <p class="option-desc">Advanced custom artistry: sculpted 3D florals &amp; shells, character art, molten gold chrome, gems, and intricate mixed-media sets.</p>
-          <span class="option-dur-pill">⏱ Reserves 4 hrs (incl. mobile travel buffer)</span>
+          <span class="option-dur-pill">⏱ Reserves 5 hrs (incl. mobile travel buffer)</span>
         </div>
       </div>
         </div>
@@ -801,7 +801,7 @@
         <div>
           <div class="est-meta">Your Bespoke Estimate</div>
           <div id="summaryFormula" class="est-formula">Mid Claw (R300) + Couture (R200)</div>
-          <div id="summaryDepositNote" class="est-deposit-note">50% EFT/PayShap Deposit: R250 • Reserves 4-hour mobile window (incl. travel buffer)</div>
+          <div id="summaryDepositNote" class="est-deposit-note">50% EFT/PayShap Deposit: R250 • Reserves 5-hour mobile window (incl. travel buffer)</div>
         </div>
         <div class="est-right">
           <div class="est-numbers">
@@ -1077,7 +1077,7 @@
 
             <div class="form-group">
               <label for="bookDesign">2. Design Tier</label>
-              <select id="bookDesign" onchange="onBookingSetChange()"><option value="bare">Bare (2h) — R30</option><option value="glaze">Glaze (2h) — R70</option><option value="muse">Muse (3h) — R130</option><option value="couture">Couture (4h) — R200</option></select>
+              <select id="bookDesign" onchange="onBookingSetChange()"><option value="bare">Bare (3h) — R30</option><option value="glaze">Glaze (3h) — R70</option><option value="muse">Muse (4h) — R130</option><option value="couture">Couture (5h) — R200</option></select>
             </div>
 
             <div class="form-group full">
@@ -1224,7 +1224,7 @@
           </button>
         </div>
 
-              <div id="durationInfoBox" class="duration-info-box">⏱ <strong>Couture (Deluxe 3D)</strong> needs a <strong>4-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).</div>
+              <div id="durationInfoBox" class="duration-info-box">⏱ <strong>Couture (Deluxe 3D)</strong> needs a <strong>5-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).</div>
 
               <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Wed, 23 Dec</span></label>
               <div id="slotGrid" class="slot-grid">
@@ -1255,11 +1255,6 @@
         
           <button type="button" class="slot-btn  " onclick="pickStartMin(840)">
             <span>14:00</span>
-            <small>Available</small>
-          </button>
-        
-          <button type="button" class="slot-btn  " onclick="pickStartMin(900)">
-            <span>15:00</span>
             <small>Available</small>
           </button>
         </div>
@@ -1564,98 +1559,7 @@
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;">
         Confirm a paid client booking below — it automatically blocks the exact hours for their set and syncs live to your Firebase database!
       </p>
-      <div id="scheduleFields" style="display:flex;flex-direction:column;gap:0.95rem;">
-        <div style="background:rgba(198,162,101,0.12);border:1.5px solid var(--gold);border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
-          <strong style="color:var(--plum);font-size:0.92rem;">✓ Confirm Paid Booking (Auto-Blocks Exact Hours!)</strong>
-          <div class="form-grid">
-            <div class="form-group"><label>Date</label><input type="date" id="admBkDate" value="2026-12-23"></div>
-            <div class="form-group"><label>Start Time</label>
-              <select id="admBkStart"><option value="540">09:00</option><option value="600">10:00</option><option value="660">11:00</option><option value="720">12:00</option><option value="780">13:00</option><option value="840">14:00</option><option value="900">15:00</option><option value="960">16:00</option><option value="1020">17:00</option><option value="1080">18:00</option></select>
-            </div>
-            <div class="form-group"><label>Set Tier (Blocks Hours)</label>
-              <select id="admBkTier">
-                <option value="bare">Bare — Blocks 2h</option><option value="glaze">Glaze — Blocks 2h</option><option value="muse">Muse — Blocks 3h</option><option value="couture">Couture — Blocks 4h</option>
-                <option value="dayoff">🚫 Block Whole Day Off</option>
-              </select>
-            </div>
-            <div class="form-group"><label>Client Name (Private)</label><input id="admBkClient" placeholder="e.g. Amara (Paid 50%)"></div>
-          </div>
-          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--plum);font-weight:600;cursor:pointer;">
-            <input type="checkbox" id="admBkSoakOff" style="width:18px;height:18px;accent-color:var(--plum);">
-            Includes Soak-Off (+30 mins blocked)
-          </label>
-          <button type="button" class="btn-luxe" onclick="confirmClientBooking()">✓ Confirm &amp; Block Slots Now</button>
-        </div>
-
-        <div>
-          <strong style="color:var(--plum);font-size:0.86rem;display:block;margin-bottom:0.45rem;">Confirmed / Blocked Slots (1)</strong>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;max-height:210px;overflow-y:auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--border);border-radius:12px;">
-          <div style="font-size:0.82rem;">
-            <strong style="color:var(--plum);">2026-12-15 • 11:00–13:00</strong>
-            <div style="color:var(--text-muted);">Glaze (2h) — Milisa</div>
-          </div>
-          <button type="button" onclick="removeConfirmedBooking('bk_1797090788021')" style="background:#962235;color:#fff;border:none;border-radius:8px;padding:0.4rem 0.65rem;font-size:0.74rem;font-weight:600;">Free Up ✕</button>
-        </div>
-      </div>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--border);">
-
-        <div class="form-group">
-          <label>Live Instant Sync URL (Firebase Realtime DB)</label>
-          <input id="edFirebaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="https://clawnails-f75c8-default-rtdb.europe-west1.firebasedatabase.app">
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group"><label>Bookings Open From</label><input type="date" id="edStartDate" value="2026-12-15"></div>
-          <div class="form-group"><label>Working Hours (Start / End)</label>
-            <div style="display:flex;gap:0.4rem;">
-              <input type="number" id="edStartH" min="6" max="15" value="9">
-              <input type="number" id="edEndH" min="14" max="22" value="19">
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Working Days</label>
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="0" style="width:18px;height:18px;" checked=""> Sun
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="1" style="width:18px;height:18px;" checked=""> Mon
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="2" style="width:18px;height:18px;" checked=""> Tue
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="3" style="width:18px;height:18px;" checked=""> Wed
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="4" style="width:18px;height:18px;" checked=""> Thu
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="5" style="width:18px;height:18px;" checked=""> Fri
-              </label>
-            
-              <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.84rem;text-transform:none;letter-spacing:0;">
-                <input type="checkbox" class="ed-day-cb" value="6" style="width:18px;height:18px;" checked=""> Sat
-              </label>
-            
-          </div>
-        </div>
-
-        <div class="form-group"><label>Hours Text (Sidebar Display)</label><textarea id="edHoursText" rows="2">Monday – Sunday: 09:00 – 19:00
-Smart time slots sized per set</textarea></div>
-        <button type="button" class="btn-luxe" style="width:100%;" onclick="applyScheduleSettings()">Save Schedule Settings</button>
-      </div>
+      <div id="scheduleFields" style="display:flex;flex-direction:column;gap:0.95rem;"></div>
     </div>
   </div>
 
@@ -1665,7 +1569,7 @@ Smart time slots sized per set</textarea></div>
       <button class="modal-close" onclick="closeModal('reviewsModal')">✕</button>
       <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Manage Verified Reviews</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;">
-        Add approved client reviews sent to your WhatsApp/Email, then click <strong>💾 Save Site</strong> to publish them live!
+        Add or delete verified client reviews below — they save <strong>LIVE to Firebase instantly</strong> on every phone (no GitHub re-upload needed!).
       </p>
       <div id="reviewsAdminBody" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
     </div>
@@ -1677,7 +1581,7 @@ Smart time slots sized per set</textarea></div>
       <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
       <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Socials &amp; Prices</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        Import your photos from your previous site, switch cities, edit your WhatsApp/socials, or adjust prices, deposit %, soak-off &amp; hours.
+        <strong>Current &amp; Next City sync LIVE to Firebase instantly!</strong> (Tap 💾 Save Site only if you import photos or edit prices/socials.)
       </p>
       <div id="settingsFields" style="display:flex;flex-direction:column;gap:0.85rem;">
         <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.78rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.14);color:var(--plum);font-weight:700;font-size:0.84rem;">
@@ -1687,7 +1591,7 @@ Smart time slots sized per set</textarea></div>
         <hr style="border:none;border-top:1px solid var(--border);">
 
         <div class="form-group">
-          <label>Quick Switch: Where Are You Currently?</label>
+          <label>Quick Switch: Where Are You Currently? (Syncs LIVE)</label>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;">
             <button type="button" onclick="quickSetCity('East London')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 East London</button>
             <button type="button" onclick="quickSetCity('Gauteng')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Gauteng</button>
@@ -1696,7 +1600,7 @@ Smart time slots sized per set</textarea></div>
           <input id="edCurCity" value="East London">
         </div>
 
-        <div class="form-group"><label>Upcoming City</label><input id="edNextCity" value="Gauteng &amp; Potchefstroom"></div>
+        <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="Gauteng &amp; Potchefstroom"></div>
 
         <div class="form-grid">
           <div class="form-group">
@@ -1771,7 +1675,7 @@ Smart time slots sized per set</textarea></div>
   <input type="file" id="photoUploader" accept="image/*" style="display:none">
   <input type="file" id="artistPortraitUploader" accept="image/*" style="display:none">
   <input type="file" id="oldSiteImporter" accept=".html,text/html" style="display:none">
-  <div id="toast" class="toast">Saved &amp; downloaded your updated index.html!</div>
+  <div id="toast" class="toast">✓ City synced LIVE on all phones! (Tap 💾 Save Site if you changed prices/socials.)</div>
 
   <!-- Editable Site Data -->
   <script id="claw-site-data" type="application/json">{
@@ -1856,7 +1760,7 @@ Smart time slots sized per set</textarea></div>
       "name": "Bare",
       "subtag": "Plain",
       "price": 30,
-      "durationHours": 2,
+      "durationHours": 3,
       "desc": "One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art."
     },
     {
@@ -1864,7 +1768,7 @@ Smart time slots sized per set</textarea></div>
       "name": "Glaze",
       "subtag": "Gloss",
       "price": 70,
-      "durationHours": 2,
+      "durationHours": 3,
       "desc": "Classic gel polish, glazed pearl shimmer, soft ombré fades, or timeless French tips."
     },
     {
@@ -1872,7 +1776,7 @@ Smart time slots sized per set</textarea></div>
       "name": "Muse",
       "subtag": "Artistic",
       "price": 130,
-      "durationHours": 3,
+      "durationHours": 4,
       "desc": "Moderate hand-painted nail art: delicate florals, wavy French, swirls, chrome accents, hearts, or aura blends."
     },
     {
@@ -1880,7 +1784,7 @@ Smart time slots sized per set</textarea></div>
       "name": "Couture",
       "subtag": "Deluxe 3D",
       "price": 200,
-      "durationHours": 4,
+      "durationHours": 5,
       "desc": "Advanced custom artistry: sculpted 3D florals & shells, character art, molten gold chrome, gems, and intricate mixed-media sets."
     }
   ],
@@ -2133,7 +2037,7 @@ Smart time slots sized per set</textarea></div>
         closeModal('pinModal');
         document.body.classList.add('edit-mode');
         document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
-        showToast('Owner Mode Unlocked! Open ⚙️ Settings to import your photos or edit text.');
+        showToast('Owner Mode Unlocked! Bookings, Reviews & City sync LIVE to Firebase.');
       } else {
         showToast('Incorrect PIN.');
         document.getElementById('pinInput').value = '';
@@ -2147,26 +2051,62 @@ Smart time slots sized per set</textarea></div>
       showToast('Exited Owner Mode.');
     }
 
-    // 3. Firebase Live Sync
+    // 3. Firebase Live Sync (Bookings + Reviews + Current/Next City)
     function getFirebaseBaseUrl() {
       const u = (siteData.schedule.firebaseDbUrl || '').trim();
       return u ? u.replace(/\/+$/, '') : '';
     }
 
-    async function fetchLiveBookingsFromFirebase() {
+    async function fetchLiveDataFromFirebase() {
       const base = getFirebaseBaseUrl();
       const badge = document.getElementById('liveSyncBadge');
       if (!base) { badge.style.display = 'none'; return; }
-      try {
-        const res = await fetch(`${base}/confirmedBookings.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error('Fetch failed');
-        const data = await res.json();
-        if (Array.isArray(data)) siteData.schedule.confirmedBookings = data.filter(Boolean);
-        else if (data && typeof data === 'object') siteData.schedule.confirmedBookings = Object.values(data).filter(Boolean);
-        else siteData.schedule.confirmedBookings = [];
-        badge.style.display = 'inline-flex';
-        renderCalendarUI();
-      } catch { badge.style.display = 'none'; }
+
+      const ts = Date.now();
+      await Promise.all([
+        // Live Bookings
+        fetch(`${base}/confirmedBookings.json?t=${ts}`)
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(data => {
+            if (Array.isArray(data)) siteData.schedule.confirmedBookings = data.filter(Boolean);
+            else if (data && typeof data === 'object') siteData.schedule.confirmedBookings = Object.values(data).filter(Boolean);
+            else siteData.schedule.confirmedBookings = [];
+            badge.style.display = 'inline-flex';
+            renderCalendarUI();
+          })
+          .catch(() => { badge.style.display = 'none'; }),
+
+        // Live Reviews
+        fetch(`${base}/reviews.json?t=${ts}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data === null || data === undefined) return;
+            if (Array.isArray(data)) {
+              siteData.reviews = data.filter(Boolean);
+            } else if (data && Array.isArray(data.items)) {
+              siteData.reviews = data.items.filter(Boolean);
+            } else if (data && data._empty) {
+              siteData.reviews = [];
+            } else if (data && typeof data === 'object') {
+              siteData.reviews = Object.values(data).filter(v => v && typeof v === 'object' && v.name);
+            }
+            renderReviews();
+          })
+          .catch(() => {}),
+
+        // Live Tour City
+        fetch(`${base}/tour.json?t=${ts}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && data.currentCity) {
+              siteData.tour.currentCity = data.currentCity;
+              if (typeof data.nextCity === 'string') siteData.tour.nextCity = data.nextCity;
+              syncAllDisplayInfo();
+              renderCalendarUI();
+            }
+          })
+          .catch(() => {})
+      ]);
     }
 
     async function pushLiveBookingsToFirebase() {
@@ -2182,7 +2122,45 @@ Smart time slots sized per set</textarea></div>
         document.getElementById('liveSyncBadge').style.display = 'inline-flex';
         return true;
       } catch {
-        showToast('Could not sync to Firebase — check your URL & Rules.');
+        showToast('Could not sync bookings to Firebase — check your URL & Rules.');
+        return false;
+      }
+    }
+
+    async function pushLiveReviewsToFirebase() {
+      const base = getFirebaseBaseUrl();
+      if (!base) return false;
+      try {
+        const cleanReviews = (siteData.reviews || []).filter(r => r && !String(r.id).startsWith('temp_'));
+        const payload = cleanReviews.length ? { items: cleanReviews } : { _empty: true, items: [] };
+        const res = await fetch(`${base}/reviews.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Save failed');
+        return true;
+      } catch {
+        showToast('Could not sync reviews to Firebase — check your Firebase Rules.');
+        return false;
+      }
+    }
+
+    async function pushLiveTourToFirebase() {
+      const base = getFirebaseBaseUrl();
+      if (!base) return false;
+      try {
+        const res = await fetch(`${base}/tour.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            currentCity: siteData.tour.currentCity || 'East London',
+            nextCity: siteData.tour.nextCity || 'Gauteng & Potchefstroom'
+          })
+        });
+        if (!res.ok) throw new Error('Save failed');
+        return true;
+      } catch {
         return false;
       }
     }
@@ -2201,7 +2179,7 @@ Smart time slots sized per set</textarea></div>
       renderSocialsAndQR();
       updateBuilderSummary();
       syncBookingTotals();
-      fetchLiveBookingsFromFirebase();
+      fetchLiveDataFromFirebase();
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2938,7 +2916,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
       showToast('Schedule settings saved!');
     }
 
-    // 11. Client Reviews
+    // 11. Client Reviews (Live Firebase Synced!)
     function setReviewStars(n) {
       selectedReviewStars = n;
       document.querySelectorAll('#starPicker .star-btn').forEach(btn => btn.classList.toggle('lit', Number(btn.dataset.val) <= n));
@@ -2990,7 +2968,8 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
     }
 
     function openReviewsModal() {
-      const existing = siteData.reviews.map(r => `
+      const realReviews = (siteData.reviews || []).filter(r => !String(r.id).startsWith('temp_'));
+      const existing = realReviews.map(r => `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;padding:0.75rem;background:#fff;border:1px solid var(--border);border-radius:12px;">
           <div style="font-size:0.82rem;"><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.city)}) — ${'★'.repeat(r.rating)}<br/><span style="color:var(--text-muted);">${escapeHtml(r.comment)}</span></div>
           <button type="button" onclick="deleteVerifiedReview('${r.id}')" style="background:#962235;color:#fff;border:none;border-radius:8px;padding:0.35rem 0.6rem;font-size:0.74rem;">🗑</button>
@@ -2999,7 +2978,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       document.getElementById('reviewsAdminBody').innerHTML = `
         <div style="background:rgba(198,162,101,0.09);border:1px solid var(--gold-border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:0.7rem;">
-          <strong style="color:var(--plum);font-size:0.88rem;">+ Publish a Verified Client Review</strong>
+          <strong style="color:var(--plum);font-size:0.88rem;">+ Publish a Verified Client Review (Instant Live Sync)</strong>
           <div class="form-grid">
             <div class="form-group"><label>Client Name</label><input id="admRevName" placeholder="e.g. Lihle M." /></div>
             <div class="form-group"><label>City</label>
@@ -3010,27 +2989,43 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
             <select id="admRevStars"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★☆ (4/5)</option><option value="3">★★★☆☆ (3/5)</option></select>
           </div>
           <div class="form-group"><label>Client Comment</label><textarea id="admRevComment" rows="2" placeholder="Paste client's review..."></textarea></div>
-          <button type="button" class="btn-luxe" onclick="addVerifiedReview()">Add Verified Review</button>
+          <button type="button" class="btn-luxe" onclick="addVerifiedReview()">Publish Review Live</button>
         </div>
-        <strong style="color:var(--plum);font-size:0.88rem;margin-top:0.4rem;">Published Reviews (${siteData.reviews.length})</strong>
+        <strong style="color:var(--plum);font-size:0.88rem;margin-top:0.4rem;">Published Reviews (${realReviews.length})</strong>
         <div style="display:flex;flex-direction:column;gap:0.55rem;">${existing}</div>
       `;
       openModal('reviewsModal');
     }
 
-    function addVerifiedReview() {
+    async function addVerifiedReview() {
       const name = document.getElementById('admRevName').value.trim();
       const city = document.getElementById('admRevCity').value;
       const rating = Number(document.getElementById('admRevStars').value) || 5;
       const comment = document.getElementById('admRevComment').value.trim();
       if (!name || !comment) return showToast('Enter client name & comment.');
+
+      siteData.reviews = (siteData.reviews || []).filter(r => !String(r.id).startsWith('temp_'));
       siteData.reviews.unshift({ id: 'rev_' + Date.now(), name, city, rating, comment });
-      renderReviews(); openReviewsModal(); showToast('Review added! Click 💾 Save Site.');
+      renderReviews(); openReviewsModal();
+
+      if (getFirebaseBaseUrl()) {
+        const ok = await pushLiveReviewsToFirebase();
+        if (ok) showToast('✓ Review published LIVE on all phones! No GitHub upload needed.');
+      } else {
+        showToast('Review added! Click 💾 Save Site.');
+      }
     }
 
-    function deleteVerifiedReview(id) {
-      siteData.reviews = siteData.reviews.filter(r => r.id !== id);
-      renderReviews(); openReviewsModal(); showToast('Review removed.');
+    async function deleteVerifiedReview(id) {
+      siteData.reviews = (siteData.reviews || []).filter(r => r.id !== id && !String(r.id).startsWith('temp_'));
+      renderReviews(); openReviewsModal();
+
+      if (getFirebaseBaseUrl()) {
+        const ok = await pushLiveReviewsToFirebase();
+        if (ok) showToast('✓ Review removed LIVE on all phones!');
+      } else {
+        showToast('Review removed.');
+      }
     }
 
     // 12. Owner Photos, Import & Settings
@@ -3069,11 +3064,11 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
       document.getElementById('oldSiteImporter').click();
     }
 
-    function handleImportOldSite(e) {
+    async function handleImportOldSite(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = evt => {
+      reader.onload = async evt => {
         try {
           const doc = new DOMParser().parseFromString(evt.target.result, 'text/html');
           const jsonEl = doc.getElementById('claw-site-data');
@@ -3092,7 +3087,11 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
             });
           }
           if (oldData.artistPortrait) { siteData.artistPortrait = oldData.artistPortrait; renderArtistPortrait(); }
-          if (Array.isArray(oldData.reviews) && oldData.reviews.length) { siteData.reviews = oldData.reviews; renderReviews(); }
+          if (Array.isArray(oldData.reviews) && oldData.reviews.length && !siteData.reviews.length) {
+            siteData.reviews = oldData.reviews;
+            renderReviews();
+            if (getFirebaseBaseUrl()) await pushLiveReviewsToFirebase();
+          }
           if (oldData.schedule && oldData.schedule.firebaseDbUrl && !siteData.schedule.firebaseDbUrl) {
             siteData.schedule.firebaseDbUrl = oldData.schedule.firebaseDbUrl;
           }
@@ -3153,7 +3152,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
         <hr style="border:none;border-top:1px solid var(--border);" />
 
         <div class="form-group">
-          <label>Quick Switch: Where Are You Currently?</label>
+          <label>Quick Switch: Where Are You Currently? (Syncs LIVE)</label>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.35rem;">
             <button type="button" onclick="quickSetCity('East London')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 East London</button>
             <button type="button" onclick="quickSetCity('Gauteng')" style="padding:0.42rem 0.85rem;border-radius:999px;border:1px solid var(--gold-border);background:#fff;color:var(--plum);font-size:0.78rem;font-weight:600;">📍 Gauteng</button>
@@ -3162,7 +3161,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
           <input id="edCurCity" value="${siteData.tour.currentCity}" />
         </div>
 
-        <div class="form-group"><label>Upcoming City</label><input id="edNextCity" value="${siteData.tour.nextCity}" /></div>
+        <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="${siteData.tour.nextCity}" /></div>
 
         <div class="form-grid">
           <div class="form-group">
@@ -3214,7 +3213,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
       openModal('settingsModal');
     }
 
-    function applyGeneralSettings() {
+    async function applyGeneralSettings() {
       const newPin = document.getElementById('edOwnerPin').value.trim();
       if (newPin) siteData.ownerPin = newPin;
 
@@ -3247,7 +3246,13 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
       renderGallery(); renderCalendarUI(); renderSocialsAndQR();
       updateBuilderSummary(); syncBookingTotals();
       closeModal('settingsModal');
-      showToast('Location, socials & settings updated! Tap 💾 Save Site.');
+
+      const tourSynced = getFirebaseBaseUrl() ? await pushLiveTourToFirebase() : false;
+      if (tourSynced) {
+        showToast('✓ City synced LIVE on all phones! (Tap 💾 Save Site if you changed prices/socials.)');
+      } else {
+        showToast('Location, socials & settings updated! Tap 💾 Save Site.');
+      }
     }
 
     function downloadEditedWebsite() {
