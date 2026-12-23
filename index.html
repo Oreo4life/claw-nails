@@ -274,7 +274,7 @@
     .artist-bio { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.7; }
     .artist-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-    /* Pricing */
+    /* Pricing Builder */
     .pricing-section { background: var(--ivory); border-bottom: 1px solid var(--border); }
     .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; align-items: start; }
     .col-heading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem; }
@@ -287,50 +287,102 @@
     .option-card.selected { border-color: var(--plum); background: #FFFFFF; box-shadow: 0 12px 30px rgba(68, 22, 45, 0.1); }
     .option-card.selected::after { content: "✓"; position: absolute; top: 1.15rem; right: 1.15rem; width: 24px; height: 24px; border-radius: 50%; background: var(--plum); color: var(--gold-light); font-size: 0.75rem; display: grid; place-items: center; }
 
+    .option-card.student-opt.selected { border-color: #1F6842; background: #F7FCF9; }
+    .option-card.student-opt.selected::after { background: #1F6842; color: #fff; }
+
     .option-top { display: flex; align-items: baseline; justify-content: space-between; padding-right: 2rem; margin-bottom: 0.35rem; gap: 0.5rem; flex-wrap: wrap; }
     .option-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: var(--plum); }
     .option-subtag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-left: 0.4rem; font-weight: 600; }
-    .option-price { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--plum); }
+    .option-price { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; color: var(--plum); white-space: nowrap; }
     .option-desc { font-size: 0.86rem; color: var(--text-muted); }
-    .option-dur-pill { display: inline-block; margin-top: 0.45rem; font-size: 0.7rem; font-weight: 600; color: var(--plum-muted); background: rgba(68, 22, 45, 0.06); padding: 0.2rem 0.6rem; border-radius: 999px; }
+    .option-dur-pill { display: inline-block; margin-top: 0.5rem; font-size: 0.7rem; font-weight: 600; color: var(--plum-muted); background: rgba(68, 22, 45, 0.06); padding: 0.22rem 0.65rem; border-radius: 999px; }
+    .student-badge { display: inline-block; margin-top: 0.5rem; font-size: 0.7rem; font-weight: 700; color: #1F6842; background: rgba(31, 104, 66, 0.12); padding: 0.22rem 0.65rem; border-radius: 999px; }
 
-    /* Optional Add-Ons & Student Discount Grid */
+    /* Step 3 inside Build Your Set */
+    .builder-step3 { margin-top: 2rem; }
     .addon-grid {
-      margin-top: 1.5rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.15rem;
     }
-    .addon-card {
-      background: var(--card); border: 1.5px dashed var(--gold-border); border-radius: 18px;
-      padding: 1.15rem 1.25rem; cursor: pointer; transition: all 0.22s ease;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
-    }
-    .addon-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
-    .addon-card.selected { border-style: solid; border-color: var(--plum); background: #FFFFFF; box-shadow: 0 10px 26px rgba(68, 22, 45, 0.1); }
-    .addon-card.student-card.selected { border-color: #1F6842; background: #F7FCF9; }
-    .addon-left { display: flex; align-items: flex-start; gap: 0.8rem; }
-    .addon-check {
-      width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--plum-muted);
-      display: grid; place-items: center; flex-shrink: 0; margin-top: 3px;
-      font-size: 0.8rem; color: transparent; background: #fff; transition: all 0.2s;
-    }
-    .addon-card.selected .addon-check { background: var(--plum); border-color: var(--plum); color: var(--gold-light); }
-    .addon-card.student-card.selected .addon-check { background: #1F6842; border-color: #1F6842; color: #fff; }
-    .addon-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-left: 2.3rem; flex-wrap: wrap; }
-    .student-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: #1F6842; background: rgba(31, 104, 66, 0.12); padding: 0.22rem 0.65rem; border-radius: 999px; }
 
-    /* Booking Form Toggles */
+    /* Clean Booking Form Toggle Cards (Mobile & Desktop Proof!) */
     .booking-addon-toggle {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
-      padding: 0.9rem 1.05rem; border-radius: 14px; border: 1.5px dashed var(--gold-border);
-      background: #fff; cursor: pointer; transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-size: 0.88rem !important;
     }
-    .booking-addon-toggle.active { border-style: solid; border-color: var(--plum); background: rgba(68, 22, 45, 0.03); }
-    .booking-addon-toggle.student-toggle.active { border-color: #1F6842; background: rgba(31, 104, 66, 0.05); }
-    .booking-addon-toggle input { width: 20px; height: 20px; accent-color: var(--plum); flex-shrink: 0; cursor: pointer; }
+    .booking-addon-toggle:hover { border-color: var(--gold); }
+    .booking-addon-toggle.active { border-color: var(--plum); background: rgba(68, 22, 45, 0.035); }
+    .booking-addon-toggle.student-toggle.active { border-color: #1F6842; background: #F5FBF7; }
 
-    .estimate-bar { margin-top: 1.65rem; background: var(--plum-deep); color: var(--ivory); border: 1px solid var(--gold-border); border-radius: 22px; padding: 1.55rem 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: var(--shadow-lg); }
+    .booking-addon-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .booking-addon-toggle input[type="checkbox"] {
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      max-width: 20px !important;
+      padding: 0 !important;
+      margin: 2px 0 0 0 !important;
+      accent-color: var(--plum);
+      flex: 0 0 20px;
+      cursor: pointer;
+    }
+    .booking-addon-toggle.student-toggle input[type="checkbox"] {
+      accent-color: #1F6842;
+    }
+    .booking-addon-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      min-width: 0;
+      flex: 1;
+    }
+    .booking-addon-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--plum);
+      line-height: 1.3;
+    }
+    .booking-addon-toggle.student-toggle .booking-addon-title {
+      color: #1F6842;
+    }
+    .booking-addon-sub {
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+    .booking-addon-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--plum);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .booking-addon-toggle.student-toggle .booking-addon-price {
+      color: #1F6842;
+    }
+
+    .estimate-bar { margin-top: 1.8rem; background: var(--plum-deep); color: var(--ivory); border: 1px solid var(--gold-border); border-radius: 22px; padding: 1.55rem 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: var(--shadow-lg); }
     .est-meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-light); }
     .est-formula { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: #fff; margin-top: 0.2rem; }
     .est-deposit-note { font-size: 0.8rem; color: var(--rose-soft); margin-top: 0.2rem; }
@@ -384,14 +436,19 @@
     .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; width: 100%; }
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; width: 100%; }
     .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; color: var(--plum-muted); }
+    .form-group > label:not(.booking-addon-toggle) { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; color: var(--plum-muted); }
 
-    .form-group input, .form-group select, .form-group textarea {
+    /* Scoped to text/number/date/select/textarea so checkboxes NEVER stretch */
+    .form-group input:not([type="checkbox"]):not([type="radio"]),
+    .form-group select,
+    .form-group textarea {
       width: 100%; max-width: 100%; min-width: 0; padding: 0.82rem 0.95rem;
       border: 1.5px solid var(--border); border-radius: 12px; background: #fff;
       color: var(--text); font-family: inherit; font-size: 16px; transition: border-color 0.2s;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+    .form-group input:not([type="checkbox"]):not([type="radio"]):focus,
+    .form-group select:focus,
+    .form-group textarea:focus { outline: none; border-color: var(--gold); }
 
     .slot-banners-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.5rem; }
     .start-date-banner { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(198, 162, 101, 0.14); border: 1px solid var(--gold-border); color: var(--plum); font-size: 0.75rem; font-weight: 600; padding: 0.38rem 0.8rem; border-radius: 10px; }
@@ -550,6 +607,9 @@
       .estimate-bar, .mbhaco-callout { padding: 1.35rem 1.2rem; }
       .btn-gold { width: 100%; }
       .est-right { width: 100%; justify-content: space-between; }
+      .booking-addon-toggle { padding: 0.85rem 0.9rem; gap: 0.6rem; }
+      .booking-addon-title { font-size: 0.84rem; }
+      .booking-addon-price { font-size: 1.2rem; }
       .editor-bar { bottom: 0; left: 0; right: 0; transform: none; width: 100%; border-radius: 18px 18px 0 0; border-left: none; border-right: none; border-bottom: none; padding: 0.72rem 0.6rem calc(0.72rem + env(safe-area-inset-bottom)); }
     }
   </style>
@@ -722,7 +782,7 @@
         <div class="section-eyebrow">The Menu</div>
         <h2>Build Your Claw Set</h2>
         <p data-editable="pricingSub">
-          Choose your Claw length, artistry tier, optional soak-off, or student discount below. Your set total, session duration, and 50% booking deposit calculate automatically.
+          Choose your Claw length, artistry tier, and optional soak-off or student perk below. Your set total, session duration, and 50% booking deposit calculate automatically.
         </p>
       </div>
 
@@ -804,39 +864,30 @@
         </div>
       </div>
 
-      <!-- Optional Soak-Off + Student Discount Grid -->
-      <div class="addon-grid">
-        <div id="soakOffCard" class="addon-card" onclick="toggleSoakOff()">
-          <div class="addon-left">
-            <span class="addon-check">✓</span>
-            <div>
-              <div class="option-name" style="font-size:1.32rem;">
-                Add Soak-Off / Removal
-                <span class="option-subtag">Optional</span>
-              </div>
-              <p class="option-desc">Wearing an old set? Tap to include a gentle soak-off &amp; prep before your new claws.</p>
-            </div>
-          </div>
-          <div class="addon-foot">
-            <span class="option-dur-pill" style="margin-top:0;">⏱ +30 mins</span>
-            <span class="option-price">+R<span class="soak-amt">50</span></span>
-          </div>
+      <!-- Step 3: Soak-Off & Student Discount inside Build Your Set -->
+      <div class="builder-step3">
+        <div class="col-heading">
+          <span class="step-badge">3</span>
+          <h3>Add-Ons &amp; Perks <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;font-weight:500;color:var(--text-muted);letter-spacing:0.04em;">(Optional)</span></h3>
         </div>
 
-        <div id="studentDiscountCard" class="addon-card student-card" onclick="toggleStudentDiscount()" style="display: flex;">
-          <div class="addon-left">
-            <span class="addon-check">✓</span>
-            <div>
-              <div class="option-name" style="font-size:1.32rem;">
-                🎓 Student Discount
-                <span class="option-subtag" style="color:#1F6842;">Potch &amp; Gauteng</span>
-              </div>
-              <p class="option-desc">Any student in Potchefstroom or Gauteng! Valid student card shown on arrival. Applies to the nail set only.</p>
+        <div class="addon-grid">
+          <div id="soakOffCard" class="option-card" onclick="toggleSoakOff()">
+            <div class="option-top">
+              <span class="option-name">Soak-Off / Removal<span class="option-subtag">Add-On</span></span>
+              <span class="option-price">+R<span class="soak-amt">50</span></span>
             </div>
+            <p class="option-desc">Wearing an existing acrylic or gel set? Tap to include a gentle soak-off &amp; prep before your new set.</p>
+            <span class="option-dur-pill">⏱ Adds 30 mins to session</span>
           </div>
-          <div class="addon-foot">
-            <span class="student-badge">✓ Valid Student Card</span>
-            <span class="option-price" style="color:#1F6842;">-<span class="stu-pct">30</span>% OFF</span>
+
+          <div id="studentDiscountCard" class="option-card student-opt" onclick="toggleStudentDiscount()" style="display: block;">
+            <div class="option-top">
+              <span class="option-name">🎓 Student Discount<span class="option-subtag" style="color:#1F6842;">Potch &amp; Gauteng</span></span>
+              <span class="option-price" style="color:#1F6842;">-<span class="stu-pct">30</span>% OFF</span>
+            </div>
+            <p class="option-desc">Any student in Potchefstroom or Gauteng! Valid student card shown on arrival. Applies to the nail set only.</p>
+            <span class="student-badge">✓ Valid Student Card Required</span>
           </div>
         </div>
       </div>
@@ -1126,25 +1177,27 @@
 
             <div class="form-group full">
               <label class="booking-addon-toggle" id="bookSoakOffWrap">
-                <div style="display:flex;align-items:center;gap:0.7rem;">
+                <div class="booking-addon-left">
                   <input type="checkbox" id="bookSoakOff" onchange="toggleSoakOff(this.checked)">
-                  <span style="text-transform:none;letter-spacing:0;font-size:0.86rem;color:var(--plum);font-weight:600;">
-                    Add Soak-Off / Removal of Existing Set <span style="color:var(--text-muted);font-weight:400;">(+30 mins)</span>
-                  </span>
+                  <div class="booking-addon-text">
+                    <span class="booking-addon-title">Add Soak-Off / Removal</span>
+                    <span class="booking-addon-sub">Removes existing gel or acrylic set (+30 mins)</span>
+                  </div>
                 </div>
-                <strong class="serif" style="font-size:1.25rem;color:var(--plum);white-space:nowrap;">+R<span class="soak-amt">50</span></strong>
+                <strong class="booking-addon-price">+R<span class="soak-amt">50</span></strong>
               </label>
             </div>
 
             <div class="form-group full" id="bookStudentGroup" style="display: flex;">
               <label class="booking-addon-toggle student-toggle" id="bookStudentDiscountWrap">
-                <div style="display:flex;align-items:center;gap:0.7rem;">
+                <div class="booking-addon-left">
                   <input type="checkbox" id="bookStudentDiscount" onchange="toggleStudentDiscount(this.checked)">
-                  <span style="text-transform:none;letter-spacing:0;font-size:0.86rem;color:#1F6842;font-weight:600;">
-                    🎓 Apply <span class="stu-pct">30</span>% Student Discount <span style="color:var(--text-muted);font-weight:400;">(Potchefstroom &amp; Gauteng — student card required)</span>
-                  </span>
+                  <div class="booking-addon-text">
+                    <span class="booking-addon-title">🎓 Apply <span class="stu-pct">30</span>% Student Discount</span>
+                    <span class="booking-addon-sub">Potchefstroom &amp; Gauteng — valid student card required</span>
+                  </div>
                 </div>
-                <strong class="serif" style="font-size:1.25rem;color:#1F6842;white-space:nowrap;">-<span class="stu-pct">30</span>%</strong>
+                <strong class="booking-addon-price">-<span class="stu-pct">30</span>%</strong>
               </label>
             </div>
 
@@ -1183,12 +1236,6 @@
 
               <label>3. Select Date (Swipe for More Days)</label>
               <div id="dateStrip" class="date-strip">
-          <button type="button" class="date-chip " disabled="" onclick="selectBookingDate('2026-12-23')">
-            <span class="dc-day">Wed</span>
-            <span class="dc-num">23</span>
-            <span class="dc-mon">Dec</span>
-          </button>
-        
           <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-24')">
             <span class="dc-day">Thu</span>
             <span class="dc-num">24</span>
@@ -1276,6 +1323,12 @@
           <button type="button" class="date-chip " onclick="selectBookingDate('2027-01-07')">
             <span class="dc-day">Thu</span>
             <span class="dc-num">7</span>
+            <span class="dc-mon">Jan</span>
+          </button>
+        
+          <button type="button" class="date-chip " onclick="selectBookingDate('2027-01-08')">
+            <span class="dc-day">Fri</span>
+            <span class="dc-num">8</span>
             <span class="dc-mon">Jan</span>
           </button>
         </div>
@@ -1459,6 +1512,15 @@
           <div id="reviewsList" class="review-list">
         <article class="review-card">
           <div class="review-top">
+            <div><div class="review-name">Hlobisa.M</div><div class="review-city">📍 Gauteng</div></div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-comment">“I received a high-quality experience for such a reasonable rate! From the beautiful nail art to the exceptional service, I've never been happier with my nails🤭”</p>
+          <span class="review-verified">✓ Verified Client Review</span>
+        </article>
+      
+        <article class="review-card">
+          <div class="review-top">
             <div><div class="review-name">Sandi.T</div><div class="review-city">📍 Potchefstroom</div></div>
             <div class="review-stars">★★★★★</div>
           </div>
@@ -1638,7 +1700,7 @@
 
         <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
           <label>⭐ Google Review Link (Syncs LIVE — Paste from Google "Ask for reviews")</label>
-          <input id="edGoogleRevUrl" placeholder="https://g.page/r/YOUR-LINK/review" value="">
+          <input id="edGoogleRevUrl" placeholder="https://g.page/r/YOUR-LINK/review" value="https://g.page/r/Ca0TYGHzbAmSEBM/review">
         </div>
 
         <div class="form-grid">
@@ -1695,7 +1757,7 @@
             <div class="form-group"><label>Muse Hours Blocked</label><input type="number" step="0.5" min="1" max="8" id="hr_des_muse" value="3"></div>
           
             <div class="form-group"><label>Couture Price (R)</label><input type="number" id="pr_des_couture" value="200"></div>
-            <div class="form-group"><label>Couture Hours Blocked</label><input type="number" step="0.5" min="1" max="8" id="hr_des_couture" value="4"></div>
+            <div class="form-group"><label>Couture Hours Blocked</label><input type="number" step="0.5" min="1" max="8" id="hr_des_couture" value="5"></div>
           
         </div>
       </div>
@@ -1778,6 +1840,13 @@
     ]
   },
   "reviews": [
+    {
+      "city": "Gauteng",
+      "comment": "I received a high-quality experience for such a reasonable rate! From the beautiful nail art to the exceptional service, I've never been happier with my nails🤭",
+      "id": "rev_1798062597239",
+      "name": "Hlobisa.M",
+      "rating": 5
+    },
     {
       "city": "Potchefstroom",
       "comment": "I had such an amazing experience getting my nails done at CLAW Nails. The attention to detail is amazing; my set was so clean and beautiful",
@@ -2118,7 +2187,6 @@
 
       const ts = Date.now();
       await Promise.all([
-        // Live Bookings
         fetch(`${base}/confirmedBookings.json?t=${ts}`)
           .then(r => r.ok ? r.json() : Promise.reject())
           .then(data => {
@@ -2130,7 +2198,6 @@
           })
           .catch(() => { badge.style.display = 'none'; }),
 
-        // Live Reviews
         fetch(`${base}/reviews.json?t=${ts}`)
           .then(r => r.ok ? r.json() : null)
           .then(data => {
@@ -2148,7 +2215,6 @@
           })
           .catch(() => {}),
 
-        // Live Tour City + Google Review Link + Min Notice Hours
         fetch(`${base}/tour.json?t=${ts}`)
           .then(r => r.ok ? r.json() : null)
           .then(data => {
@@ -2240,7 +2306,6 @@
       syncBookingTotals();
       fetchLiveDataFromFirebase();
 
-      // Auto-refresh slots every 60 seconds so passed times lock in real time
       setInterval(() => { renderCalendarUI(); }, 60000);
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -2354,14 +2419,11 @@
       document.querySelectorAll('.stu-pct').forEach(el => { el.textContent = stuPct; });
       document.querySelectorAll('.notice-hrs').forEach(el => { el.textContent = noticeHrs; });
 
-      // Hide student discount UI cleanly if owner ever sets % to 0
       const stuCard = document.getElementById('studentDiscountCard');
       const stuBkGroup = document.getElementById('bookStudentGroup');
-      if (stuCard) stuCard.style.display = stuPct > 0 ? 'flex' : 'none';
+      if (stuCard) stuCard.style.display = stuPct > 0 ? 'block' : 'none';
       if (stuBkGroup) stuBkGroup.style.display = stuPct > 0 ? 'flex' : 'none';
-      if (stuPct <= 0 && selectedStudentDiscount) {
-        selectedStudentDiscount = false;
-      }
+      if (stuPct <= 0 && selectedStudentDiscount) selectedStudentDiscount = false;
 
       const noticeNote = document.getElementById('minNoticeNote');
       if (noticeNote) {
@@ -2656,7 +2718,6 @@
       const proposedEnd = startMin + Math.round(durationHours * 60);
       if (proposedEnd > endLimit) return { available: false, reason: 'Too late' };
 
-      // Real-time check: has this slot passed OR is it within the minimum prep/travel notice window?
       const [yy, mm, dd] = dateIso.split('-').map(Number);
       const slotDt = new Date(yy, mm - 1, dd, Math.floor(startMin / 60), startMin % 60, 0, 0);
       const now = new Date();
@@ -2900,7 +2961,6 @@
       if (!name || !phone || !address) return showToast('Please enter your name, WhatsApp number, and suburb/address.');
       if (!selectedDateIso || selectedStartMin === null) return showToast('Please pick an available date and start time.');
 
-      // Re-validate slot in real time right before sending!
       const liveCheck = checkSlotStatus(selectedDateIso, selectedStartMin, getActiveBookingDurationHours());
       if (!liveCheck.available) {
         renderCalendarUI();
@@ -3243,7 +3303,6 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
           if (Array.isArray(oldData.portfolio)) {
             oldData.portfolio.forEach(oldItem => {
               if (!oldItem.image) return;
-              // Keep removed Hibiscus Coffin set excluded during import
               if (oldItem.id === 'p3' || /hibiscus.*coffin/i.test(oldItem.title || '')) return;
               const match = siteData.portfolio.find(p => p.id === oldItem.id);
               if (match) { match.image = oldItem.image; importedCount++; }
