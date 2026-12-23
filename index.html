@@ -49,6 +49,7 @@
 
     .luxe-steps > *,
     .builder-grid > *,
+    .addon-grid > *,
     .gallery-grid > *,
     .booking-layout > *,
     .form-grid > *,
@@ -293,31 +294,40 @@
     .option-desc { font-size: 0.86rem; color: var(--text-muted); }
     .option-dur-pill { display: inline-block; margin-top: 0.45rem; font-size: 0.7rem; font-weight: 600; color: var(--plum-muted); background: rgba(68, 22, 45, 0.06); padding: 0.2rem 0.6rem; border-radius: 999px; }
 
-    /* Optional Soak-Off Add-On Banner Card */
-    .addon-wrap { margin-top: 1.4rem; }
+    /* Optional Add-Ons & Student Discount Grid */
+    .addon-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
     .addon-card {
       background: var(--card); border: 1.5px dashed var(--gold-border); border-radius: 18px;
-      padding: 1.1rem 1.35rem; cursor: pointer; transition: all 0.22s ease;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 1.15rem 1.25rem; cursor: pointer; transition: all 0.22s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
     }
     .addon-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
     .addon-card.selected { border-style: solid; border-color: var(--plum); background: #FFFFFF; box-shadow: 0 10px 26px rgba(68, 22, 45, 0.1); }
-    .addon-left { display: flex; align-items: flex-start; gap: 0.85rem; max-width: 720px; }
+    .addon-card.student-card.selected { border-color: #1F6842; background: #F7FCF9; }
+    .addon-left { display: flex; align-items: flex-start; gap: 0.8rem; }
     .addon-check {
       width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--plum-muted);
       display: grid; place-items: center; flex-shrink: 0; margin-top: 3px;
       font-size: 0.8rem; color: transparent; background: #fff; transition: all 0.2s;
     }
     .addon-card.selected .addon-check { background: var(--plum); border-color: var(--plum); color: var(--gold-light); }
-    .addon-right { display: flex; align-items: center; gap: 0.65rem; margin-left: auto; }
+    .addon-card.student-card.selected .addon-check { background: #1F6842; border-color: #1F6842; color: #fff; }
+    .addon-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-left: 2.3rem; flex-wrap: wrap; }
+    .student-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; color: #1F6842; background: rgba(31, 104, 66, 0.12); padding: 0.22rem 0.65rem; border-radius: 999px; }
 
-    /* Booking Form Soak-Off Toggle */
+    /* Booking Form Toggles */
     .booking-addon-toggle {
       display: flex; align-items: center; justify-content: space-between; gap: 0.85rem;
       padding: 0.9rem 1.05rem; border-radius: 14px; border: 1.5px dashed var(--gold-border);
       background: #fff; cursor: pointer; transition: all 0.2s;
     }
     .booking-addon-toggle.active { border-style: solid; border-color: var(--plum); background: rgba(68, 22, 45, 0.03); }
+    .booking-addon-toggle.student-toggle.active { border-color: #1F6842; background: rgba(31, 104, 66, 0.05); }
     .booking-addon-toggle input { width: 20px; height: 20px; accent-color: var(--plum); flex-shrink: 0; cursor: pointer; }
 
     .estimate-bar { margin-top: 1.65rem; background: var(--plum-deep); color: var(--ivory); border: 1px solid var(--gold-border); border-radius: 22px; padding: 1.55rem 1.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; box-shadow: var(--shadow-lg); }
@@ -417,6 +427,7 @@
 
     .deposit-box { margin: 1.25rem 0 1.1rem; padding: 1.15rem 1.25rem; border-radius: 16px; background: linear-gradient(135deg, rgba(68, 22, 45, 0.05) 0%, rgba(198, 162, 101, 0.1) 100%); border: 1px solid var(--gold-border); }
     .dep-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.88rem; margin-bottom: 0.35rem; flex-wrap: wrap; }
+    .dep-row.savings { color: #1F6842; font-weight: 600; }
     .dep-row.highlight { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--gold-border); font-weight: 700; color: var(--plum); font-size: 0.96rem; }
 
     .policy-check { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.2rem; cursor: pointer; line-height: 1.5; }
@@ -436,9 +447,9 @@
     .eft-card { background: rgba(36, 10, 23, 0.04); border: 1px solid var(--gold-border); border-radius: 14px; padding: 1rem 1.1rem; font-size: 0.84rem; color: var(--text); line-height: 1.65; overflow-wrap: anywhere; }
     .wa-only-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; background: rgba(31, 104, 66, 0.1); color: #1F6842; padding: 0.25rem 0.65rem; border-radius: 999px; margin-top: 0.2rem; }
 
-    /* Reviews */
+    /* Reviews + Google Review CTA Card */
     .reviews-section { background: var(--cream); }
-    .reviews-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
+    .reviews-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 2rem; align-items: start; }
     .review-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
     .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 0.6rem; }
     .review-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
@@ -446,12 +457,28 @@
     .review-city { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 700; }
     .review-stars { color: #C6923B; font-size: 1rem; letter-spacing: 2px; }
     .review-comment { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
+    .review-verified { font-size: 0.7rem; color: #1F6842; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; }
     .empty-reviews { grid-column: 1 / -1; background: var(--card); border: 1.5px dashed var(--gold-border); border-radius: 20px; padding: 2.2rem 1.5rem; text-align: center; color: var(--text-muted); }
-    .review-form-card { background: var(--card); border: 1px solid var(--gold-border); border-radius: 24px; padding: 1.75rem; box-shadow: var(--shadow-sm); }
-    .star-picker { display: flex; gap: 0.35rem; padding: 0.25rem 0; }
-    .star-btn { background: none; border: none; font-size: 1.85rem; color: #DDD1C5; line-height: 1; transition: transform 0.15s, color 0.15s; }
-    .star-btn.lit { color: #C6923B; }
-    .star-btn:hover { transform: scale(1.15); }
+
+    .google-review-card {
+      background: linear-gradient(155deg, #2D0C1D 0%, #44162D 100%);
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 2rem 1.65rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .google-review-card h3 { color: #fff; font-size: 1.85rem; line-height: 1.1; }
+    .google-review-card p { font-size: 0.88rem; color: rgba(245, 230, 211, 0.85); line-height: 1.6; }
+    .g-stars-big { color: #E8C068; font-size: 1.45rem; letter-spacing: 4px; }
+    .g-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.1); border: 1px solid var(--gold-border); color: var(--gold-light); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 999px; }
+    .owner-only-note { display: none; font-size: 0.75rem; color: var(--gold-light); background: rgba(0,0,0,0.28); padding: 0.55rem 0.8rem; border-radius: 10px; border: 1px dashed var(--gold-border); }
+    body.edit-mode .owner-only-note { display: block; }
 
     /* Socials & QR */
     .socials-section { background: var(--ivory); border-top: 1px solid var(--border); }
@@ -499,7 +526,7 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 920px) {
-      .luxe-steps, .builder-grid, .booking-layout, .reviews-layout, .artist-grid { grid-template-columns: minmax(0, 1fr); }
+      .luxe-steps, .builder-grid, .addon-grid, .booking-layout, .reviews-layout, .artist-grid { grid-template-columns: minmax(0, 1fr); }
       .artist-grid { gap: 1.8rem; }
       .artist-frame { max-width: 360px; margin: 0 auto; width: 100%; }
       .nav-links { display: none; }
@@ -519,7 +546,7 @@
       .nav-brand .nails { font-size: 1.32rem; }
       .navbar .btn-luxe { padding: 0.56rem 1.02rem; font-size: 0.72rem; }
       .form-grid, .submit-row { grid-template-columns: minmax(0, 1fr); }
-      .booking-panel, .sidebar-panel, .review-form-card { padding: 1.35rem 1.15rem; border-radius: 20px; }
+      .booking-panel, .sidebar-panel, .google-review-card { padding: 1.35rem 1.15rem; border-radius: 20px; }
       .estimate-bar, .mbhaco-callout { padding: 1.35rem 1.2rem; }
       .btn-gold { width: 100%; }
       .est-right { width: 100%; justify-content: space-between; }
@@ -556,7 +583,7 @@
 
   <!-- Animated Cover / Hero Section -->
   <header id="top" class="hero">
-    <canvas id="silkCanvas" width="2940" height="1310"></canvas>
+    <canvas id="silkCanvas" width="1476" height="1302"></canvas>
 
     <div class="hero-main">
       <div class="hero-kicker">
@@ -588,16 +615,16 @@
       <div class="marquee-track">
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>I Bring My Own Nail Table</span><span class="star">✦</span>
+        <span>Potch &amp; Gauteng Students: 30% OFF</span><span class="star">✦</span>
         <span>Mobile Travel From R50</span><span class="star">✦</span>
         <span>Optional R50 Soak-Off Available</span><span class="star">✦</span>
         <span>Match Your Mbhaco Couture</span><span class="star">✦</span>
         <span>Refer 3 Friends = 1 Free Set</span><span class="star">✦</span>
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>I Bring My Own Nail Table</span><span class="star">✦</span>
+        <span>Potch &amp; Gauteng Students: 30% OFF</span><span class="star">✦</span>
         <span>Mobile Travel From R50</span><span class="star">✦</span>
         <span>Optional R50 Soak-Off Available</span><span class="star">✦</span>
-        <span>Match Your Mbhaco Couture</span><span class="star">✦</span>
-        <span>Refer 3 Friends = 1 Free Set</span><span class="star">✦</span>
       </div>
     </div>
   </header>
@@ -606,11 +633,11 @@
   <div class="promo-banner-section">
     <div class="promo-inner">
       <div>
-        <span class="promo-tag">✦ The CLAW Circle • Limited 2-Month Special</span>
+        <span class="promo-tag">✦ The CLAW Circle • Student &amp; Referral Perks</span>
         <h3 data-editable="promoTitle">Refer 3 Friends &amp; Unlock a FREE Nail Set</h3>
-        <p data-editable="promoDesc">Have 3 new clients enter your name in the "Referred By" box when they book &amp; complete their sets — your next set is on us! <em>(Standard mobile travel fee applies.)</em></p>
+        <p data-editable="promoDesc">Have 3 new clients enter your name in the "Referred By" box when they book &amp; complete their sets — your next set is on us! <em>(Standard mobile travel fee applies. Plus: Potch &amp; Gauteng students get 30% OFF any set with a valid student card!)</em></p>
       </div>
-      <a href="#booking" class="btn-gold">Claim / Book Now →</a>
+      <a href="#pricing" class="btn-gold">Claim / Build Set →</a>
     </div>
   </div>
 
@@ -629,7 +656,7 @@
         <div class="luxe-step-card">
           <span class="step-roman">I. CURATE</span>
           <h3>Design Your Set</h3>
-          <p data-editable="step1Desc">Select your Claw length, artistry level, optional R50 soak-off, and an open time slot sized for your exact set. Share your suburb for an upfront Uber travel quote (from R50).</p>
+          <p data-editable="step1Desc">Select your Claw length, artistry level, optional R50 soak-off, and an open time slot (at least 1 hour ahead so I can prep &amp; travel). Share your suburb for an upfront Uber travel quote (from R50).</p>
         </div>
 
         <div class="luxe-step-card">
@@ -657,7 +684,7 @@
         <a id="mbhacoWaBtn" href="https://wa.me/message/TXEZHQ7V5NGPA1" target="_blank" rel="noopener" class="btn-gold">💬 Send Your Mbhaco Photo</a>
       </div>
 
-      <div class="cities-pill-row" id="cityPillsContainer"><span class="city-pill live-now">✨ Currently Here: East London</span><span class="city-pill ">📍 Gauteng</span><span class="city-pill ">📍 Potchefstroom</span><span class="city-pill">🚗 Mobile Travel From R50</span></div>
+      <div class="cities-pill-row" id="cityPillsContainer"><span class="city-pill live-now">✨ Currently Here: East London</span><span class="city-pill ">📍 Gauteng</span><span class="city-pill ">📍 Potchefstroom</span><span class="city-pill">🚗 Mobile Travel From R50</span><span class="city-pill">🎓 Potch &amp; Gauteng Students: 30% OFF</span></div>
     </div>
   </section>
 
@@ -695,7 +722,7 @@
         <div class="section-eyebrow">The Menu</div>
         <h2>Build Your Claw Set</h2>
         <p data-editable="pricingSub">
-          Choose your Claw length, desired artistry tier, and optional soak-off below. Your set total, session duration, and 50% booking deposit calculate automatically.
+          Choose your Claw length, artistry tier, optional soak-off, or student discount below. Your set total, session duration, and 50% booking deposit calculate automatically.
         </p>
       </div>
 
@@ -744,7 +771,7 @@
             <span class="option-price">R30</span>
           </div>
           <p class="option-desc">One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art.</p>
-          <span class="option-dur-pill">⏱ Reserves 3 hrs (incl. mobile travel buffer)</span>
+          <span class="option-dur-pill">⏱ Reserves 2 hrs (incl. mobile travel buffer)</span>
         </div>
       
         <div class="option-card " onclick="selectDesign('glaze')">
@@ -777,22 +804,39 @@
         </div>
       </div>
 
-      <!-- Optional Soak-Off Add-On Card -->
-      <div class="addon-wrap">
+      <!-- Optional Soak-Off + Student Discount Grid -->
+      <div class="addon-grid">
         <div id="soakOffCard" class="addon-card" onclick="toggleSoakOff()">
           <div class="addon-left">
             <span class="addon-check">✓</span>
             <div>
-              <div class="option-name" style="font-size:1.35rem;">
-                Need an Old Set Removed? Add Soak-Off
-                <span class="option-subtag">Optional Add-On</span>
+              <div class="option-name" style="font-size:1.32rem;">
+                Add Soak-Off / Removal
+                <span class="option-subtag">Optional</span>
               </div>
-              <p class="option-desc">Have an existing acrylic or gel set on right now? Tap to include a gentle soak-off &amp; prep before your new set (+30 mins).</p>
+              <p class="option-desc">Wearing an old set? Tap to include a gentle soak-off &amp; prep before your new claws.</p>
             </div>
           </div>
-          <div class="addon-right">
+          <div class="addon-foot">
             <span class="option-dur-pill" style="margin-top:0;">⏱ +30 mins</span>
             <span class="option-price">+R<span class="soak-amt">50</span></span>
+          </div>
+        </div>
+
+        <div id="studentDiscountCard" class="addon-card student-card" onclick="toggleStudentDiscount()" style="display: flex;">
+          <div class="addon-left">
+            <span class="addon-check">✓</span>
+            <div>
+              <div class="option-name" style="font-size:1.32rem;">
+                🎓 Student Discount
+                <span class="option-subtag" style="color:#1F6842;">Potch &amp; Gauteng</span>
+              </div>
+              <p class="option-desc">Any student in Potchefstroom or Gauteng! Valid student card shown on arrival. Applies to the nail set only.</p>
+            </div>
+          </div>
+          <div class="addon-foot">
+            <span class="student-badge">✓ Valid Student Card</span>
+            <span class="option-price" style="color:#1F6842;">-<span class="stu-pct">30</span>% OFF</span>
           </div>
         </div>
       </div>
@@ -1063,7 +1107,7 @@
         <div class="section-eyebrow">Reservations</div>
         <h2>Reserve Your Private Session</h2>
         <p data-editable="bookingSub">
-          Select your set and choose from available start times below — times automatically adjust based on how long your chosen set takes!
+          Select your set and choose from available start times below — slots update in real time with at least 1 hour’s notice so I can prep and travel to you!
         </p>
       </div>
 
@@ -1077,7 +1121,7 @@
 
             <div class="form-group">
               <label for="bookDesign">2. Design Tier</label>
-              <select id="bookDesign" onchange="onBookingSetChange()"><option value="bare">Bare (3h) — R30</option><option value="glaze">Glaze (3h) — R70</option><option value="muse">Muse (4h) — R130</option><option value="couture">Couture (5h) — R200</option></select>
+              <select id="bookDesign" onchange="onBookingSetChange()"><option value="bare">Bare (2h) — R30</option><option value="glaze">Glaze (3h) — R70</option><option value="muse">Muse (4h) — R130</option><option value="couture">Couture (5h) — R200</option></select>
             </div>
 
             <div class="form-group full">
@@ -1089,6 +1133,18 @@
                   </span>
                 </div>
                 <strong class="serif" style="font-size:1.25rem;color:var(--plum);white-space:nowrap;">+R<span class="soak-amt">50</span></strong>
+              </label>
+            </div>
+
+            <div class="form-group full" id="bookStudentGroup" style="display: flex;">
+              <label class="booking-addon-toggle student-toggle" id="bookStudentDiscountWrap">
+                <div style="display:flex;align-items:center;gap:0.7rem;">
+                  <input type="checkbox" id="bookStudentDiscount" onchange="toggleStudentDiscount(this.checked)">
+                  <span style="text-transform:none;letter-spacing:0;font-size:0.86rem;color:#1F6842;font-weight:600;">
+                    🎓 Apply <span class="stu-pct">30</span>% Student Discount <span style="color:var(--text-muted);font-weight:400;">(Potchefstroom &amp; Gauteng — student card required)</span>
+                  </span>
+                </div>
+                <strong class="serif" style="font-size:1.25rem;color:#1F6842;white-space:nowrap;">-<span class="stu-pct">30</span>%</strong>
               </label>
             </div>
 
@@ -1105,7 +1161,7 @@
 
             <div class="form-group">
               <label for="clientCity">City / Area</label>
-              <select id="clientCity">
+              <select id="clientCity" onchange="onClientCityChange()">
                 <option value="East London">East London</option>
                 <option value="Gauteng">Gauteng</option>
                 <option value="Potchefstroom">Potchefstroom</option>
@@ -1115,10 +1171,10 @@
 
             <div class="form-group full">
               <label for="clientAddress">Your Suburb / Address (Travel From R50 — Quoted Upfront)</label>
-              <input type="text" id="clientAddress" placeholder="e.g. Beacon Bay, East London or Centurion, Gauteng" required="">
+              <input type="text" id="clientAddress" placeholder="e.g. Beacon Bay, East London • The Bult, Potch • Centurion, Gauteng" required="">
             </div>
 
-            <!-- Smart Duration-Aware Slot Picker -->
+            <!-- Smart Duration-Aware Real-Time Slot Picker -->
             <div class="form-group full" id="builtInSlotWrapper">
               <div class="slot-banners-row">
                 <div id="startDateBanner" class="start-date-banner" style="display:none;"></div>
@@ -1127,13 +1183,13 @@
 
               <label>3. Select Date (Swipe for More Days)</label>
               <div id="dateStrip" class="date-strip">
-          <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-23')">
+          <button type="button" class="date-chip " disabled="" onclick="selectBookingDate('2026-12-23')">
             <span class="dc-day">Wed</span>
             <span class="dc-num">23</span>
             <span class="dc-mon">Dec</span>
           </button>
         
-          <button type="button" class="date-chip " onclick="selectBookingDate('2026-12-24')">
+          <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-24')">
             <span class="dc-day">Thu</span>
             <span class="dc-num">24</span>
             <span class="dc-mon">Dec</span>
@@ -1226,7 +1282,7 @@
 
               <div id="durationInfoBox" class="duration-info-box">⏱ <strong>Couture (Deluxe 3D)</strong> needs a <strong>5-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).</div>
 
-              <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Wed, 23 Dec</span></label>
+              <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Thu, 24 Dec</span></label>
               <div id="slotGrid" class="slot-grid">
           <button type="button" class="slot-btn  selected" onclick="pickStartMin(540)">
             <span>09:00</span>
@@ -1258,9 +1314,7 @@
             <small>Available</small>
           </button>
         </div>
-              <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;">
-                Grayed-out times are already booked or don't have enough consecutive hours before the next confirmed appointment.
-              </p>
+              <p id="minNoticeNote" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;">Same-day bookings require at least 1 hour’ advance notice so I can prep &amp; travel. Grayed-out times have passed, are within the prep window, or are already booked.</p>
             </div>
 
             <div class="form-group">
@@ -1300,9 +1354,13 @@
               <span>Selected Set (<span id="bkSetLabel">Mid Claw + Couture</span>)</span>
               <strong id="bkSetTotal">R500</strong>
             </div>
+            <div class="dep-row savings" id="bkStudentRow" style="display:none;">
+              <span>🎓 Student Discount (<span class="stu-pct">30</span>% — Potch &amp; Gauteng)</span>
+              <strong id="bkStudentSavings">-R0</strong>
+            </div>
             <div class="dep-row" id="bkSoakRow" style="display:none;">
               <span>Add-On: Soak-Off / Removal (+30 mins)</span>
-              <strong id="bkSoakPrice">+R50</strong>
+              <strong id="bkSoakPrice">+R0</strong>
             </div>
             <div class="dep-row">
               <span>Mobile Travel Fee (Uber)</span>
@@ -1340,6 +1398,8 @@
           <div class="side-block">
             <h3>Atelier Policies</h3>
             <ul class="policy-list">
+              <li data-editable="polNotice"><strong>Minimum <span class="notice-hrs">1</span>-Hour Advance Notice:</strong> Same-day bookings must be placed at least <strong><span class="notice-hrs">1</span> hour</strong> before your chosen time slot so I have time to prep, pick up any custom nail supplies, and travel to you.</li>
+              <li data-editable="polStudent"><strong>🎓 Potch &amp; Gauteng Student Discount (<span class="stu-pct">30</span>% OFF):</strong> Any student in <strong>Potchefstroom or Gauteng</strong> gets <strong><span class="stu-pct">30</span>% off</strong> their nail set (valid student card shown on arrival; applies to the nail set only, excludes soak-off &amp; travel; does not stack with the 3-Referral Free Set promo).</li>
               <li data-editable="polBare"><strong>Optional Soak-Off (+R50):</strong> Already wearing a set? Just tick the <strong>R50 Soak-Off add-on</strong> when booking (+30 mins) so I bring everything needed for a gentle removal — or arrive with bare nails for a quicker session!</li>
               <li data-editable="pol1"><strong>50% EFT Deposit:</strong> All bookings require a <strong>50% EFT or PayShap deposit</strong> to lock in your slot (deducted from your total). Simply send your Proof of Payment on WhatsApp or Email.</li>
               <li data-editable="pol2"><strong>24-Hour Free Reschedule / Refund:</strong> Plans change! Cancellations or reschedules made <strong>24 hours or more</strong> before your appointment receive a full deposit refund or free reschedule. Cancellations under 24 hours forfeit the deposit.</li>
@@ -1383,72 +1443,46 @@
     </div>
   </section>
 
-  <!-- Verified Client Reviews Section -->
+  <!-- Verified Client Reviews & Google Review Link Section -->
   <section id="reviews" class="reviews-section">
     <div class="container">
       <div class="section-head">
         <div class="section-eyebrow">Client Love</div>
         <h2>Words From Our Clients</h2>
         <p data-editable="reviewsSub">
-          Had your claws sculpted by CLAW Nails? Share your city, star rating, and experience below — verified client reviews are featured right here!
+          Had your claws sculpted at home by CLAW Nails? Leave a quick review on Google — we feature our favourite client reviews right here!
         </p>
       </div>
 
       <div class="reviews-layout">
         <div>
           <div id="reviewsList" class="review-list">
-          <div class="empty-reviews">
-            <div style="font-size:1.6rem;color:#C6923B;margin-bottom:0.4rem;">★★★★★</div>
-            <h3 style="font-size:1.55rem;margin-bottom:0.3rem;">Be Our First Featured Review</h3>
-            <p style="font-size:0.88rem;">Had your claws sculpted at home in East London, Gauteng, or Potchefstroom? Leave your rating &amp; review right here!</p>
+        <article class="review-card">
+          <div class="review-top">
+            <div><div class="review-name">Sandi.T</div><div class="review-city">📍 Potchefstroom</div></div>
+            <div class="review-stars">★★★★★</div>
           </div>
-        </div>
+          <p class="review-comment">“I had such an amazing experience getting my nails done at CLAW Nails. The attention to detail is amazing; my set was so clean and beautiful”</p>
+          <span class="review-verified">✓ Verified Client Review</span>
+        </article>
+      </div>
         </div>
 
-        <form class="review-form-card" onsubmit="return false;">
-          <h3 style="font-size:1.6rem;margin-bottom:0.25rem;">Leave a Review</h3>
-          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1.1rem;">
-            Tell future clients about your at-home CLAW experience!
+        <div class="google-review-card">
+          <span class="g-pill">✦ Verified Google Reviews</span>
+          <div class="g-stars-big">★★★★★</div>
+          <h3>Loved Your Claws?</h3>
+          <p>
+            No need to fill out two forms! Tap below to leave a quick Google review — it only takes 30 seconds and helps girlies across East London, Gauteng &amp; Potchefstroom find CLAW Nails.
           </p>
-
-          <div style="display:flex;flex-direction:column;gap:0.9rem;">
-            <div class="form-group">
-              <label for="revName">Your Name</label>
-              <input id="revName" placeholder="e.g. Lihle M." required="">
-            </div>
-
-            <div class="form-group">
-              <label for="revCity">City Where You Had Your Service</label>
-              <select id="revCity">
-                <option value="East London">East London</option>
-                <option value="Gauteng">Gauteng</option>
-                <option value="Potchefstroom">Potchefstroom</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label>Your Rating (Out of 5)</label>
-              <div class="star-picker" id="starPicker">
-                <button type="button" class="star-btn lit" data-val="1" onclick="setReviewStars(1)">★</button>
-                <button type="button" class="star-btn lit" data-val="2" onclick="setReviewStars(2)">★</button>
-                <button type="button" class="star-btn lit" data-val="3" onclick="setReviewStars(3)">★</button>
-                <button type="button" class="star-btn lit" data-val="4" onclick="setReviewStars(4)">★</button>
-                <button type="button" class="star-btn lit" data-val="5" onclick="setReviewStars(5)">★</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="revComment">Your Comment</label>
-              <textarea id="revComment" rows="3" placeholder="How did you love your claws &amp; mobile experience?"></textarea>
-            </div>
-
-            <div class="submit-row">
-              <button type="button" class="btn-wa" onclick="submitClientReview('whatsapp')">💬 Send Review</button>
-              <button type="button" class="btn-mail" onclick="submitClientReview('email')">✉️ Email Review</button>
-            </div>
+          <button type="button" id="googleReviewBtn" class="btn-gold" style="width:100%;" onclick="openGoogleReview()">⭐ Leave a Review on Google →</button>
+          <a id="fallbackWaReviewLink" href="https://wa.me/27785639773?text=Hi%20CLAW%20Nails!%20%E2%9C%A8%20Here%20is%20my%20review%20for%20my%20recent%20nail%20set%3A%0A%0A%E2%80%A2%20Name%3A%20%0A%E2%80%A2%20City%3A%20%0A%E2%80%A2%20Rating%20(out%20of%205)%3A%20%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%0A%E2%80%A2%20Review%3A%20" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--gold-light);text-decoration:underline;margin-top:0.2rem;">
+            Or send quick feedback on WhatsApp 💬
+          </a>
+          <div class="owner-only-note">
+            Owner tip: Paste your Google “Ask for reviews” link inside <strong>⚙️ Settings</strong> once Google verifies your profile — it syncs LIVE!
           </div>
-        </form>
+        </div>
       </div>
     </div>
   </section>
@@ -1567,9 +1601,9 @@
   <div class="modal-backdrop" id="reviewsModal" onclick="if(event.target===this) closeModal('reviewsModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('reviewsModal')">✕</button>
-      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Manage Verified Reviews</h3>
+      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Manage Featured Google Reviews</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1rem;">
-        Add or delete verified client reviews below — they save <strong>LIVE to Firebase instantly</strong> on every phone (no GitHub re-upload needed!).
+        Copy-paste your favourite Google reviews below — they save <strong>LIVE to Firebase instantly</strong> on every phone (no GitHub re-upload needed!).
       </p>
       <div id="reviewsAdminBody" style="display:flex;flex-direction:column;gap:0.9rem;"></div>
     </div>
@@ -1579,9 +1613,9 @@
   <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
-      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Socials &amp; Prices</h3>
+      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Google Link &amp; Prices</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        <strong>Current &amp; Next City sync LIVE to Firebase instantly!</strong> (Tap 💾 Save Site only if you import photos or edit prices/socials.)
+        <strong>Current/Next City &amp; Google Review Link sync LIVE to Firebase instantly!</strong> (Tap 💾 Save Site if you import photos or edit prices/socials.)
       </p>
       <div id="settingsFields" style="display:flex;flex-direction:column;gap:0.85rem;">
         <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.78rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.14);color:var(--plum);font-weight:700;font-size:0.84rem;">
@@ -1601,6 +1635,11 @@
         </div>
 
         <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="Gauteng &amp; Potchefstroom"></div>
+
+        <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
+          <label>⭐ Google Review Link (Syncs LIVE — Paste from Google "Ask for reviews")</label>
+          <input id="edGoogleRevUrl" placeholder="https://g.page/r/YOUR-LINK/review" value="">
+        </div>
 
         <div class="form-grid">
           <div class="form-group">
@@ -1622,8 +1661,10 @@
 
         <div class="form-grid">
           <div class="form-group"><label>Soak-Off Add-On Price (R)</label><input type="number" id="edSoakOffPrice" min="0" value="50"></div>
-          <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="9773"></div>
+          <div class="form-group"><label>🎓 Potch &amp; Gauteng Student Discount (%)</label><input type="number" id="edStudentPct" min="0" max="80" value="30"></div>
         </div>
+
+        <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="9773"></div>
 
         <hr style="border:none;border-top:1px solid var(--border);">
         <strong style="color:var(--plum);font-size:0.86rem;">Social Media Links &amp; Handles</strong>
@@ -1675,7 +1716,7 @@
   <input type="file" id="photoUploader" accept="image/*" style="display:none">
   <input type="file" id="artistPortraitUploader" accept="image/*" style="display:none">
   <input type="file" id="oldSiteImporter" accept=".html,text/html" style="display:none">
-  <div id="toast" class="toast">✓ City synced LIVE on all phones! (Tap 💾 Save Site if you changed prices/socials.)</div>
+  <div id="toast" class="toast">✓ City &amp; Google Review Link synced LIVE on all phones!</div>
 
   <!-- Editable Site Data -->
   <script id="claw-site-data" type="application/json">{
@@ -1692,6 +1733,7 @@
     "email": "clawnailsqueries@gmail.com"
   },
   "socials": {
+    "googleReviewUrl": "https://g.page/r/Ca0TYGHzbAmSEBM/review",
     "instagramHandle": "@clawnails.co.za",
     "instagramUrl": "https://www.instagram.com/clawnails.co.za?fqnt=bjl1a2Z2YWJlcHAw&utm_source=qr",
     "tiktokHandle": "@claw_nails_",
@@ -1703,10 +1745,12 @@
     "depositPercent": 50,
     "refundHours": 24,
     "soakOffPrice": 50,
-    "soakOffDurationHours": 0.5
+    "soakOffDurationHours": 0.5,
+    "studentDiscountPercent": 30
   },
   "schedule": {
     "bookingsStartDate": "2026-12-15",
+    "minNoticeHours": 1,
     "hoursText": "Monday – Sunday: 09:00 – 19:00\nSmart time slots sized per set",
     "workingDays": [
       0,
@@ -1733,7 +1777,15 @@
       }
     ]
   },
-  "reviews": [],
+  "reviews": [
+    {
+      "city": "Potchefstroom",
+      "comment": "I had such an amazing experience getting my nails done at CLAW Nails. The attention to detail is amazing; my set was so clean and beautiful",
+      "id": "rev_1798036026942",
+      "name": "Sandi.T",
+      "rating": 5
+    }
+  ],
   "lengths": [
     {
       "id": "mini",
@@ -1760,7 +1812,7 @@
       "name": "Bare",
       "subtag": "Plain",
       "price": 30,
-      "durationHours": 3,
+      "durationHours": 2,
       "desc": "One solid shade or sheer glossy overlay. Clean, minimalist, and timeless with no art."
     },
     {
@@ -1949,17 +2001,19 @@
     let siteData = JSON.parse(document.getElementById('claw-site-data').textContent);
     if (!Array.isArray(siteData.reviews)) siteData.reviews = [];
     if (!Array.isArray(siteData.schedule.confirmedBookings)) siteData.schedule.confirmedBookings = [];
-    if (!siteData.policy) siteData.policy = { depositPercent: 50, refundHours: 24, soakOffPrice: 50, soakOffDurationHours: 0.5 };
+    if (!siteData.policy) siteData.policy = { depositPercent: 50, refundHours: 24, soakOffPrice: 50, soakOffDurationHours: 0.5, studentDiscountPercent: 30 };
+    if (siteData.policy.studentDiscountPercent === undefined) siteData.policy.studentDiscountPercent = 30;
+    if (siteData.schedule.minNoticeHours === undefined) siteData.schedule.minNoticeHours = 1;
 
     let selectedLengthId = 'mid';
     let selectedDesignId = 'couture';
     let selectedSoakOff = false;
+    let selectedStudentDiscount = false;
     let selectedDateIso = '';
     let selectedStartMin = null;
     let activeFilter = 'all';
     let uploadingItemId = null;
     let lastBookingMessage = '';
-    let selectedReviewStars = 5;
 
     // 1. Animated Luxury Silk Waves Hero Canvas
     function startSilkCanvas() {
@@ -2037,7 +2091,7 @@
         closeModal('pinModal');
         document.body.classList.add('edit-mode');
         document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
-        showToast('Owner Mode Unlocked! Bookings, Reviews & City sync LIVE to Firebase.');
+        showToast('Owner Mode Unlocked! Bookings, Reviews, City & Google Link sync LIVE.');
       } else {
         showToast('Incorrect PIN.');
         document.getElementById('pinInput').value = '';
@@ -2051,7 +2105,7 @@
       showToast('Exited Owner Mode.');
     }
 
-    // 3. Firebase Live Sync (Bookings + Reviews + Current/Next City)
+    // 3. Firebase Live Sync (Bookings + Reviews + Tour/Live Config)
     function getFirebaseBaseUrl() {
       const u = (siteData.schedule.firebaseDbUrl || '').trim();
       return u ? u.replace(/\/+$/, '') : '';
@@ -2094,16 +2148,19 @@
           })
           .catch(() => {}),
 
-        // Live Tour City
+        // Live Tour City + Google Review Link + Min Notice Hours
         fetch(`${base}/tour.json?t=${ts}`)
           .then(r => r.ok ? r.json() : null)
           .then(data => {
-            if (data && data.currentCity) {
-              siteData.tour.currentCity = data.currentCity;
-              if (typeof data.nextCity === 'string') siteData.tour.nextCity = data.nextCity;
-              syncAllDisplayInfo();
-              renderCalendarUI();
+            if (!data || typeof data !== 'object') return;
+            if (data.currentCity) siteData.tour.currentCity = data.currentCity;
+            if (typeof data.nextCity === 'string') siteData.tour.nextCity = data.nextCity;
+            if (typeof data.googleReviewUrl === 'string') siteData.socials.googleReviewUrl = data.googleReviewUrl;
+            if (data.minNoticeHours !== undefined && !isNaN(Number(data.minNoticeHours))) {
+              siteData.schedule.minNoticeHours = Number(data.minNoticeHours);
             }
+            syncAllDisplayInfo();
+            renderCalendarUI();
           })
           .catch(() => {})
       ]);
@@ -2155,7 +2212,9 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             currentCity: siteData.tour.currentCity || 'East London',
-            nextCity: siteData.tour.nextCity || 'Gauteng & Potchefstroom'
+            nextCity: siteData.tour.nextCity || 'Gauteng & Potchefstroom',
+            googleReviewUrl: (siteData.socials.googleReviewUrl || '').trim(),
+            minNoticeHours: getMinNoticeHours()
           })
         });
         if (!res.ok) throw new Error('Save failed');
@@ -2181,6 +2240,9 @@
       syncBookingTotals();
       fetchLiveDataFromFirebase();
 
+      // Auto-refresh slots every 60 seconds so passed times lock in real time
+      setInterval(() => { renderCalendarUI(); }, 60000);
+
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -2202,7 +2264,10 @@
     function getDepositPct() { return Number(siteData.policy.depositPercent ?? 50); }
     function getSoakOffPrice() { return Number(siteData.policy.soakOffPrice ?? 50); }
     function getSoakOffHours() { return Number(siteData.policy.soakOffDurationHours ?? 0.5); }
+    function getStudentDiscountPct() { return Number(siteData.policy.studentDiscountPercent ?? 30); }
+    function getMinNoticeHours() { return Math.max(0, Number(siteData.schedule.minNoticeHours ?? 1)); }
     function calcDeposit(total) { return Math.round(total * (getDepositPct() / 100)); }
+    function isStudentEligibleCity(city) { return /potch|gauteng/i.test(String(city || '')); }
 
     function phoneToWhatsApp(phoneStr) {
       let digits = String(phoneStr || '').replace(/\D/g, '');
@@ -2264,6 +2329,8 @@
       const nextCity = siteData.tour.nextCity || 'Gauteng & Potchefstroom';
       const pct = getDepositPct();
       const soakAmt = getSoakOffPrice();
+      const stuPct = getStudentDiscountPct();
+      const noticeHrs = getMinNoticeHours();
       const waDirect = siteData.contact.whatsappDirectLink || `https://wa.me/${siteData.contact.whatsappNumber}`;
 
       document.getElementById('tourCurrentCity').textContent = curCity;
@@ -2275,7 +2342,8 @@
       document.getElementById('cityPillsContainer').innerHTML = allCities.map(c => {
         const isCurrent = curCity.toLowerCase().includes(c.toLowerCase());
         return `<span class="city-pill ${isCurrent ? 'live-now' : ''}">${isCurrent ? '✨ Currently Here: ' : '📍 '}${c}</span>`;
-      }).join('') + `<span class="city-pill">🚗 Mobile Travel From R50</span>`;
+      }).join('') + `<span class="city-pill">🚗 Mobile Travel From R50</span>` +
+        (stuPct > 0 ? `<span class="city-pill">🎓 Potch &amp; Gauteng Students: ${stuPct}% OFF</span>` : '');
 
       const citySelect = document.getElementById('clientCity');
       const matchedOpt = Array.from(citySelect.options).find(opt => curCity.toLowerCase().includes(opt.value.toLowerCase()));
@@ -2283,6 +2351,35 @@
 
       document.querySelectorAll('.dep-pct').forEach(el => { el.textContent = pct; });
       document.querySelectorAll('.soak-amt').forEach(el => { el.textContent = soakAmt; });
+      document.querySelectorAll('.stu-pct').forEach(el => { el.textContent = stuPct; });
+      document.querySelectorAll('.notice-hrs').forEach(el => { el.textContent = noticeHrs; });
+
+      // Hide student discount UI cleanly if owner ever sets % to 0
+      const stuCard = document.getElementById('studentDiscountCard');
+      const stuBkGroup = document.getElementById('bookStudentGroup');
+      if (stuCard) stuCard.style.display = stuPct > 0 ? 'flex' : 'none';
+      if (stuBkGroup) stuBkGroup.style.display = stuPct > 0 ? 'flex' : 'none';
+      if (stuPct <= 0 && selectedStudentDiscount) {
+        selectedStudentDiscount = false;
+      }
+
+      const noticeNote = document.getElementById('minNoticeNote');
+      if (noticeNote) {
+        noticeNote.textContent = noticeHrs > 0
+          ? `Same-day bookings require at least ${noticeHrs} hour${noticeHrs === 1 ? '' : 's'}’ advance notice so I can prep & travel. Grayed-out times have passed, are within the prep window, or are already booked.`
+          : `Grayed-out times have passed or don't have enough consecutive hours before the next confirmed appointment.`;
+      }
+
+      const waReviewText = encodeURIComponent(`Hi CLAW Nails! ✨ Here is my review for my recent nail set:\n\n• Name: \n• City: \n• Rating (out of 5): ⭐⭐⭐⭐⭐\n• Review: `);
+      const fallbackWa = document.getElementById('fallbackWaReviewLink');
+      if (fallbackWa) fallbackWa.href = `https://wa.me/${siteData.contact.whatsappNumber}?text=${waReviewText}`;
+
+      const gBtn = document.getElementById('googleReviewBtn');
+      if (gBtn) {
+        gBtn.textContent = (siteData.socials.googleReviewUrl || '').trim()
+          ? '⭐ Leave a Review on Google →'
+          : '⭐ Share Your Review →';
+      }
 
       document.getElementById('displayPhone').textContent = siteData.contact.phoneDisplay;
       document.getElementById('displayEmail').textContent = siteData.contact.email;
@@ -2308,6 +2405,16 @@
         <a class="footer-social-pill" href="${s.tiktokUrl}" target="_blank" rel="noopener">🎵 ${s.tiktokHandle}</a>
         <a class="footer-social-pill" href="${s.facebookUrl}" target="_blank" rel="noopener">📘 Facebook</a>
       `;
+    }
+
+    function openGoogleReview() {
+      const url = (siteData.socials.googleReviewUrl || '').trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        const waReviewText = encodeURIComponent(`Hi CLAW Nails! ✨ Here is my review for my recent nail set:\n\n• Name: \n• City: \n• Rating (out of 5): ⭐⭐⭐⭐⭐\n• Review: `);
+        window.open(`https://wa.me/${siteData.contact.whatsappNumber}?text=${waReviewText}`, '_blank', 'noopener');
+      }
     }
 
     // 5. QR Codes & Socials
@@ -2355,7 +2462,7 @@
       `;
     }
 
-    // 6. Pricing Builder & Soak-Off Toggle
+    // 6. Pricing Builder, Soak-Off & Student Discount Toggles
     function renderPricingOptions() {
       document.getElementById('lengthOptions').innerHTML = siteData.lengths.map(item => `
         <div class="option-card ${item.id === selectedLengthId ? 'selected' : ''}" onclick="selectLength('${item.id}')">
@@ -2380,6 +2487,8 @@
 
       const soakCard = document.getElementById('soakOffCard');
       if (soakCard) soakCard.classList.toggle('selected', selectedSoakOff);
+      const stuCard = document.getElementById('studentDiscountCard');
+      if (stuCard) stuCard.classList.toggle('selected', selectedStudentDiscount);
     }
 
     function selectLength(id) {
@@ -2405,20 +2514,56 @@
       renderCalendarUI();
     }
 
-    function updateBuilderSummary() {
-      const l = getLength(selectedLengthId), d = getDesign(selectedDesignId);
-      const soakFee = selectedSoakOff ? getSoakOffPrice() : 0;
-      const total = Number(l.price) + Number(d.price) + soakFee;
-      const dep = calcDeposit(total);
-      const pct = getDepositPct();
-      const hrs = (Number(d.durationHours) || 2) + (selectedSoakOff ? getSoakOffHours() : 0);
+    function toggleStudentDiscount(forceVal) {
+      if (getStudentDiscountPct() <= 0) return;
+      selectedStudentDiscount = typeof forceVal === 'boolean' ? forceVal : !selectedStudentDiscount;
+      const stuCard = document.getElementById('studentDiscountCard');
+      if (stuCard) stuCard.classList.toggle('selected', selectedStudentDiscount);
+      const cb = document.getElementById('bookStudentDiscount');
+      if (cb) cb.checked = selectedStudentDiscount;
+      const wrap = document.getElementById('bookStudentDiscountWrap');
+      if (wrap) wrap.classList.toggle('active', selectedStudentDiscount);
 
-      document.getElementById('summaryFormula').textContent =
-        `${l.name} (R${l.price}) + ${d.name} (R${d.price})${selectedSoakOff ? ` + Soak-Off (R${soakFee})` : ''}`;
+      if (selectedStudentDiscount && !isStudentEligibleCity(document.getElementById('clientCity').value)) {
+        showToast(`🎓 ${getStudentDiscountPct()}% Student Discount applies in Potchefstroom & Gauteng (student card shown on arrival).`);
+      }
+      updateBuilderSummary();
+      syncBookingTotals();
+    }
+
+    function onClientCityChange() {
+      const city = document.getElementById('clientCity').value;
+      if (selectedStudentDiscount && !isStudentEligibleCity(city)) {
+        showToast(`Note: The ${getStudentDiscountPct()}% Student Discount is valid for Potchefstroom & Gauteng bookings only.`);
+      }
+    }
+
+    function calcPricingBreakdown(lengthId, designId) {
+      const l = getLength(lengthId), d = getDesign(designId);
+      const baseSet = Number(l.price) + Number(d.price);
+      const stuPct = getStudentDiscountPct();
+      const studentSavings = (selectedStudentDiscount && stuPct > 0) ? Math.round(baseSet * (stuPct / 100)) : 0;
+      const soakFee = selectedSoakOff ? getSoakOffPrice() : 0;
+      const total = Math.max(0, baseSet - studentSavings + soakFee);
+      const dep = calcDeposit(total);
+      const bal = Math.max(0, total - dep);
+      return { l, d, baseSet, stuPct, studentSavings, soakFee, total, dep, bal };
+    }
+
+    function updateBuilderSummary() {
+      const p = calcPricingBreakdown(selectedLengthId, selectedDesignId);
+      const pct = getDepositPct();
+      const hrs = (Number(p.d.durationHours) || 2) + (selectedSoakOff ? getSoakOffHours() : 0);
+
+      let formula = `${p.l.name} (R${p.l.price}) + ${p.d.name} (R${p.d.price})`;
+      if (p.studentSavings > 0) formula += ` − ${p.stuPct}% Student (-R${p.studentSavings})`;
+      if (p.soakFee > 0) formula += ` + Soak-Off (R${p.soakFee})`;
+
+      document.getElementById('summaryFormula').textContent = formula;
       document.getElementById('summaryDepositNote').textContent =
-        `${pct}% EFT/PayShap Deposit: R${dep} • Reserves ${hrs}-hour mobile window (incl. travel buffer)`;
-      document.getElementById('summaryDeposit').textContent = `R${dep}`;
-      document.getElementById('summaryTotal').textContent = `R${total}`;
+        `${pct}% EFT/PayShap Deposit: R${p.dep} • Reserves ${hrs}-hour mobile window (incl. travel buffer)`;
+      document.getElementById('summaryDeposit').textContent = `R${p.dep}`;
+      document.getElementById('summaryTotal').textContent = `R${p.total}`;
     }
 
     function proceedToBooking() {
@@ -2426,6 +2571,8 @@
       document.getElementById('bookDesign').value = selectedDesignId;
       document.getElementById('bookSoakOff').checked = selectedSoakOff;
       document.getElementById('bookSoakOffWrap').classList.toggle('active', selectedSoakOff);
+      document.getElementById('bookStudentDiscount').checked = selectedStudentDiscount;
+      document.getElementById('bookStudentDiscountWrap').classList.toggle('active', selectedStudentDiscount);
       onBookingSetChange();
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     }
@@ -2447,25 +2594,25 @@
     }
 
     function syncBookingTotals() {
-      const l = getLength(document.getElementById('bookLength').value);
-      const d = getDesign(document.getElementById('bookDesign').value);
-      const baseTotal = Number(l.price) + Number(d.price);
-      const soakFee = selectedSoakOff ? getSoakOffPrice() : 0;
-      const total = baseTotal + soakFee;
-      const dep = calcDeposit(total);
-      const bal = Math.max(0, total - dep);
+      const p = calcPricingBreakdown(document.getElementById('bookLength').value, document.getElementById('bookDesign').value);
 
-      document.getElementById('bkSetLabel').textContent = `${l.name} + ${d.name}`;
-      document.getElementById('bkSetTotal').textContent = `R${baseTotal}`;
+      document.getElementById('bkSetLabel').textContent = `${p.l.name} + ${p.d.name}`;
+      document.getElementById('bkSetTotal').textContent = `R${p.baseSet}`;
+
+      const stuRow = document.getElementById('bkStudentRow');
+      if (stuRow) {
+        stuRow.style.display = p.studentSavings > 0 ? 'flex' : 'none';
+        document.getElementById('bkStudentSavings').textContent = `-R${p.studentSavings}`;
+      }
 
       const soakRow = document.getElementById('bkSoakRow');
       if (soakRow) {
-        soakRow.style.display = selectedSoakOff ? 'flex' : 'none';
-        document.getElementById('bkSoakPrice').textContent = `+R${getSoakOffPrice()}`;
+        soakRow.style.display = p.soakFee > 0 ? 'flex' : 'none';
+        document.getElementById('bkSoakPrice').textContent = `+R${p.soakFee}`;
       }
 
-      document.getElementById('bkDeposit').textContent = `R${dep}`;
-      document.getElementById('bkBalance').textContent = `R${bal} (+ travel fee)`;
+      document.getElementById('bkDeposit').textContent = `R${p.dep}`;
+      document.getElementById('bkBalance').textContent = `R${p.bal} (+ travel fee)`;
 
       const prepPill = document.getElementById('prepNailsPill');
       if (prepPill) {
@@ -2475,7 +2622,7 @@
       }
     }
 
-    // 7. Smart Duration-Based Slot Blocker
+    // 7. Smart Real-Time & Duration-Based Slot Blocker (with Minimum Advance Notice!)
     function formatIsoDate(dateObj) {
       return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
     }
@@ -2507,12 +2654,21 @@
     function checkSlotStatus(dateIso, startMin, durationHours) {
       const endLimit = (Number(siteData.schedule.workEndHour) || 19) * 60;
       const proposedEnd = startMin + Math.round(durationHours * 60);
-      const dayBookings = (siteData.schedule.confirmedBookings || []).filter(b => b.date === dateIso);
+      if (proposedEnd > endLimit) return { available: false, reason: 'Too late' };
 
+      // Real-time check: has this slot passed OR is it within the minimum prep/travel notice window?
+      const [yy, mm, dd] = dateIso.split('-').map(Number);
+      const slotDt = new Date(yy, mm - 1, dd, Math.floor(startMin / 60), startMin % 60, 0, 0);
+      const now = new Date();
+      const minNoticeMs = getMinNoticeHours() * 60 * 60 * 1000;
+
+      if (slotDt.getTime() <= now.getTime()) return { available: false, reason: 'Passed' };
+      if (minNoticeMs > 0 && slotDt.getTime() < now.getTime() + minNoticeMs) return { available: false, reason: 'Too soon' };
+
+      const dayBookings = (siteData.schedule.confirmedBookings || []).filter(b => b.date === dateIso);
       for (const b of dayBookings) {
         if (startMin >= b.startMin && startMin < b.endMin) return { available: false, reason: 'Booked' };
       }
-      if (proposedEnd > endLimit) return { available: false, reason: 'Too late' };
       for (const b of dayBookings) {
         if (startMin < b.endMin && proposedEnd > b.startMin) return { available: false, reason: 'Overlap' };
       }
@@ -2542,7 +2698,8 @@
       const days = [];
       for (let i = 0; i < 16; i++) { const dt = new Date(startDt); dt.setDate(startDt.getDate() + i); days.push(dt); }
 
-      if (!selectedDateIso || selectedDateIso < startIso) {
+      const isSelectedDayOpen = selectedDateIso && selectedDateIso >= startIso && dateHasAnyOpenSlot(selectedDateIso, durHrs);
+      if (!isSelectedDayOpen) {
         const firstOpen = days.find(dt => {
           const iso = formatIsoDate(dt);
           return siteData.schedule.workingDays.includes(dt.getDay()) && dateHasAnyOpenSlot(iso, durHrs);
@@ -2589,9 +2746,16 @@
         return;
       }
 
+      const noticeHrs = getMinNoticeHours();
       document.getElementById('slotGrid').innerHTML = evaluated.map(item => {
         const isSelected = item.available && item.min === selectedStartMin;
-        const label = item.available ? 'Available' : (item.reason === 'Overlap' ? 'Unavailable' : 'Booked');
+        let label = 'Available';
+        if (!item.available) {
+          if (item.reason === 'Passed') label = 'Passed';
+          else if (item.reason === 'Too soon') label = `<${noticeHrs}h notice`;
+          else if (item.reason === 'Overlap') label = 'Unavailable';
+          else label = 'Booked';
+        }
         return `
           <button type="button" class="slot-btn ${!item.available ? 'booked' : ''} ${isSelected ? 'selected' : ''}" ${!item.available ? 'disabled' : ''} onclick="pickStartMin(${item.min})">
             <span>${minToTimeStr(item.min)}</span>
@@ -2681,6 +2845,8 @@
       if (!item) return;
       const l = getLength(item.lengthId), d = getDesign(item.designId);
       const total = Number(l.price) + Number(d.price), dep = calcDeposit(total), pct = getDepositPct();
+      const stuPct = getStudentDiscountPct();
+      const stuPrice = Math.round(total * (1 - stuPct / 100));
       const pos = item.imagePos || 'center';
 
       const media = item.image
@@ -2696,6 +2862,7 @@
           <div>
             <div style="font-size:0.84rem;color:var(--plum);font-weight:600;">${l.name} + ${d.name} (${item.shape})</div>
             <div style="font-size:0.76rem;color:var(--text-muted);">${pct}% EFT Deposit: R${dep} • ${d.durationHours || 2}h slot • Optional +R${getSoakOffPrice()} soak-off</div>
+            ${stuPct > 0 ? `<div style="font-size:0.76rem;color:#1F6842;font-weight:600;margin-top:2px;">🎓 Potch &amp; Gauteng Students: R${stuPrice} (${stuPct}% OFF)</div>` : ''}
           </div>
           <strong class="serif" style="font-size:1.6rem;color:var(--plum);">R${total}</strong>
         </div>
@@ -2732,21 +2899,31 @@
 
       if (!name || !phone || !address) return showToast('Please enter your name, WhatsApp number, and suburb/address.');
       if (!selectedDateIso || selectedStartMin === null) return showToast('Please pick an available date and start time.');
+
+      // Re-validate slot in real time right before sending!
+      const liveCheck = checkSlotStatus(selectedDateIso, selectedStartMin, getActiveBookingDurationHours());
+      if (!liveCheck.available) {
+        renderCalendarUI();
+        return showToast('That time slot just passed or is within the prep window — please pick the next available time!');
+      }
+
+      if (selectedStudentDiscount && getStudentDiscountPct() > 0 && !isStudentEligibleCity(city)) {
+        return showToast(`The ${getStudentDiscountPct()}% Student Discount applies to Potchefstroom & Gauteng bookings — please select Potchefstroom/Gauteng or untick the student discount.`);
+      }
+
       if (!agreed) return showToast(`Please tick the box confirming your setup, ${pct}% deposit & 24-hour cancellation policy.`);
 
-      const l = getLength(document.getElementById('bookLength').value);
-      const d = getDesign(document.getElementById('bookDesign').value);
-      const soakFee = selectedSoakOff ? getSoakOffPrice() : 0;
-      const total = Number(l.price) + Number(d.price) + soakFee;
-      const dep = calcDeposit(total);
-      const bal = Math.max(0, total - dep);
+      const p = calcPricingBreakdown(document.getElementById('bookLength').value, document.getElementById('bookDesign').value);
       const hrs = getActiveBookingDurationHours();
       const startStr = minToTimeStr(selectedStartMin);
       const dateText = new Date(selectedDateIso + 'T00:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
       const soakLine = selectedSoakOff
-        ? `\n• Add-On: Soak-Off / Removal (+R${soakFee}, +30 mins)`
+        ? `\n• Add-On: Soak-Off / Removal (+R${p.soakFee}, +30 mins)`
         : `\n• Nails: Clean & bare (no soak-off needed)`;
+      const studentLine = p.studentSavings > 0
+        ? `\n• 🎓 Student Discount (${p.stuPct}% — ${city}): -R${p.studentSavings} (Valid student card will be shown on arrival)`
+        : '';
 
       const msg =
 `Hi CLAW Nails! ✨ I'd love to book a mobile appointment:
@@ -2754,11 +2931,11 @@
 • Name: ${name}
 • WhatsApp: ${phone}
 • Location: ${city} — ${address}
-• Set: ${l.name} (R${l.price}) + ${d.name} (R${d.price})${soakLine}
+• Set: ${p.l.name} (R${p.l.price}) + ${p.d.name} (R${p.d.price})${studentLine}${soakLine}
 • Shape: ${shape}
 • Requested Slot: ${dateText} at ${startStr} (${hrs}h window)
-• Total: R${total}
-• ${pct}% EFT Deposit: R${dep} (Balance: R${bal} + Uber travel quote)${refBy ? `\n• Referred By (CLAW Circle): ${refBy}` : ''}${notes ? `\n• Inspo / Notes: ${notes}` : ''}
+• Total: R${p.total}
+• ${pct}% EFT Deposit: R${p.dep} (Balance: R${p.bal} + Uber travel quote)${refBy ? `\n• Referred By (CLAW Circle): ${refBy}` : ''}${notes ? `\n• Inspo / Notes: ${notes}` : ''}
 
 I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit, 24-hour cancellation/reschedule policy & 15-minute grace period. Please confirm my travel quote & banking details so I can lock in my slot!`;
 
@@ -2828,18 +3005,23 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
         <hr style="border:none;border-top:1px solid var(--border);" />
 
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Minimum Advance Notice (Hours — Syncs LIVE)</label>
+            <input type="number" step="0.5" min="0" max="24" id="edMinNotice" value="${getMinNoticeHours()}" />
+          </div>
+          <div class="form-group"><label>Bookings Open From</label><input type="date" id="edStartDate" value="${startIso}" /></div>
+        </div>
+
         <div class="form-group">
           <label>Live Instant Sync URL (Firebase Realtime DB)</label>
           <input id="edFirebaseUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${siteData.schedule.firebaseDbUrl || ''}" />
         </div>
 
-        <div class="form-grid">
-          <div class="form-group"><label>Bookings Open From</label><input type="date" id="edStartDate" value="${startIso}" /></div>
-          <div class="form-group"><label>Working Hours (Start / End)</label>
-            <div style="display:flex;gap:0.4rem;">
-              <input type="number" id="edStartH" min="6" max="15" value="${siteData.schedule.workStartHour || 9}" />
-              <input type="number" id="edEndH" min="14" max="22" value="${siteData.schedule.workEndHour || 19}" />
-            </div>
+        <div class="form-group"><label>Working Hours (Start / End)</label>
+          <div style="display:flex;gap:0.5rem;">
+            <input type="number" id="edStartH" min="6" max="15" value="${siteData.schedule.workStartHour || 9}" />
+            <input type="number" id="edEndH" min="14" max="22" value="${siteData.schedule.workEndHour || 19}" />
           </div>
         </div>
 
@@ -2904,6 +3086,8 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
     async function applyScheduleSettings() {
       siteData.schedule.firebaseDbUrl = document.getElementById('edFirebaseUrl').value.trim();
       siteData.schedule.bookingsStartDate = document.getElementById('edStartDate').value;
+      const minNoticeVal = Number(document.getElementById('edMinNotice').value);
+      if (!isNaN(minNoticeVal) && minNoticeVal >= 0) siteData.schedule.minNoticeHours = minNoticeVal;
       siteData.schedule.workStartHour = Number(document.getElementById('edStartH').value) || 9;
       siteData.schedule.workEndHour = Number(document.getElementById('edEndH').value) || 19;
       siteData.schedule.hoursText = document.getElementById('edHoursText').value.trim();
@@ -2911,17 +3095,14 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       selectedDateIso = ''; selectedStartMin = null;
       syncAllDisplayInfo();
-      if (getFirebaseBaseUrl()) await pushLiveBookingsToFirebase();
+      if (getFirebaseBaseUrl()) {
+        await Promise.all([pushLiveBookingsToFirebase(), pushLiveTourToFirebase()]);
+      }
       renderCalendarUI(); closeModal('scheduleModal');
-      showToast('Schedule settings saved!');
+      showToast('✓ Schedule & notice settings saved LIVE!');
     }
 
-    // 11. Client Reviews (Live Firebase Synced!)
-    function setReviewStars(n) {
-      selectedReviewStars = n;
-      document.querySelectorAll('#starPicker .star-btn').forEach(btn => btn.classList.toggle('lit', Number(btn.dataset.val) <= n));
-    }
-
+    // 11. Featured Google Reviews (Live Firebase Synced!)
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
@@ -2933,7 +3114,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
           <div class="empty-reviews">
             <div style="font-size:1.6rem;color:#C6923B;margin-bottom:0.4rem;">★★★★★</div>
             <h3 style="font-size:1.55rem;margin-bottom:0.3rem;">Be Our First Featured Review</h3>
-            <p style="font-size:0.88rem;">Had your claws sculpted at home in East London, Gauteng, or Potchefstroom? Leave your rating &amp; review right here!</p>
+            <p style="font-size:0.88rem;">Had your claws sculpted at home in East London, Gauteng, or Potchefstroom? Tap the button to leave a Google review!</p>
           </div>
         `;
         return;
@@ -2945,26 +3126,9 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
             <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
           </div>
           <p class="review-comment">“${escapeHtml(r.comment)}”</p>
+          <span class="review-verified">✓ Verified Client Review</span>
         </article>
       `).join('');
-    }
-
-    function submitClientReview(channel) {
-      const name = document.getElementById('revName').value.trim();
-      const city = document.getElementById('revCity').value;
-      const comment = document.getElementById('revComment').value.trim();
-      const rating = selectedReviewStars;
-      if (!name || !comment) return showToast('Please enter your name and review comment.');
-
-      siteData.reviews.unshift({ id: 'temp_' + Date.now(), name: name + ' (Submitted ✓)', city, rating, comment });
-      renderReviews();
-
-      const msg = `Hi CLAW Nails! Here is my verified client review for clawnails.co.za:\n\n• Name: ${name}\n• City: ${city}\n• Rating: ${'⭐'.repeat(rating)} (${rating}/5)\n• Review: "${comment}"`;
-      if (channel === 'whatsapp') window.open(`https://wa.me/${siteData.contact.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-      else window.location.href = `mailto:${siteData.contact.email}?subject=${encodeURIComponent(`New CLAW Nails Review (${rating}/5) — ${name}`)}&body=${encodeURIComponent(msg)}`;
-
-      document.getElementById('revName').value = ''; document.getElementById('revComment').value = '';
-      showToast('Thank you! Send your review message so we can publish it ✨');
     }
 
     function openReviewsModal() {
@@ -2974,11 +3138,11 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
           <div style="font-size:0.82rem;"><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.city)}) — ${'★'.repeat(r.rating)}<br/><span style="color:var(--text-muted);">${escapeHtml(r.comment)}</span></div>
           <button type="button" onclick="deleteVerifiedReview('${r.id}')" style="background:#962235;color:#fff;border:none;border-radius:8px;padding:0.35rem 0.6rem;font-size:0.74rem;">🗑</button>
         </div>
-      `).join('') || '<p style="font-size:0.84rem;color:var(--text-muted);">No published reviews yet.</p>';
+      `).join('') || '<p style="font-size:0.84rem;color:var(--text-muted);">No featured reviews yet.</p>';
 
       document.getElementById('reviewsAdminBody').innerHTML = `
         <div style="background:rgba(198,162,101,0.09);border:1px solid var(--gold-border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:0.7rem;">
-          <strong style="color:var(--plum);font-size:0.88rem;">+ Publish a Verified Client Review (Instant Live Sync)</strong>
+          <strong style="color:var(--plum);font-size:0.88rem;">+ Feature a Google / Client Review (Instant Live Sync)</strong>
           <div class="form-grid">
             <div class="form-group"><label>Client Name</label><input id="admRevName" placeholder="e.g. Lihle M." /></div>
             <div class="form-group"><label>City</label>
@@ -2988,10 +3152,10 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
           <div class="form-group"><label>Stars (1–5)</label>
             <select id="admRevStars"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★☆ (4/5)</option><option value="3">★★★☆☆ (3/5)</option></select>
           </div>
-          <div class="form-group"><label>Client Comment</label><textarea id="admRevComment" rows="2" placeholder="Paste client's review..."></textarea></div>
+          <div class="form-group"><label>Client Comment (Paste from Google)</label><textarea id="admRevComment" rows="2" placeholder="Paste client's Google review..."></textarea></div>
           <button type="button" class="btn-luxe" onclick="addVerifiedReview()">Publish Review Live</button>
         </div>
-        <strong style="color:var(--plum);font-size:0.88rem;margin-top:0.4rem;">Published Reviews (${realReviews.length})</strong>
+        <strong style="color:var(--plum);font-size:0.88rem;margin-top:0.4rem;">Featured Reviews (${realReviews.length})</strong>
         <div style="display:flex;flex-direction:column;gap:0.55rem;">${existing}</div>
       `;
       openModal('reviewsModal');
@@ -3163,6 +3327,11 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
         <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="${siteData.tour.nextCity}" /></div>
 
+        <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
+          <label>⭐ Google Review Link (Syncs LIVE — Paste from Google "Ask for reviews")</label>
+          <input id="edGoogleRevUrl" placeholder="https://g.page/r/YOUR-LINK/review" value="${s.googleReviewUrl || ''}" />
+        </div>
+
         <div class="form-grid">
           <div class="form-group">
             <label>WhatsApp Number (Displayed)</label>
@@ -3183,8 +3352,10 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
         <div class="form-grid">
           <div class="form-group"><label>Soak-Off Add-On Price (R)</label><input type="number" id="edSoakOffPrice" min="0" value="${getSoakOffPrice()}" /></div>
-          <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="${siteData.ownerPin || '9773'}" /></div>
+          <div class="form-group"><label>🎓 Potch &amp; Gauteng Student Discount (%)</label><input type="number" id="edStudentPct" min="0" max="80" value="${getStudentDiscountPct()}" /></div>
         </div>
+
+        <div class="form-group"><label>Private Owner PIN</label><input id="edOwnerPin" value="${siteData.ownerPin || '9773'}" /></div>
 
         <hr style="border:none;border-top:1px solid var(--border);" />
         <strong style="color:var(--plum);font-size:0.86rem;">Social Media Links &amp; Handles</strong>
@@ -3219,6 +3390,8 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       siteData.tour.currentCity = document.getElementById('edCurCity').value.trim();
       siteData.tour.nextCity = document.getElementById('edNextCity').value.trim();
+      siteData.socials.googleReviewUrl = document.getElementById('edGoogleRevUrl').value.trim();
+
       siteData.contact.phoneDisplay = document.getElementById('edPhone').value.trim();
       siteData.contact.whatsappNumber = document.getElementById('edWa').value.trim().replace(/\D/g, '') || phoneToWhatsApp(siteData.contact.phoneDisplay);
       siteData.contact.whatsappDirectLink = document.getElementById('edWaLink').value.trim();
@@ -3236,6 +3409,9 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
       const soakAmt = Number(document.getElementById('edSoakOffPrice').value);
       if (!isNaN(soakAmt) && soakAmt >= 0) siteData.policy.soakOffPrice = soakAmt;
 
+      const stuPct = Number(document.getElementById('edStudentPct').value);
+      if (!isNaN(stuPct) && stuPct >= 0 && stuPct <= 80) siteData.policy.studentDiscountPercent = stuPct;
+
       siteData.lengths.forEach(l => l.price = Number(document.getElementById(`pr_len_${l.id}`).value) || l.price);
       siteData.designs.forEach(d => {
         d.price = Number(document.getElementById(`pr_des_${d.id}`).value) || d.price;
@@ -3249,9 +3425,9 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       const tourSynced = getFirebaseBaseUrl() ? await pushLiveTourToFirebase() : false;
       if (tourSynced) {
-        showToast('✓ City synced LIVE on all phones! (Tap 💾 Save Site if you changed prices/socials.)');
+        showToast('✓ City & Google Review Link synced LIVE on all phones!');
       } else {
-        showToast('Location, socials & settings updated! Tap 💾 Save Site.');
+        showToast('Settings updated! Tap 💾 Save Site.');
       }
     }
 
