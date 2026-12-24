@@ -503,6 +503,7 @@
     .policy-list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 0.74rem; }
     .eft-card { background: rgba(36, 10, 23, 0.04); border: 1px solid var(--gold-border); border-radius: 14px; padding: 1rem 1.1rem; font-size: 0.84rem; color: var(--text); line-height: 1.65; overflow-wrap: anywhere; }
     .wa-only-badge { display: inline-block; font-size: 0.72rem; font-weight: 600; background: rgba(31, 104, 66, 0.1); color: #1F6842; padding: 0.25rem 0.65rem; border-radius: 999px; margin-top: 0.2rem; }
+    .paystack-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center; line-height: 1.45; }
 
     /* Reviews + Google Review CTA Card */
     .reviews-section { background: var(--cream); }
@@ -676,6 +677,7 @@
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>I Bring My Own Nail Table</span><span class="star">✦</span>
         <span>Potch &amp; Gauteng Students: 30% OFF</span><span class="star">✦</span>
+        <span>Card &amp; Apple Pay via Paystack</span><span class="star">✦</span>
         <span>Mobile Travel From R50</span><span class="star">✦</span>
         <span>Optional R50 Soak-Off Available</span><span class="star">✦</span>
         <span>Match Your Mbhaco Couture</span><span class="star">✦</span>
@@ -683,8 +685,7 @@
         <span>Luxury Delivered To Your Door</span><span class="star">✦</span>
         <span>I Bring My Own Nail Table</span><span class="star">✦</span>
         <span>Potch &amp; Gauteng Students: 30% OFF</span><span class="star">✦</span>
-        <span>Mobile Travel From R50</span><span class="star">✦</span>
-        <span>Optional R50 Soak-Off Available</span><span class="star">✦</span>
+        <span>Card &amp; Apple Pay via Paystack</span><span class="star">✦</span>
       </div>
     </div>
   </header>
@@ -721,8 +722,8 @@
 
         <div class="luxe-step-card">
           <span class="step-roman">II. RESERVE</span>
-          <h3><span class="dep-pct">50</span>% EFT Deposit</h3>
-          <p data-editable="step2Desc">Lock in your slot with a 50% EFT or PayShap deposit (deducted from your set total). Plans change? Enjoy a full refund or free reschedule with 24+ hours notice.</p>
+          <h3><span class="dep-pct">50</span>% Deposit</h3>
+          <p data-editable="step2Desc">Lock in your slot with a 50% deposit via Paystack (Card / Apple Pay / Instant EFT), EFT, or PayShap. Plans change? Enjoy a full refund or free reschedule with 24+ hours notice.</p>
         </div>
 
         <div class="luxe-step-card">
@@ -896,7 +897,7 @@
         <div>
           <div class="est-meta">Your Bespoke Estimate</div>
           <div id="summaryFormula" class="est-formula">Mid Claw (R300) + Couture (R200)</div>
-          <div id="summaryDepositNote" class="est-deposit-note">50% EFT/PayShap Deposit: R250 • Reserves 5-hour mobile window (incl. travel buffer)</div>
+          <div id="summaryDepositNote" class="est-deposit-note">50% Deposit (Paystack / EFT): R250 • Reserves 5-hour mobile window (incl. travel buffer)</div>
         </div>
         <div class="est-right">
           <div class="est-numbers">
@@ -1236,13 +1237,13 @@
 
               <label>3. Select Date (Swipe for More Days)</label>
               <div id="dateStrip" class="date-strip">
-          <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-24')">
+          <button type="button" class="date-chip " disabled="" onclick="selectBookingDate('2026-12-24')">
             <span class="dc-day">Thu</span>
             <span class="dc-num">24</span>
             <span class="dc-mon">Dec</span>
           </button>
         
-          <button type="button" class="date-chip " onclick="selectBookingDate('2026-12-25')">
+          <button type="button" class="date-chip selected" onclick="selectBookingDate('2026-12-25')">
             <span class="dc-day">Fri</span>
             <span class="dc-num">25</span>
             <span class="dc-mon">Dec</span>
@@ -1335,7 +1336,7 @@
 
               <div id="durationInfoBox" class="duration-info-box">⏱ <strong>Couture (Deluxe 3D)</strong> needs a <strong>5-hour window</strong> (includes sculpting, setup &amp; mobile travel buffer).</div>
 
-              <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Thu, 24 Dec</span></label>
+              <label style="margin-top:0.4rem;">4. Open Start Times for <span id="selectedDateLabel" style="color:var(--plum);">Fri, 25 Dec</span></label>
               <div id="slotGrid" class="slot-grid">
           <button type="button" class="slot-btn  selected" onclick="pickStartMin(540)">
             <span>09:00</span>
@@ -1420,7 +1421,7 @@
               <span style="color:var(--text-muted);font-size:0.82rem;">From R50 (quoted by suburb)</span>
             </div>
             <div class="dep-row highlight">
-              <span><span class="dep-pct">50</span>% EFT Deposit Due Now</span>
+              <span><span class="dep-pct">50</span>% Deposit Due (Once Confirmed)</span>
               <span id="bkDeposit" class="serif" style="font-size:1.6rem;">R250</span>
             </div>
             <div class="dep-row" style="margin-bottom:0;font-size:0.8rem;color:var(--text-muted);">
@@ -1454,7 +1455,7 @@
               <li data-editable="polNotice"><strong>Minimum <span class="notice-hrs">1</span>-Hour Advance Notice:</strong> Same-day bookings must be placed at least <strong><span class="notice-hrs">1</span> hour</strong> before your chosen time slot so I have time to prep, pick up any custom nail supplies, and travel to you.</li>
               <li data-editable="polStudent"><strong>🎓 Potch &amp; Gauteng Student Discount (<span class="stu-pct">30</span>% OFF):</strong> Any student in <strong>Potchefstroom or Gauteng</strong> gets <strong><span class="stu-pct">30</span>% off</strong> their nail set (valid student card shown on arrival; applies to the nail set only, excludes soak-off &amp; travel; does not stack with the 3-Referral Free Set promo).</li>
               <li data-editable="polBare"><strong>Optional Soak-Off (+R50):</strong> Already wearing a set? Just tick the <strong>R50 Soak-Off add-on</strong> when booking (+30 mins) so I bring everything needed for a gentle removal — or arrive with bare nails for a quicker session!</li>
-              <li data-editable="pol1"><strong>50% EFT Deposit:</strong> All bookings require a <strong>50% EFT or PayShap deposit</strong> to lock in your slot (deducted from your total). Simply send your Proof of Payment on WhatsApp or Email.</li>
+              <li data-editable="pol1"><strong>50% Booking Deposit:</strong> All bookings require a <strong>50% deposit</strong> to lock in your slot (deducted from your total). Pay securely by <strong>Card, Apple Pay or Instant EFT via Paystack</strong>, or standard EFT/PayShap once your slot is confirmed.</li>
               <li data-editable="pol2"><strong>24-Hour Free Reschedule / Refund:</strong> Plans change! Cancellations or reschedules made <strong>24 hours or more</strong> before your appointment receive a full deposit refund or free reschedule. Cancellations under 24 hours forfeit the deposit.</li>
               <li data-editable="polLate"><strong>15-Minute Grace Period:</strong> Please be home and ready at your booked start time (15-minute grace period upon arrival). If you're running late, just message me on WhatsApp — after 15 minutes a <strong>R50 late fee</strong> applies if my next slot is open, or we can reschedule if another client is booked right after.</li>
               <li data-editable="pol3"><strong>Affordable Mobile Travel (From R50):</strong> I travel straight to your door via Uber in East London, Gauteng &amp; Potchefstroom. Travel starts from just <strong>R50</strong> for nearby suburbs and is quoted upfront before you pay your deposit.</li>
@@ -1465,10 +1466,16 @@
           <div class="side-block">
             <h3>Payment Details</h3>
             <div class="eft-card" id="eftDisplayBox" data-editable="eftDetails">
-              We accept <strong>EFT</strong> &amp; <strong>PayShap</strong>.<br>
-              Banking details are sent privately on WhatsApp once your slot &amp; Uber travel quote are confirmed.<br>
+              We accept <strong>Card, Apple Pay &amp; Instant EFT (via Paystack)</strong>, as well as <strong>EFT &amp; PayShap</strong>.<br>
+              Standard EFT/PayShap details are sent on WhatsApp if preferred.<br>
               Reference: Your Name + Booking Date
             </div>
+            <a id="sidebarPaystackBtn" href="https://paystack.shop/pay/tz023vp3k5" target="_blank" rel="noopener" class="btn-luxe" style="width: 100%; margin-top: 0.8rem; display: inline-flex;">
+              💳 Pay Confirmed Deposit (Paystack) →
+            </a>
+            <p class="paystack-note">
+              Please confirm your slot &amp; travel quote on WhatsApp first, then enter your quoted 50% deposit amount.
+            </p>
           </div>
 
           <div class="side-block">
@@ -1640,10 +1647,15 @@
       <div class="section-eyebrow" style="font-size:2rem;">Almost Yours</div>
       <h3 style="font-size:1.85rem;margin-bottom:0.45rem;">Booking Request Ready</h3>
       <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;">
-        Send the message below on WhatsApp or Email along with your <strong><span class="dep-pct">50</span>% EFT/PayShap Proof of Payment</strong> once confirmed:
+        Send your request below first. Once I confirm your slot &amp; travel quote, you can pay your <strong><span class="dep-pct">50</span>% deposit</strong> securely via <strong>Paystack (Card / Apple Pay / Instant EFT)</strong> or EFT/PayShap:
       </p>
       <pre id="bookingMessagePreview" style="white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--border);border-radius:12px;padding:0.95rem;font-family:inherit;font-size:0.82rem;margin-bottom:1rem;color:var(--text);"></pre>
-      <button class="btn-luxe" style="width:100%;" onclick="copyBookingText()">Copy Booking Details</button>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <button class="btn-luxe" style="width:100%;" onclick="copyBookingText()">Copy Booking Details</button>
+        <a id="modalPaystackBtn" href="https://paystack.shop/pay/tz023vp3k5" target="_blank" rel="noopener" class="btn-gold" style="width: 100%; display: inline-flex;">
+          💳 Pay Deposit on Paystack (Once Confirmed) →
+        </a>
+      </div>
     </div>
   </div>
 
@@ -1675,9 +1687,9 @@
   <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('settingsModal')">✕</button>
-      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Google Link &amp; Prices</h3>
+      <h3 style="font-size:1.75rem;margin-bottom:0.3rem;">Location, Links &amp; Prices</h3>
       <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">
-        <strong>Current/Next City &amp; Google Review Link sync LIVE to Firebase instantly!</strong> (Tap 💾 Save Site if you import photos or edit prices/socials.)
+        <strong>City, Paystack Link &amp; Google Review Link sync LIVE to Firebase instantly!</strong> (Tap 💾 Save Site if you import photos or edit prices/socials.)
       </p>
       <div id="settingsFields" style="display:flex;flex-direction:column;gap:0.85rem;">
         <button type="button" onclick="triggerImportOldSite()" style="width:100%;padding:0.78rem 1rem;border-radius:12px;border:1.5px dashed var(--gold);background:rgba(198,162,101,0.14);color:var(--plum);font-weight:700;font-size:0.84rem;">
@@ -1697,6 +1709,11 @@
         </div>
 
         <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="Gauteng &amp; Potchefstroom"></div>
+
+        <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
+          <label>💳 Paystack Deposit Link (Syncs LIVE)</label>
+          <input id="edPaystackUrl" placeholder="https://paystack.shop/pay/..." value="https://paystack.shop/pay/tz023vp3k5">
+        </div>
 
         <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
           <label>⭐ Google Review Link (Syncs LIVE — Paste from Google "Ask for reviews")</label>
@@ -1778,7 +1795,7 @@
   <input type="file" id="photoUploader" accept="image/*" style="display:none">
   <input type="file" id="artistPortraitUploader" accept="image/*" style="display:none">
   <input type="file" id="oldSiteImporter" accept=".html,text/html" style="display:none">
-  <div id="toast" class="toast">✓ City &amp; Google Review Link synced LIVE on all phones!</div>
+  <div id="toast" class="toast">✓ City, Paystack &amp; Google Links synced LIVE on all phones!</div>
 
   <!-- Editable Site Data -->
   <script id="claw-site-data" type="application/json">{
@@ -1792,7 +1809,8 @@
     "phoneDisplay": "078 563 9773",
     "whatsappNumber": "27785639773",
     "whatsappDirectLink": "https://wa.me/message/TXEZHQ7V5NGPA1",
-    "email": "clawnailsqueries@gmail.com"
+    "email": "clawnailsqueries@gmail.com",
+    "paystackUrl": "https://paystack.shop/pay/tz023vp3k5"
   },
   "socials": {
     "googleReviewUrl": "https://g.page/r/Ca0TYGHzbAmSEBM/review",
@@ -2073,6 +2091,7 @@
     if (!siteData.policy) siteData.policy = { depositPercent: 50, refundHours: 24, soakOffPrice: 50, soakOffDurationHours: 0.5, studentDiscountPercent: 30 };
     if (siteData.policy.studentDiscountPercent === undefined) siteData.policy.studentDiscountPercent = 30;
     if (siteData.schedule.minNoticeHours === undefined) siteData.schedule.minNoticeHours = 1;
+    if (!siteData.contact.paystackUrl) siteData.contact.paystackUrl = 'https://paystack.shop/pay/tz023vp3k5';
 
     let selectedLengthId = 'mid';
     let selectedDesignId = 'couture';
@@ -2160,7 +2179,7 @@
         closeModal('pinModal');
         document.body.classList.add('edit-mode');
         document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'true'; });
-        showToast('Owner Mode Unlocked! Bookings, Reviews, City & Google Link sync LIVE.');
+        showToast('Owner Mode Unlocked! Bookings, Reviews, City, Paystack & Google Link sync LIVE.');
       } else {
         showToast('Incorrect PIN.');
         document.getElementById('pinInput').value = '';
@@ -2174,7 +2193,7 @@
       showToast('Exited Owner Mode.');
     }
 
-    // 3. Firebase Live Sync (Bookings + Reviews + Tour/Live Config)
+    // 3. Firebase Live Sync (Bookings + Reviews + Tour/Live Links)
     function getFirebaseBaseUrl() {
       const u = (siteData.schedule.firebaseDbUrl || '').trim();
       return u ? u.replace(/\/+$/, '') : '';
@@ -2222,6 +2241,7 @@
             if (data.currentCity) siteData.tour.currentCity = data.currentCity;
             if (typeof data.nextCity === 'string') siteData.tour.nextCity = data.nextCity;
             if (typeof data.googleReviewUrl === 'string') siteData.socials.googleReviewUrl = data.googleReviewUrl;
+            if (typeof data.paystackUrl === 'string' && data.paystackUrl.trim()) siteData.contact.paystackUrl = data.paystackUrl.trim();
             if (data.minNoticeHours !== undefined && !isNaN(Number(data.minNoticeHours))) {
               siteData.schedule.minNoticeHours = Number(data.minNoticeHours);
             }
@@ -2280,6 +2300,7 @@
             currentCity: siteData.tour.currentCity || 'East London',
             nextCity: siteData.tour.nextCity || 'Gauteng & Potchefstroom',
             googleReviewUrl: (siteData.socials.googleReviewUrl || '').trim(),
+            paystackUrl: (siteData.contact.paystackUrl || '').trim(),
             minNoticeHours: getMinNoticeHours()
           })
         });
@@ -2397,6 +2418,7 @@
       const stuPct = getStudentDiscountPct();
       const noticeHrs = getMinNoticeHours();
       const waDirect = siteData.contact.whatsappDirectLink || `https://wa.me/${siteData.contact.whatsappNumber}`;
+      const paystackUrl = (siteData.contact.paystackUrl || 'https://paystack.shop/pay/tz023vp3k5').trim();
 
       document.getElementById('tourCurrentCity').textContent = curCity;
       document.getElementById('tourNextCity').textContent = nextCity;
@@ -2431,6 +2453,11 @@
           ? `Same-day bookings require at least ${noticeHrs} hour${noticeHrs === 1 ? '' : 's'}’ advance notice so I can prep & travel. Grayed-out times have passed, are within the prep window, or are already booked.`
           : `Grayed-out times have passed or don't have enough consecutive hours before the next confirmed appointment.`;
       }
+
+      const sidePayBtn = document.getElementById('sidebarPaystackBtn');
+      const modalPayBtn = document.getElementById('modalPaystackBtn');
+      if (sidePayBtn) { sidePayBtn.href = paystackUrl; sidePayBtn.style.display = paystackUrl ? 'inline-flex' : 'none'; }
+      if (modalPayBtn) { modalPayBtn.href = paystackUrl; modalPayBtn.style.display = paystackUrl ? 'inline-flex' : 'none'; }
 
       const waReviewText = encodeURIComponent(`Hi CLAW Nails! ✨ Here is my review for my recent nail set:\n\n• Name: \n• City: \n• Rating (out of 5): ⭐⭐⭐⭐⭐\n• Review: `);
       const fallbackWa = document.getElementById('fallbackWaReviewLink');
@@ -2623,7 +2650,7 @@
 
       document.getElementById('summaryFormula').textContent = formula;
       document.getElementById('summaryDepositNote').textContent =
-        `${pct}% EFT/PayShap Deposit: R${p.dep} • Reserves ${hrs}-hour mobile window (incl. travel buffer)`;
+        `${pct}% Deposit (Paystack / EFT): R${p.dep} • Reserves ${hrs}-hour mobile window (incl. travel buffer)`;
       document.getElementById('summaryDeposit').textContent = `R${p.dep}`;
       document.getElementById('summaryTotal').textContent = `R${p.total}`;
     }
@@ -2922,7 +2949,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.9rem 1.05rem;background:#fff;border-radius:14px;border:1px solid var(--gold-border);margin-bottom:1.15rem;">
           <div>
             <div style="font-size:0.84rem;color:var(--plum);font-weight:600;">${l.name} + ${d.name} (${item.shape})</div>
-            <div style="font-size:0.76rem;color:var(--text-muted);">${pct}% EFT Deposit: R${dep} • ${d.durationHours || 2}h slot • Optional +R${getSoakOffPrice()} soak-off</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">${pct}% Deposit: R${dep} • ${d.durationHours || 2}h slot • Optional +R${getSoakOffPrice()} soak-off</div>
             ${stuPct > 0 ? `<div style="font-size:0.76rem;color:#1F6842;font-weight:600;margin-top:2px;">🎓 Potch &amp; Gauteng Students: R${stuPrice} (${stuPct}% OFF)</div>` : ''}
           </div>
           <strong class="serif" style="font-size:1.6rem;color:var(--plum);">R${total}</strong>
@@ -2995,9 +3022,9 @@
 • Shape: ${shape}
 • Requested Slot: ${dateText} at ${startStr} (${hrs}h window)
 • Total: R${p.total}
-• ${pct}% EFT Deposit: R${p.dep} (Balance: R${p.bal} + Uber travel quote)${refBy ? `\n• Referred By (CLAW Circle): ${refBy}` : ''}${notes ? `\n• Inspo / Notes: ${notes}` : ''}
+• ${pct}% Deposit: R${p.dep} (Balance: R${p.bal} + Uber travel quote)${refBy ? `\n• Referred By (CLAW Circle): ${refBy}` : ''}${notes ? `\n• Inspo / Notes: ${notes}` : ''}
 
-I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit, 24-hour cancellation/reschedule policy & 15-minute grace period. Please confirm my travel quote & banking details so I can lock in my slot!`;
+I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit, 24-hour cancellation/reschedule policy & 15-minute grace period. Please confirm my slot & travel quote so I can pay my deposit via Paystack / EFT!`;
 
       lastBookingMessage = msg;
       document.getElementById('bookingMessagePreview').textContent = msg;
@@ -3387,6 +3414,11 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
         <div class="form-group"><label>Upcoming City (Syncs LIVE)</label><input id="edNextCity" value="${siteData.tour.nextCity}" /></div>
 
         <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
+          <label>💳 Paystack Deposit Link (Syncs LIVE)</label>
+          <input id="edPaystackUrl" placeholder="https://paystack.shop/pay/..." value="${siteData.contact.paystackUrl || ''}" />
+        </div>
+
+        <div class="form-group" style="background:rgba(198,162,101,0.1);padding:0.85rem;border-radius:14px;border:1px solid var(--gold-border);">
           <label>⭐ Google Review Link (Syncs LIVE — Paste from Google "Ask for reviews")</label>
           <input id="edGoogleRevUrl" placeholder="https://g.page/r/YOUR-LINK/review" value="${s.googleReviewUrl || ''}" />
         </div>
@@ -3449,6 +3481,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       siteData.tour.currentCity = document.getElementById('edCurCity').value.trim();
       siteData.tour.nextCity = document.getElementById('edNextCity').value.trim();
+      siteData.contact.paystackUrl = document.getElementById('edPaystackUrl').value.trim();
       siteData.socials.googleReviewUrl = document.getElementById('edGoogleRevUrl').value.trim();
 
       siteData.contact.phoneDisplay = document.getElementById('edPhone').value.trim();
@@ -3484,7 +3517,7 @@ I confirm I have 2 chairs & space near an outlet, and accept the ${pct}% deposit
 
       const tourSynced = getFirebaseBaseUrl() ? await pushLiveTourToFirebase() : false;
       if (tourSynced) {
-        showToast('✓ City & Google Review Link synced LIVE on all phones!');
+        showToast('✓ City, Paystack & Google Links synced LIVE on all phones!');
       } else {
         showToast('Settings updated! Tap 💾 Save Site.');
       }
